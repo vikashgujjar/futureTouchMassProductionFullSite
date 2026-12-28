@@ -1,0 +1,148 @@
+import type { TemplateLoader } from "@/types/template";
+
+/**
+ * Maps every template slug to its individually designed React composition.
+ * Each entry is lazily imported so a page only bundles its own template.
+ */
+export const templateRegistry: Record<string, TemplateLoader> = {
+  // Beauty Salons
+  "beauty-salon-01": () => import("@/templates/beauty-salons/BeautySalon01"),
+  "beauty-salon-02": () => import("@/templates/beauty-salons/BeautySalon02"),
+  "beauty-salon-03": () => import("@/templates/beauty-salons/BeautySalon03"),
+  "beauty-salon-04": () => import("@/templates/beauty-salons/BeautySalon04"),
+  "beauty-salon-05": () => import("@/templates/beauty-salons/BeautySalon05"),
+  "beauty-salon-06": () => import("@/templates/beauty-salons/BeautySalon06"),
+  "beauty-salon-07": () => import("@/templates/beauty-salons/BeautySalon07"),
+  "beauty-salon-08": () => import("@/templates/beauty-salons/BeautySalon08"),
+  "beauty-salon-09": () => import("@/templates/beauty-salons/BeautySalon09"),
+  "beauty-salon-10": () => import("@/templates/beauty-salons/BeautySalon10"),
+  // Plumbers & Electricians
+  "plumber-01": () => import("@/templates/plumbers-electricians/Plumber01"),
+  "plumber-02": () => import("@/templates/plumbers-electricians/Plumber02"),
+  "plumber-03": () => import("@/templates/plumbers-electricians/Plumber03"),
+  "plumber-04": () => import("@/templates/plumbers-electricians/Plumber04"),
+  "plumber-05": () => import("@/templates/plumbers-electricians/Plumber05"),
+  "plumber-06": () => import("@/templates/plumbers-electricians/Plumber06"),
+  "plumber-07": () => import("@/templates/plumbers-electricians/Plumber07"),
+  "plumber-08": () => import("@/templates/plumbers-electricians/Plumber08"),
+  "plumber-09": () => import("@/templates/plumbers-electricians/Plumber09"),
+  "plumber-10": () => import("@/templates/plumbers-electricians/Plumber10"),
+  // Car Workshops
+  "auto-workshop-01": () => import("@/templates/car-workshops/AutoWorkshop01"),
+  "auto-workshop-02": () => import("@/templates/car-workshops/AutoWorkshop02"),
+  "auto-workshop-03": () => import("@/templates/car-workshops/AutoWorkshop03"),
+  "auto-workshop-04": () => import("@/templates/car-workshops/AutoWorkshop04"),
+  "auto-workshop-05": () => import("@/templates/car-workshops/AutoWorkshop05"),
+  "auto-workshop-06": () => import("@/templates/car-workshops/AutoWorkshop06"),
+  "auto-workshop-07": () => import("@/templates/car-workshops/AutoWorkshop07"),
+  "auto-workshop-08": () => import("@/templates/car-workshops/AutoWorkshop08"),
+  "auto-workshop-09": () => import("@/templates/car-workshops/AutoWorkshop09"),
+  "auto-workshop-10": () => import("@/templates/car-workshops/AutoWorkshop10"),
+  // Gyms & Fitness
+  "gym-01": () => import("@/templates/gyms-fitness/Gym01"),
+  "gym-02": () => import("@/templates/gyms-fitness/Gym02"),
+  "gym-03": () => import("@/templates/gyms-fitness/Gym03"),
+  "gym-04": () => import("@/templates/gyms-fitness/Gym04"),
+  "gym-05": () => import("@/templates/gyms-fitness/Gym05"),
+  "gym-06": () => import("@/templates/gyms-fitness/Gym06"),
+  "gym-07": () => import("@/templates/gyms-fitness/Gym07"),
+  "gym-08": () => import("@/templates/gyms-fitness/Gym08"),
+  "gym-09": () => import("@/templates/gyms-fitness/Gym09"),
+  "gym-10": () => import("@/templates/gyms-fitness/Gym10"),
+  // Boutiques
+  "boutique-01": () => import("@/templates/boutiques/Boutique01"),
+  "boutique-02": () => import("@/templates/boutiques/Boutique02"),
+  "boutique-03": () => import("@/templates/boutiques/Boutique03"),
+  "boutique-04": () => import("@/templates/boutiques/Boutique04"),
+  "boutique-05": () => import("@/templates/boutiques/Boutique05"),
+  "boutique-06": () => import("@/templates/boutiques/Boutique06"),
+  "boutique-07": () => import("@/templates/boutiques/Boutique07"),
+  "boutique-08": () => import("@/templates/boutiques/Boutique08"),
+  "boutique-09": () => import("@/templates/boutiques/Boutique09"),
+  "boutique-10": () => import("@/templates/boutiques/Boutique10"),
+  // Restaurants
+  "restaurant-01": () => import("@/templates/restaurants/Restaurant01"),
+  "restaurant-02": () => import("@/templates/restaurants/Restaurant02"),
+  "restaurant-03": () => import("@/templates/restaurants/Restaurant03"),
+  "restaurant-04": () => import("@/templates/restaurants/Restaurant04"),
+  "restaurant-05": () => import("@/templates/restaurants/Restaurant05"),
+  "restaurant-06": () => import("@/templates/restaurants/Restaurant06"),
+  "restaurant-07": () => import("@/templates/restaurants/Restaurant07"),
+  "restaurant-08": () => import("@/templates/restaurants/Restaurant08"),
+  "restaurant-09": () => import("@/templates/restaurants/Restaurant09"),
+  "restaurant-10": () => import("@/templates/restaurants/Restaurant10"),
+  // Car rentals
+  "car-rental-01": () => import("@/templates/car-rentals/CarRental01"),
+  "car-rental-02": () => import("@/templates/car-rentals/CarRental02"),
+  "car-rental-03": () => import("@/templates/car-rentals/CarRental03"),
+  "car-rental-04": () => import("@/templates/car-rentals/CarRental04"),
+  "car-rental-05": () => import("@/templates/car-rentals/CarRental05"),
+  "car-rental-06": () => import("@/templates/car-rentals/CarRental06"),
+  "car-rental-07": () => import("@/templates/car-rentals/CarRental07"),
+  "car-rental-08": () => import("@/templates/car-rentals/CarRental08"),
+  "car-rental-09": () => import("@/templates/car-rentals/CarRental09"),
+  "car-rental-10": () => import("@/templates/car-rentals/CarRental10"),
+  // Clinics
+  "clinic-01": () => import("@/templates/clinics/Clinic01"),
+  "clinic-02": () => import("@/templates/clinics/Clinic02"),
+  "clinic-03": () => import("@/templates/clinics/Clinic03"),
+  "clinic-04": () => import("@/templates/clinics/Clinic04"),
+  "clinic-05": () => import("@/templates/clinics/Clinic05"),
+  "clinic-06": () => import("@/templates/clinics/Clinic06"),
+  "clinic-07": () => import("@/templates/clinics/Clinic07"),
+  "clinic-08": () => import("@/templates/clinics/Clinic08"),
+  "clinic-09": () => import("@/templates/clinics/Clinic09"),
+  "clinic-10": () => import("@/templates/clinics/Clinic10"),
+  // Home services
+  "home-service-01": () => import("@/templates/home-services/HomeService01"),
+  "home-service-02": () => import("@/templates/home-services/HomeService02"),
+  "home-service-03": () => import("@/templates/home-services/HomeService03"),
+  "home-service-04": () => import("@/templates/home-services/HomeService04"),
+  "home-service-05": () => import("@/templates/home-services/HomeService05"),
+  "home-service-06": () => import("@/templates/home-services/HomeService06"),
+  "home-service-07": () => import("@/templates/home-services/HomeService07"),
+  "home-service-08": () => import("@/templates/home-services/HomeService08"),
+  "home-service-09": () => import("@/templates/home-services/HomeService09"),
+  "home-service-10": () => import("@/templates/home-services/HomeService10"),
+  // B2B industrial
+  "b2b-01": () => import("@/templates/b2b-industrial/B2B01"),
+  "b2b-02": () => import("@/templates/b2b-industrial/B2B02"),
+  "b2b-03": () => import("@/templates/b2b-industrial/B2B03"),
+  "b2b-04": () => import("@/templates/b2b-industrial/B2B04"),
+  "b2b-05": () => import("@/templates/b2b-industrial/B2B05"),
+  "b2b-06": () => import("@/templates/b2b-industrial/B2B06"),
+  "b2b-07": () => import("@/templates/b2b-industrial/B2B07"),
+  "b2b-08": () => import("@/templates/b2b-industrial/B2B08"),
+  "b2b-09": () => import("@/templates/b2b-industrial/B2B09"),
+  "b2b-10": () => import("@/templates/b2b-industrial/B2B10"),
+  // Professional services
+  "professional-01": () => import("@/templates/professional-services/Professional01"),
+  "professional-02": () => import("@/templates/professional-services/Professional02"),
+  "professional-03": () => import("@/templates/professional-services/Professional03"),
+  "professional-04": () => import("@/templates/professional-services/Professional04"),
+  "professional-05": () => import("@/templates/professional-services/Professional05"),
+  "professional-06": () => import("@/templates/professional-services/Professional06"),
+  "professional-07": () => import("@/templates/professional-services/Professional07"),
+  "professional-08": () => import("@/templates/professional-services/Professional08"),
+  "professional-09": () => import("@/templates/professional-services/Professional09"),
+  "professional-10": () => import("@/templates/professional-services/Professional10"),
+  // Coaching academies
+  "academy-01": () => import("@/templates/coaching-academies/Academy01"),
+  "academy-02": () => import("@/templates/coaching-academies/Academy02"),
+  "academy-03": () => import("@/templates/coaching-academies/Academy03"),
+  "academy-04": () => import("@/templates/coaching-academies/Academy04"),
+  "academy-05": () => import("@/templates/coaching-academies/Academy05"),
+  "academy-06": () => import("@/templates/coaching-academies/Academy06"),
+  "academy-07": () => import("@/templates/coaching-academies/Academy07"),
+  "academy-08": () => import("@/templates/coaching-academies/Academy08"),
+  "academy-09": () => import("@/templates/coaching-academies/Academy09"),
+  "academy-10": () => import("@/templates/coaching-academies/Academy10"),
+};
+
+export function hasTemplate(slug: string): boolean {
+  return slug in templateRegistry;
+}
+
+export function builtSlugs(): string[] {
+  return Object.keys(templateRegistry);
+}

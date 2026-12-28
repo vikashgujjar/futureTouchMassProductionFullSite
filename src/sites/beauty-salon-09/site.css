@@ -1,0 +1,26 @@
+/* Tailwind utilities for the Ojas Ayurvedic Spa website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="beauty-salon-09"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="beauty-salon-09"]) { background: #efe4cc; }
+
+/* site */
+
+.oj-flame { animation: oj-flicker 1.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+.oj-glow { animation: oj-glow 3s ease-in-out infinite alternate; }
+@keyframes oj-flicker { 0% { transform: scale(1, 1) skewX(0deg); } 40% { transform: scale(0.92, 1.08) skewX(3deg); } 100% { transform: scale(1.05, 0.94) skewX(-3deg); } }
+@keyframes oj-glow { to { opacity: 0.6; } }
+@media (prefers-reduced-motion: reduce) { .oj-flame, .oj-glow { animation: none; } }

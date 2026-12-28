@@ -1,0 +1,27 @@
+/* Tailwind utilities for the Maison Velour website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="beauty-salon-01"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="beauty-salon-01"]) { background: #f6f1e9; }
+[data-site="beauty-salon-01"] ::selection { background: #141210; color: #f6f1e9; }
+
+/* The menu rows open a photo beside them on hover. */
+.mv-row { grid-template-columns: 0fr 1fr; transition: grid-template-columns 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.mv-row:hover, .mv-row:focus-within { grid-template-columns: 0.42fr 1fr; }
+@media (max-width: 1023px) { .mv-row, .mv-row:hover { grid-template-columns: 1fr; } }
+
+/* Testimonial cards pile up as they scroll. */
+.mv-stack > * { position: sticky; top: calc(7rem + var(--n) * 1.25rem); }

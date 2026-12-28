@@ -1,0 +1,30 @@
+/* Tailwind utilities for the Kolor Kustoms website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="auto-workshop-08"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="auto-workshop-08"]) { background: #fbfaf7; }
+
+/* site */
+@keyframes kk-fan { from { rotate: 0deg; } }
+@keyframes kk-shift { to { filter: hue-rotate(360deg); } }
+@keyframes kk-pour { from { scale: 0 1; } }
+[data-site="auto-workshop-08"] .kk-fan { rotate: var(--a); animation: kk-fan 1.3s cubic-bezier(.2,.9,.25,1.05) both; }
+[data-site="auto-workshop-08"] .kk-fan:hover { translate: 0 -14px; transition: translate .3s; }
+[data-site="auto-workshop-08"] .kk-shift { animation: kk-shift 8s linear infinite; }
+[data-site="auto-workshop-08"] .kk-pour { transform-origin: 0 50%; animation: kk-pour 1s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  [data-site="auto-workshop-08"] :is(.kk-fan, .kk-shift, .kk-pour) { animation: none; }
+}

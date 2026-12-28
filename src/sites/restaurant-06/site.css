@@ -1,0 +1,37 @@
+/* Tailwind utilities for the Green Bowl Kitchen website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="restaurant-06"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="restaurant-06"]) { background: #fbf8ef; }
+
+/* site */
+[data-site="restaurant-06"] .gb-drop { animation: gb-drop .7s var(--d,0s) cubic-bezier(.3,1.4,.5,1) both; }
+@keyframes gb-drop { from { translate: 0 -260%; opacity: 0; } 30% { opacity: 1; } to { translate: 0 0; } }
+[data-site="restaurant-06"] .gb-leaf { animation: gb-leaf .9s var(--d,0s) cubic-bezier(.3,1.5,.5,1) both, gb-sway 4s calc(var(--d,0s) + .9s) ease-in-out infinite; transform-origin: 0 100%; }
+@keyframes gb-leaf { from { scale: 0; rotate: -40deg; } to { scale: 1; rotate: 0deg; } }
+@keyframes gb-sway { 50% { rotate: 8deg; } }
+[data-site="restaurant-06"] .gb-bar { transform-origin: left; animation: gb-bar .7s ease-out both; }
+@keyframes gb-bar { from { transform: scaleX(0); } }
+[data-site="restaurant-06"] .gb-ring { animation: gb-ring 3.6s var(--d,0s) ease-in-out infinite; }
+@keyframes gb-ring { 50% { scale: .9; opacity: .6; } }
+[data-site="restaurant-06"] .gb-road { stroke-dasharray: 1; }
+@supports (animation-timeline: view()) {
+  [data-site="restaurant-06"] .gb-road { animation: gb-road linear both; animation-timeline: view(); animation-range: entry 15% cover 50%; }
+}
+@keyframes gb-road { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-site="restaurant-06"] .gb-drop, [data-site="restaurant-06"] .gb-leaf, [data-site="restaurant-06"] .gb-bar, [data-site="restaurant-06"] .gb-ring, [data-site="restaurant-06"] .gb-road { animation: none; }
+}

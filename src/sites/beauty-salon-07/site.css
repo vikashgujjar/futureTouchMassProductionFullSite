@@ -1,0 +1,24 @@
+/* Tailwind utilities for the Lumière Skin & Spa website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="beauty-salon-07"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="beauty-salon-07"]) { background: #f3f1ed; }
+
+/* site */
+
+.lm-spin { animation: lm-spin 90s linear infinite; }
+@keyframes lm-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .lm-spin { animation: none; } }

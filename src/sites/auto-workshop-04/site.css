@@ -1,0 +1,40 @@
+/* Tailwind utilities for the Pit Stop Express website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="auto-workshop-04"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="auto-workshop-04"]) { background: #f4f3ee; }
+
+/* site */
+@property --mm { syntax: "<integer>"; inherits: true; initial-value: 30; }
+@property --ss { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@keyframes ps-mm { from { --mm: 29; } to { --mm: 0; } }
+@keyframes ps-ss { from { --ss: 59; } to { --ss: 0; } }
+@keyframes ps-spin { to { rotate: 360deg; } }
+@keyframes ps-lane { to { background-position: -96px 0; } }
+@keyframes ps-blink { 50% { opacity: 0.25; } }
+[data-site="auto-workshop-04"] .ps-count { --mm: 30; --ss: 0; }
+[data-site="auto-workshop-04"] .ps-mm::after { counter-reset: mm var(--mm); content: counter(mm, decimal-leading-zero); }
+[data-site="auto-workshop-04"] .ps-ss::after { counter-reset: ss var(--ss); content: counter(ss, decimal-leading-zero); }
+[data-site="auto-workshop-04"] .ps-hand { transform-box: view-box; transform-origin: 200px 228px; animation: ps-spin 60s linear infinite; }
+[data-site="auto-workshop-04"] .ps-hand-sm { animation: ps-spin 4s linear infinite; transform-origin: 50% 100%; }
+[data-site="auto-workshop-04"] .ps-lane { animation: ps-lane 1.2s linear infinite; }
+[data-site="auto-workshop-04"] .ps-blink { animation: ps-blink 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-site="auto-workshop-04"] .ps-count { animation: ps-mm 1800s steps(29, jump-none) 1s infinite, ps-ss 60s steps(59, jump-none) 1s infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-site="auto-workshop-04"] :is(.ps-hand, .ps-hand-sm, .ps-lane, .ps-blink) { animation: none; }
+}

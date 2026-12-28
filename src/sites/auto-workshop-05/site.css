@@ -1,0 +1,30 @@
+/* Tailwind utilities for the Heritage Restorations website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="auto-workshop-05"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="auto-workshop-05"]) { background: #1a1416; }
+
+/* site */
+@keyframes hr-spot { from { opacity: 0; } 30% { opacity: 0.4; } 38% { opacity: 0.15; } to { opacity: 1; } }
+@keyframes hr-odo { from { translate: 0 0; } }
+[data-site="auto-workshop-05"] .hr-spot { animation: hr-spot 2.2s ease-out .3s both; }
+[data-site="auto-workshop-05"] .hr-odo { translate: 0 calc(var(--n) * -1.2em); }
+@supports (animation-timeline: view()) {
+  [data-site="auto-workshop-05"] .hr-odo { animation: hr-odo cubic-bezier(.2,.7,.2,1) both; animation-timeline: view(); animation-range: entry 40% cover 55%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-site="auto-workshop-05"] :is(.hr-spot, .hr-odo) { animation: none; }
+}

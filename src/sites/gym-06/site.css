@@ -1,0 +1,29 @@
+/* Tailwind utilities for the Core Pilates Studio website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="gym-06"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="gym-06"]) { background: #e8eee8; }
+
+/* site */
+[data-site="gym-06"] .pc-v{animation:pc-roll 7s ease-in-out infinite;transform-origin:50% 0}
+@keyframes pc-roll{0%,12%,88%,100%{transform:translateX(0) rotate(0)}42%,58%{transform:translateX(var(--x)) rotate(var(--r))}}
+[data-site="gym-06"] .pc-carriage{animation:pc-glide 3.4s ease-in-out infinite}
+[data-site="gym-06"] .pc-spring{animation:pc-stretch 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:0 50%}
+@keyframes pc-glide{50%{transform:translateX(70px)}}
+@keyframes pc-stretch{50%{transform:scaleX(var(--k))}}
+[data-site="gym-06"] .pc-bounce{animation:pc-bounce 2.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes pc-bounce{50%{transform:scaleY(.6)}}
+@media (prefers-reduced-motion:reduce){[data-site="gym-06"] .pc-v,[data-site="gym-06"] .pc-carriage,[data-site="gym-06"] .pc-spring,[data-site="gym-06"] .pc-bounce{animation:none}}

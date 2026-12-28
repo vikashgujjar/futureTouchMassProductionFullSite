@@ -1,0 +1,14 @@
+/* Tailwind utilities for the boutiques templates only. Scoped, so visiting several industries in one session can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@source "./";
+@source "../../components/ui";
+@source "../../components/animations";
+@source "../../components/fx";
+
+@layer utilities {
+  :where([data-industry="boutiques"]) {
+    @tailwind utilities source(none);
+  }
+}

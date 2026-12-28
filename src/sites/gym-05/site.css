@@ -1,0 +1,38 @@
+/* Tailwind utilities for the Knockout Boxing Club website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="gym-05"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="gym-05"]) { background: #ebe7df; }
+
+/* site */
+@property --kb-m { syntax: "<integer>"; inherits: true; initial-value: 2; }
+@property --kb-s { syntax: "<integer>"; inherits: true; initial-value: 59; }
+@keyframes kb-m { from { --kb-m: 2; } to { --kb-m: -1; } }
+@keyframes kb-s { from { --kb-s: 59; } to { --kb-s: -1; } }
+@keyframes kb-bell { 0%, 100% { rotate: 0deg; } 10%, 30% { rotate: -18deg; } 20%, 40% { rotate: 18deg; } 50% { rotate: 0deg; } }
+@keyframes kb-hit { 0% { scale: .4; opacity: 0; } 60% { scale: 1.18; opacity: 1; } 100% { scale: 1; } }
+@keyframes kb-sway { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
+@keyframes kb-punch { 0% { rotate: 0deg; } 25% { rotate: 14deg; } 55% { rotate: -8deg; } 80% { rotate: 4deg; } 100% { rotate: 0deg; } }
+[data-site="gym-05"] .kb-clock { animation: kb-m 180s steps(3, end) infinite, kb-s 60s steps(60, end) infinite; counter-reset: m var(--kb-m) s var(--kb-s); }
+[data-site="gym-05"] .kb-clock::after { content: counter(m) ":" counter(s, decimal-leading-zero); }
+[data-site="gym-05"] .kb-bell { animation: kb-bell 1.2s ease-in-out .4s 2; }
+[data-site="gym-05"] .kb-hit { animation: kb-hit .45s cubic-bezier(.2,.9,.3,1.4) both; }
+[data-site="gym-05"] .kb-swing { animation: kb-sway 4s ease-in-out infinite; }
+[data-site="gym-05"] .group:hover .kb-swing { animation: kb-punch .9s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  [data-site="gym-05"] :is(.kb-bell, .kb-hit, .kb-swing) { animation: none !important; }
+  [data-site="gym-05"] .kb-clock { animation: none; --kb-m: 3; --kb-s: 0; }
+}

@@ -1,0 +1,25 @@
+/* Tailwind utilities for the Ohm & Co. website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="plumber-10"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="plumber-10"]) { background: #f4efe6; }
+
+/* site */
+@keyframes oc-sway { 0%, 100% { rotate: -2.5deg; } 50% { rotate: 2.5deg; } }
+@keyframes oc-glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.82; } }
+[data-site="plumber-10"] .oc-sway { animation: oc-sway 7s ease-in-out infinite; }
+[data-site="plumber-10"] .oc-glow, [data-site="plumber-10"] .oc-cone { animation: oc-glow 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { [data-site="plumber-10"] :is(.oc-sway, .oc-glow, .oc-cone) { animation: none; } }

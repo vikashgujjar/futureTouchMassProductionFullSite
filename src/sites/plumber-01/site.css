@@ -1,0 +1,26 @@
+/* Tailwind utilities for the FlowRight Plumbing website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="plumber-01"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="plumber-01"]) { background: #eef1f4; }
+
+/* site */
+
+.fr-needle { rotate: var(--a); animation: fr-needle 1.6s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes fr-needle { from { rotate: -120deg; } }
+.fr-flow { animation: fr-flow 1.4s linear infinite; }
+@keyframes fr-flow { to { translate: -56px 0; } }
+@media (prefers-reduced-motion: reduce) { .fr-needle, .fr-flow { animation: none; } }

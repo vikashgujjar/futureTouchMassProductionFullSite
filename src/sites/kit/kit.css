@@ -1,0 +1,115 @@
+/*
+ * Behaviour shared by every website, done in CSS so a page needs (almost) no JavaScript:
+ *   .sh        sticky header; --sh goes 0 → 1 over the first 140px of scrolling, so headers can tighten and fill in.
+ *   .ld-*      entrance animations for what is on screen when the page loads.
+ *   .sv-*      scroll reveals tied to the element's own view timeline (no observer script).
+ *   .menu      the mobile menu, a native popover.
+ *   .faq       a <details> accordion that animates open.
+ * Browsers without scroll timelines simply show everything, and the header starts in its filled state.
+ */
+@property --sh { syntax: "<number>"; inherits: true; initial-value: 1; }
+
+.sh { position: sticky; top: 0; z-index: 60; }
+@supports (animation-timeline: scroll()) {
+  .sh { animation: kit-sh linear both; animation-timeline: scroll(root block); animation-range: 0 140px; }
+}
+@keyframes kit-sh { from { --sh: 0; } to { --sh: 1; } }
+
+[data-site] [id] { scroll-margin-top: 7rem; }
+[data-site] { scroll-behavior: smooth; }
+html:has([data-site]) { scroll-behavior: smooth; }
+
+/* ── Load animations ── */
+.ld-up, .ld-fade, .ld-clip, .ld-scale, .ld-blur, .ld-left, .ld-right, .ld-word {
+  animation: var(--ld) 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both;
+}
+.ld-up { --ld: kit-up; }
+.ld-fade { --ld: kit-fade; }
+.ld-clip { --ld: kit-clip; animation-duration: 1.4s; }
+.ld-scale { --ld: kit-scale; animation-duration: 1.6s; }
+.ld-blur { --ld: kit-blur; }
+.ld-left { --ld: kit-left; }
+.ld-right { --ld: kit-right; }
+.ld-word { --ld: kit-word; display: inline-block; }
+@keyframes kit-up { from { opacity: 0; translate: 0 40px; } }
+@keyframes kit-fade { from { opacity: 0; } }
+@keyframes kit-clip { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes kit-scale { from { opacity: 0; scale: 1.12; } }
+@keyframes kit-blur { from { opacity: 0; filter: blur(14px); translate: 0 14px; } }
+@keyframes kit-left { from { opacity: 0; translate: -48px 0; } }
+@keyframes kit-right { from { opacity: 0; translate: 48px 0; } }
+@keyframes kit-word { from { translate: 0 110%; } }
+
+/* ── Scroll reveals ── */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sv-up, .sv-fade, .sv-clip, .sv-clip-x, .sv-scale, .sv-left, .sv-right, .sv-rise, .sv-blur, .sv-zoom {
+      animation: var(--sv) linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+    .sv-up { --sv: kit-up; }
+    .sv-fade { --sv: kit-fade; }
+    .sv-clip { --sv: kit-clip; }
+    .sv-clip-x { --sv: kit-clip-x; }
+    .sv-scale { --sv: kit-sv-scale; }
+    .sv-left { --sv: kit-left; }
+    .sv-right { --sv: kit-right; }
+    .sv-blur { --sv: kit-blur; }
+    .sv-rise { --sv: kit-rise; animation-range: entry 0% cover 40%; }
+    /* A photo that slowly zooms out while it crosses the screen. */
+    .sv-zoom { --sv: kit-zoom; animation-range: cover 0% cover 100%; }
+    /* Stagger: children of .sv-kids start a little later each. */
+    .sv-kids > * { animation: kit-up linear both; animation-timeline: view(); animation-range: entry calc(var(--i, 0) * 6%) cover calc(24% + var(--i, 0) * 6%); }
+    .sv-kids > :nth-child(2) { --i: 1; } .sv-kids > :nth-child(3) { --i: 2; } .sv-kids > :nth-child(4) { --i: 3; }
+    .sv-kids > :nth-child(5) { --i: 1; } .sv-kids > :nth-child(6) { --i: 2; } .sv-kids > :nth-child(7) { --i: 3; } .sv-kids > :nth-child(8) { --i: 4; }
+    /* Horizontal progress bar driven by the whole page's scroll. */
+    .sv-progress { transform-origin: 0 50%; animation: kit-progress linear both; animation-timeline: scroll(root block); }
+  }
+}
+@keyframes kit-clip-x { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes kit-sv-scale { from { opacity: 0; scale: 0.88; } }
+@keyframes kit-rise { from { opacity: 0; translate: 0 120px; rotate: -3deg; } }
+@keyframes kit-zoom { from { scale: 1.18; } to { scale: 1; } }
+@keyframes kit-progress { from { scale: 0 1; } to { scale: 1 1; } }
+
+/* ── Menu (native popover) ── */
+.menu {
+  inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 0;
+  opacity: 0; translate: 0 -2%;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), translate 0.45s cubic-bezier(0.16, 1, 0.3, 1), display 0.45s allow-discrete, overlay 0.45s allow-discrete;
+}
+.menu:popover-open { opacity: 1; translate: 0 0; }
+@starting-style { .menu:popover-open { opacity: 0; translate: 0 -2%; } }
+.menu::backdrop { background: transparent; }
+.menu:popover-open .menu-item { animation: kit-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) calc(0.08s + var(--i, 0) * 0.05s) both; }
+html:has(.menu:popover-open) { overflow: hidden; }
+
+/* ── FAQ (<details>) ── */
+.faq summary { list-style: none; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq .faq-icon { transition: rotate 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.faq[open] .faq-icon { rotate: 45deg; }
+.faq::details-content { block-size: 0; overflow: clip; transition: block-size 0.45s cubic-bezier(0.16, 1, 0.3, 1), content-visibility 0.45s allow-discrete; }
+.faq[open]::details-content { block-size: auto; }
+@supports (interpolate-size: allow-keywords) { :root:has(.faq) { interpolate-size: allow-keywords; } }
+
+/* ── Endless marquee ── */
+.marquee { display: flex; width: max-content; animation: kit-marquee var(--speed, 40s) linear infinite; }
+.marquee[data-reverse] { animation-direction: reverse; }
+@keyframes kit-marquee { to { translate: -50% 0; } }
+
+/* Long sections below the fold skip rendering work until they are near the screen. */
+.lazy-section { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* ── Preview badge (marketplace link, not part of the business's design) ── */
+.kit-pill {
+  position: fixed; left: 12px; bottom: 12px; z-index: 55; display: flex; align-items: center; gap: 2px;
+  padding: 4px; border-radius: 999px; background: rgb(12 12 13 / 0.86); color: #fff; backdrop-filter: blur(12px);
+  font: 500 12px/1 ui-sans-serif, system-ui, sans-serif; box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+}
+.kit-pill a { padding: 8px 12px; border-radius: 999px; color: rgb(255 255 255 / 0.8); text-decoration: none; white-space: nowrap; }
+.kit-pill a:hover { background: rgb(255 255 255 / 0.12); color: #fff; }
+.kit-pill a[data-strong] { background: #d9ff3f; color: #0c0c0d; }
+html:has(.menu:popover-open) .kit-pill { visibility: hidden; }
+@media (max-width: 640px) { .kit-pill [data-wide] { display: none; } }

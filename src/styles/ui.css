@@ -1,0 +1,47 @@
+/* Small interface animations (menu, accordion, tabs, floating badges, parallax) done without a JavaScript library. */
+.ui-rise { animation: ui-rise 0.3s ease-out var(--ui-delay, 0s) both; }
+@keyframes ui-rise { from { opacity: 0; translate: 0 12px; } }
+
+/* Accordion panel: animates between 0 and its natural height. */
+.ui-fold { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s; }
+.ui-fold[data-open="true"] { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+.ui-fold > * { min-height: 0; overflow: hidden; }
+
+/* Mobile menu panels: slide or fade in when mounted, and back out while data-open is "false". */
+.ui-panel { transition: translate 0.55s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.55s cubic-bezier(0.76, 0, 0.24, 1), clip-path 0.55s cubic-bezier(0.76, 0, 0.24, 1); }
+.ui-fullscreen { clip-path: circle(150% at 95% 5%); }
+.ui-drawer[data-open="false"] { translate: 100% 0; }
+.ui-sheet[data-open="false"] { translate: 0 100%; }
+.ui-dropdown[data-open="false"] { opacity: 0; translate: 0 -12px; }
+.ui-backdrop[data-open="false"] { opacity: 0; }
+.ui-fullscreen[data-open="false"] { clip-path: circle(0% at 95% 5%); }
+@starting-style {
+  .ui-drawer { translate: 100% 0; }
+  .ui-sheet { translate: 0 100%; }
+  .ui-dropdown { opacity: 0; translate: 0 -12px; }
+  .ui-backdrop { opacity: 0; }
+  .ui-fullscreen { clip-path: circle(0% at 95% 5%); }
+}
+
+/* A blurred header (or a blurred box inside it) becomes the box its fixed children are measured against, which would squash the open menu into the
+   header; without it the menu fills the screen. The header also has to rise above the page while the menu is open. */
+[data-industry] :has(.ui-panel) { backdrop-filter: none; }
+[data-industry] header:has(.ui-panel) { z-index: 90; }
+body:has(.ui-panel) .preview-bar { visibility: hidden; }
+
+.ui-float { animation: ui-float calc(var(--ui-t, 5s) / 2) ease-in-out infinite alternate; }
+@keyframes ui-float { to { translate: 0 var(--ui-y, -10px); } }
+
+.ui-tilt { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* The frame carries the timeline. An overflow-hidden ancestor would count as the scroller and freeze it, so clip there. */
+    [data-industry] .overflow-hidden:has(.fx-frame) { overflow: clip; }
+    .fx-frame { view-timeline: --fx-frame block; }
+    .fx-parallax { animation: fx-parallax linear both; animation-timeline: --fx-frame; }
+    @keyframes fx-parallax { from { translate: 0 calc(var(--fx-by) * -1); } to { translate: 0 var(--fx-by); } }
+    .fx-scroll-zoom { animation: fx-scroll-zoom linear both; animation-timeline: --fx-frame; }
+    @keyframes fx-scroll-zoom { from { scale: var(--fx-from); } to { scale: var(--fx-to); } }
+  }
+}

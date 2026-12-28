@@ -1,0 +1,23 @@
+/* Tailwind utilities for the Circuit House website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="plumber-06"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="plumber-06"]) { background: #0d0c1d; }
+
+/* site */
+@keyframes ch-progress { from { width: 0; } to { width: 100%; } }
+[data-site="plumber-06"] .ch-progress { width: 100%; animation: ch-progress 2.4s cubic-bezier(.5,0,.2,1) 0.3s both; }
+@media (prefers-reduced-motion: reduce) { [data-site="plumber-06"] .ch-progress { animation: none; } }

@@ -1,0 +1,43 @@
+/* Tailwind utilities for the Kōji Ramen Bar website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="restaurant-04"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="restaurant-04"]) { background: #f4efe6; }
+
+/* site */
+[data-site="restaurant-04"] .kj-stub { -webkit-mask: radial-gradient(circle 7px at 0 50%, #0000 98%, #000) 0 0 / 51% 22px repeat-y, radial-gradient(circle 7px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 22px repeat-y; mask: radial-gradient(circle 7px at 0 50%, #0000 98%, #000) 0 0 / 51% 22px repeat-y, radial-gradient(circle 7px at 100% 50%, #0000 98%, #000) 100% 0 / 51% 22px repeat-y; border-radius: 6px; }
+[data-site="restaurant-04"] .kj-ticket { animation: kj-ticket .9s .5s cubic-bezier(.3,1.3,.5,1) both; }
+@keyframes kj-ticket { from { transform: translateY(-105%); } to { transform: translateY(0); } }
+[data-site="restaurant-04"] .kj-blink { animation: kj-blink 1.8s var(--d,0s) steps(2) infinite; }
+@keyframes kj-blink { 50% { opacity: .25; } }
+[data-site="restaurant-04"] .kj-broth { fill: #f6efe0; }
+[data-site="restaurant-04"] .kj-hand { transform-box: view-box; transform-origin: 100px 100px; }
+[data-site="restaurant-04"] .kj-steam { animation: kj-steam 3.2s var(--d,0s) ease-in-out infinite; }
+@keyframes kj-steam { 0% { transform: translateY(20px) scaleY(.6); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-30px) scaleY(1.2); opacity: 0; } }
+[data-site="restaurant-04"] .kj-flame { transform-origin: 50% 100%; animation: kj-flame .9s var(--d,0s) ease-in-out infinite alternate; }
+@keyframes kj-flame { from { transform: scaleY(.75); background: #e8a13a; } to { transform: scaleY(1.15); } }
+[data-site="restaurant-04"] .kj-noren { transform-origin: 50% 0; animation: kj-noren 5s var(--d,0s) ease-in-out infinite; }
+@keyframes kj-noren { 0%, 100% { transform: skewX(0); } 50% { transform: skewX(-3deg); } }
+[data-site="restaurant-04"] .kj-neon { text-shadow: 0 0 18px rgb(215 38 30 / .8), 0 0 50px rgb(215 38 30 / .5); }
+@supports (animation-timeline: view()) {
+  [data-site="restaurant-04"] .kj-hand { animation: kj-hand linear both; animation-timeline: view(); animation-range: entry 30% cover 60%; }
+  [data-site="restaurant-04"] .kj-broth { animation: kj-broth linear both; animation-timeline: view(); animation-range: entry 30% cover 60%; }
+}
+@keyframes kj-hand { from { rotate: 0deg; } to { rotate: 360deg; } }
+@keyframes kj-broth { from { fill: #c99a55; } to { fill: #f6efe0; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-site="restaurant-04"] .kj-ticket, [data-site="restaurant-04"] .kj-blink, [data-site="restaurant-04"] .kj-steam, [data-site="restaurant-04"] .kj-flame, [data-site="restaurant-04"] .kj-noren, [data-site="restaurant-04"] .kj-hand, [data-site="restaurant-04"] .kj-broth { animation: none; }
+}

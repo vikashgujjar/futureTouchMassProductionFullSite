@@ -1,0 +1,24 @@
+/* Tailwind utilities for the Halo Hair Lab website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="beauty-salon-10"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="beauty-salon-10"]) { background: #f4efe8; }
+
+/* site */
+
+.hl-sway { transform-origin: 50% 0; animation: hl-sway 6s ease-in-out infinite alternate; }
+@keyframes hl-sway { from { rotate: -1.6deg; } to { rotate: 1.6deg; } }
+@media (prefers-reduced-motion: reduce) { .hl-sway { animation: none; } }

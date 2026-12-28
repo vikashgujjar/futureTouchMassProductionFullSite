@@ -1,0 +1,30 @@
+/* Tailwind utilities for the Noor Couture website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="boutique-01"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="boutique-01"]) { background: #f6f1e7; }
+
+/* site */
+[data-site="boutique-01"] .nc-shears { offset-rotate: auto; animation: nc-cut 14s linear infinite; }
+@keyframes nc-cut { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+[data-site="boutique-01"] .nc-tape { animation: nc-tape 40s linear infinite; }
+@keyframes nc-tape { to { transform: translateX(-50%); } }
+@supports (animation-timeline: scroll()) {
+  [data-site="boutique-01"] .nc-tape { animation: nc-tape linear both; animation-timeline: scroll(root); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-site="boutique-01"] :is(.nc-shears, .nc-tape) { animation: none !important; }
+}

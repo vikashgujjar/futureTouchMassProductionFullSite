@@ -1,0 +1,35 @@
+/* Tailwind utilities for the Summit Fitness Club website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="gym-10"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="gym-10"]) { background: #f4efe6; }
+
+/* site */
+[data-site="gym-10"] .sm-tilt { animation: sm-tilt 9s ease-in-out infinite; }
+@keyframes sm-tilt { 0%, 100% { transform: rotateY(-14deg) rotateX(6deg); } 50% { transform: rotateY(14deg) rotateX(-4deg); } }
+[data-site="gym-10"] .sm-foil { animation: sm-foil 9s ease-in-out infinite; }
+@keyframes sm-foil { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+[data-site="gym-10"] .sm-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sm-draw 2.4s .2s cubic-bezier(.4,0,.2,1) forwards; }
+@keyframes sm-draw { to { stroke-dashoffset: 0; } }
+[data-site="gym-10"] .sm-bar { transform-origin: 0 50%; animation: sm-bar 1.4s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes sm-bar { from { transform: scaleX(0); } }
+@supports (animation-timeline: view()) {
+  [data-site="gym-10"] .sm-draw { animation: sm-draw linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
+  [data-site="gym-10"] .sm-bar { animation: sm-bar linear both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-site="gym-10"] :is(.sm-tilt, .sm-foil, .sm-draw, .sm-bar) { animation: none !important; stroke-dashoffset: 0; }
+}

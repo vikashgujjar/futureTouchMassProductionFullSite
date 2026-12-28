@@ -1,0 +1,31 @@
+/* Tailwind utilities for the Highway Tyres website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="auto-workshop-07"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="auto-workshop-07"]) { background: #e9e7e1; }
+
+/* site */
+@keyframes ht-tread { to { background-position: 600px 0, 600px 0; } }
+@keyframes ht-roll { from { rotate: 0deg; } to { rotate: 50deg; } }
+@keyframes ht-wear { from { height: 100%; } to { height: 22%; } }
+[data-site="auto-workshop-07"] .ht-wear { height: 22%; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-site="auto-workshop-07"] .ht-tread { animation: ht-tread linear both; animation-timeline: scroll(root block); }
+    [data-site="auto-workshop-07"] .ht-roll { animation: ht-roll linear both; animation-timeline: scroll(root block); animation-range: 0 900px; }
+    [data-site="auto-workshop-07"] .ht-wear { animation: ht-wear cubic-bezier(.3,.6,.3,1) both; animation-timeline: view(); animation-range: entry 30% cover 60%; }
+  }
+}

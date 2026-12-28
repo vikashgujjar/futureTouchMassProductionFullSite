@@ -1,0 +1,25 @@
+/* Tailwind utilities for the Sharma & Sons Plumbing website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="plumber-03"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="plumber-03"]) { background: #fbf3e2; }
+
+/* site */
+@keyframes ss-swing { 0%, 100% { rotate: -0.8deg; } 50% { rotate: 0.8deg; } }
+@keyframes ss-shutter { 0%, 20% { scale: 1 1; } 70%, 100% { scale: 1 0.4; } }
+[data-site="plumber-03"] .ss-swing { animation: ss-swing 6s ease-in-out infinite; }
+[data-site="plumber-03"] .ss-shutter { transform-box: fill-box; transform-origin: top; animation: ss-shutter 2.4s cubic-bezier(.6,0,.2,1) 0.4s both; }
+@media (prefers-reduced-motion: reduce) { [data-site="plumber-03"] .ss-swing, [data-site="plumber-03"] .ss-shutter { transform-box: fill-box; transform-origin: top; animation: none; } }

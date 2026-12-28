@@ -1,0 +1,111 @@
+/* Design tokens and custom utilities, shared by app/(gallery)/gallery.css and every industry stylesheet in styles/industries. */
+/* ───────────────────────── Design tokens ───────────────────────── */
+@theme inline {
+  /* Gallery (marketplace) palette */
+  --color-ink: #0c0c0d;
+  --color-ink-2: #151517;
+  --color-ink-3: #1f1f22;
+  --color-bone: #f3efe8;
+  --color-bone-2: #e7e1d6;
+  --color-mist: #a6a29b;
+  --color-signal: #d9ff3f;
+  --color-ember: #ff5a36;
+
+  /* Type families – one utility per font, e.g. `font-playfair` */
+  --font-sans: var(--f-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--f-instrument-serif), Georgia, serif;
+  --font-inter-tight: var(--f-inter-tight);
+  --font-instrument-serif: var(--f-instrument-serif);
+  --font-instrument-sans: var(--f-instrument-sans);
+  --font-playfair: var(--f-playfair);
+  --font-cormorant: var(--f-cormorant);
+  --font-dm-serif: var(--f-dm-serif);
+  --font-fraunces: var(--f-fraunces);
+  --font-bodoni: var(--f-bodoni);
+  --font-syne: var(--f-syne);
+  --font-space-grotesk: var(--f-space-grotesk);
+  --font-manrope: var(--f-manrope);
+  --font-archivo: var(--f-archivo);
+  --font-archivo-black: var(--f-archivo-black);
+  --font-bebas: var(--f-bebas);
+  --font-oswald: var(--f-oswald);
+  --font-anton: var(--f-anton);
+  --font-unbounded: var(--f-unbounded);
+  --font-outfit: var(--f-outfit);
+  --font-sora: var(--f-sora);
+  --font-jakarta: var(--f-jakarta);
+  --font-baskerville: var(--f-baskerville);
+  --font-italiana: var(--f-italiana);
+  --font-marcellus: var(--f-marcellus);
+  --font-josefin: var(--f-josefin);
+  --font-montserrat: var(--f-montserrat);
+  --font-lora: var(--f-lora);
+  --font-garamond: var(--f-garamond);
+  --font-barlow-condensed: var(--f-barlow-condensed);
+  --font-chakra: var(--f-chakra);
+  --font-plex-sans: var(--f-plex-sans);
+  --font-plex-mono: var(--f-plex-mono);
+  --font-jetbrains: var(--f-jetbrains);
+  --font-poppins: var(--f-poppins);
+  --font-figtree: var(--f-figtree);
+  --font-bricolage: var(--f-bricolage);
+  --font-gloock: var(--f-gloock);
+  --font-young-serif: var(--f-young-serif);
+  --font-red-hat: var(--f-red-hat);
+  --font-rubik: var(--f-rubik);
+  --font-epilogue: var(--f-epilogue);
+  --font-work-sans: var(--f-work-sans);
+  --font-dm-sans: var(--f-dm-sans);
+  --font-urbanist: var(--f-urbanist);
+  --font-tenor: var(--f-tenor);
+  --font-cinzel: var(--f-cinzel);
+  --font-hanken: var(--f-hanken);
+  --font-newsreader: var(--f-newsreader);
+  --font-caveat: var(--f-caveat);
+  --font-teko: var(--f-teko);
+  --font-rajdhani: var(--f-rajdhani);
+  --font-nunito: var(--f-nunito);
+  --font-fredoka: var(--f-fredoka);
+  --font-zilla: var(--f-zilla);
+  --font-prata: var(--f-prata);
+  --font-abril: var(--f-abril);
+  --font-kanit: var(--f-kanit);
+  --font-mulish: var(--f-mulish);
+  --font-syncopate: var(--f-syncopate);
+  --font-six-caps: var(--f-six-caps);
+  --font-michroma: var(--f-michroma);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-marquee-rev: marquee 38s linear infinite reverse;
+  --animate-spin-slow: spin 18s linear infinite;
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+@utility text-balance { text-wrap: balance; }
+@utility text-pretty { text-wrap: pretty; }
+
+@utility grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@utility text-outline {
+  -webkit-text-stroke: 1px currentColor;
+  -webkit-text-fill-color: transparent;
+}

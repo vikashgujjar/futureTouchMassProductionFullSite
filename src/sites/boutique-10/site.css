@@ -1,0 +1,26 @@
+/* Tailwind utilities for the Rang Mahal Textiles website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="boutique-10"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="boutique-10"]) { background: #fbf3e4; }
+
+/* site */
+[data-site="boutique-10"] .rm-unroll { animation: rm-unroll 1.6s .5s cubic-bezier(.5,0,.2,1) both; }
+@keyframes rm-unroll { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+[data-site="boutique-10"] .rm-rule { background-image: repeating-linear-gradient(90deg, rgb(42 26 18/.6) 0 1px, transparent 1px 10px), linear-gradient(180deg, #e9c46a, #b8892f); background-size: 100% 30%, auto; background-repeat: no-repeat; background-position: bottom, 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  [data-site="boutique-10"] .rm-unroll { animation: none; }
+}

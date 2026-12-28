@@ -1,0 +1,29 @@
+/* Tailwind utilities for the Masala Darbar website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="restaurant-02"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="restaurant-02"]) { background: #fbf1df; }
+
+/* site */
+[data-site="restaurant-02"] .md-lid { animation: md-lid 1.4s .9s cubic-bezier(.4,0,.2,1) both; }
+@keyframes md-lid { from { translate: -50% 0; rotate: 0deg; } to { translate: -50% -42%; rotate: -9deg; } }
+[data-site="restaurant-02"] .md-steam { opacity: 0; animation: md-steam 3.6s ease-out infinite; }
+@keyframes md-steam { 0% { opacity: 0; transform: translateY(40%) scaleX(.6); } 30% { opacity: .9; } 100% { opacity: 0; transform: translateY(-60%) scaleX(1.4) rotate(8deg); } }
+[data-site="restaurant-02"] .md-paper { background: #fffaf0 repeating-linear-gradient(0deg, transparent 0 22px, rgb(192 138 45/.06) 22px 23px); box-shadow: inset 12px 0 18px -12px rgb(0 0 0/.25), inset -12px 0 18px -12px rgb(0 0 0/.25); }
+@media (prefers-reduced-motion: reduce) {
+  [data-site="restaurant-02"] .md-lid { animation: none; translate: -50% -42%; rotate: -9deg; }
+  [data-site="restaurant-02"] .md-steam { animation: none; opacity: .5; }
+}

@@ -1,0 +1,47 @@
+/* Tailwind utilities for the Linen Loom website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="boutique-05"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="boutique-05"]) { background: #f7f5ef; }
+
+/* site */
+[data-site="boutique-05"] .ll-selv { background: repeating-linear-gradient(90deg, #26365c 0 6px, #c9a227 6px 9px, #26365c 9px 15px, #a4452c 15px 18px); }
+[data-site="boutique-05"] .ll-weave { background-image: repeating-linear-gradient(0deg, rgb(255 255 255/.10) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(0 0 0/.08) 0 1px, transparent 1px 3px); }
+[data-site="boutique-05"] .ll-cloth { animation: ll-dip 2.4s .3s cubic-bezier(.6,0,.3,1) both; }
+@keyframes ll-dip { 0% { translate: -50% -8%; } 35%, 45% { translate: -50% 34%; } 100% { translate: -50% 0; } }
+[data-site="boutique-05"] .ll-dye { animation: ll-oxid 5s .3s ease-out both; }
+@keyframes ll-oxid { 0%, 8% { background-color: #e9e2d0; } 30% { background-color: #4f7a5a; } 45% { background-color: #3f6e5c; } 100% { background-color: #26365c; } }
+[data-site="boutique-05"] .ll-drip { opacity: 0; animation: ll-drip 2.4s ease-in infinite; }
+@keyframes ll-drip { 0% { opacity: 0; transform: translateY(0) scale(.6); } 10% { opacity: 1; transform: translateY(0) scale(1); } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(120px) scale(.8); } }
+[data-site="boutique-05"] .ll-ripple { animation: ll-ripple 2.8s ease-out infinite; }
+@keyframes ll-ripple { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.2); opacity: 0; } }
+[data-site="boutique-05"] .ll-swing { animation: ll-swing 4.5s ease-in-out infinite; }
+@keyframes ll-swing { 0%, 100% { rotate: -3deg; } 50% { rotate: 3deg; } }
+[data-site="boutique-05"] .ll-pink { transition: clip-path .5s; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+[data-site="boutique-05"] a:hover .ll-pink { clip-path: polygon(0 0, 100% 0, 100% 92%, 92% 100%, 0 100%); }
+@supports (animation-timeline: view()) {
+  [data-site="boutique-05"] .ll-thread { stroke-dasharray: 1; animation: ll-sew linear both; animation-timeline: view(); animation-range: entry 10% cover 55%; }
+  @keyframes ll-sew { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  [data-site="boutique-05"] .ll-st { animation: ll-st linear both; animation-timeline: view(); animation-range: entry calc(var(--i) * 2.5%) entry calc(var(--i) * 2.5% + 40%); }
+  @keyframes ll-st { from { opacity: 0; } to { opacity: 1; } }
+}
+[data-site="boutique-05"] .ll-thread { stroke-dasharray: .012 .012; }
+@supports (animation-timeline: view()) { [data-site="boutique-05"] .ll-thread { stroke-dasharray: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-site="boutique-05"] .ll-cloth, [data-site="boutique-05"] .ll-dye, [data-site="boutique-05"] .ll-ripple, [data-site="boutique-05"] .ll-swing, [data-site="boutique-05"] .ll-thread, [data-site="boutique-05"] .ll-st { animation: none; }
+  [data-site="boutique-05"] .ll-drip { animation: none; opacity: 0; }
+  [data-site="boutique-05"] .ll-thread { stroke-dasharray: .012 .012; stroke-dashoffset: 0; }
+}

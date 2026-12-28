@@ -1,0 +1,34 @@
+/* Tailwind utilities for the DrainPro website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="plumber-09"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="plumber-09"]) { background: #0a0d0a; }
+
+/* site */
+@property --dp-m { syntax: "<integer>"; inherits: false; initial-value: 0; }
+@keyframes dp-dist { from { --dp-m: 0; } to { --dp-m: 30; } }
+@keyframes dp-blink { 50% { opacity: 0; } }
+@keyframes dp-sweep { to { rotate: 360deg; } }
+@keyframes dp-ping { from { scale: 1; opacity: 1; } to { scale: 3.2; opacity: 0; } }
+@keyframes dp-scan { from { background-position: 0 0; } to { background-position: 0 40px; } }
+[data-site="plumber-09"] .dp-dist::after { counter-reset: m var(--dp-m); content: counter(m); }
+[data-site="plumber-09"] .dp-dist { animation: dp-dist 30s linear infinite; }
+[data-site="plumber-09"] .dp-blink { animation: dp-blink 1.1s steps(1) infinite; }
+[data-site="plumber-09"] .dp-blink-slow { animation: dp-blink 2s steps(1) infinite; }
+[data-site="plumber-09"] .dp-sweep { animation: dp-sweep 4s linear infinite; }
+[data-site="plumber-09"] .dp-ping { animation: dp-ping 2s ease-out var(--d, 0s) infinite; }
+[data-site="plumber-09"] .dp-scan { animation: dp-scan 1.2s linear infinite; }
+@media (prefers-reduced-motion: reduce) { [data-site="plumber-09"] :is(.dp-dist, .dp-blink, .dp-blink-slow, .dp-sweep, .dp-ping, .dp-scan) { animation: none; } [data-site="plumber-09"] .dp-dist { --dp-m: 12; } }

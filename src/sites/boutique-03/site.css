@@ -1,0 +1,27 @@
+/* Tailwind utilities for the Thread & Theory website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="boutique-03"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="boutique-03"]) { background: #f2efe6; }
+
+/* site */
+[data-site="boutique-03"] .tt-mis { animation: tt-mis 4s steps(1) infinite; }
+@keyframes tt-mis { 0%, 100% { text-shadow: 4px 3px 0 rgb(255 72 176 / .85), -3px -2px 0 rgb(0 120 191 / .75); } 47% { text-shadow: 6px 2px 0 rgb(255 72 176 / .85), -2px -3px 0 rgb(0 120 191 / .75); } 50% { text-shadow: 3px 4px 0 rgb(255 72 176 / .85), -4px -1px 0 rgb(0 120 191 / .75); } }
+[data-site="boutique-03"] .tt-ticker { animation: tt-ticker 30s linear infinite; }
+@keyframes tt-ticker { to { transform: translateX(-33.333%); } }
+[data-site="boutique-03"] .tt-wobble { animation: tt-wobble 5s ease-in-out infinite; }
+@keyframes tt-wobble { 0%, 100% { rotate: -10deg; } 50% { rotate: 8deg; } }
+@media (prefers-reduced-motion: reduce) { [data-site="boutique-03"] :is(.tt-mis, .tt-ticker, .tt-wobble) { animation: none !important; } }

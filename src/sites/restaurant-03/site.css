@@ -1,0 +1,32 @@
+/* Tailwind utilities for the Trattoria Nonna website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="restaurant-03"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="restaurant-03"]) { background: #fbf8f1; }
+
+/* site */
+[data-site="restaurant-03"] .nt-board { background: repeating-linear-gradient(92deg, rgb(0 0 0/.05) 0 2px, transparent 2px 22px), linear-gradient(160deg, #c99460, #a8743f 60%, #94622f); }
+[data-site="restaurant-03"] .nt-gingham { background: repeating-linear-gradient(0deg, rgb(200 52 31/.55) 0 12px, transparent 12px 24px), repeating-linear-gradient(90deg, rgb(200 52 31/.55) 0 12px, #fffdf6 12px 24px); }
+[data-site="restaurant-03"] .nt-lined { background-image: repeating-linear-gradient(180deg, transparent 0 41px, rgb(63 106 45/.18) 41px 42px); }
+[data-site="restaurant-03"] .nt-sheet { animation: nt-sheet 1.6s .4s cubic-bezier(.5,0,.3,1) both; }
+@keyframes nt-sheet { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+[data-site="restaurant-03"] .nt-pin { left: 86%; animation: nt-pin 1.6s .4s cubic-bezier(.5,0,.3,1) both; }
+@keyframes nt-pin { from { left: 6%; } to { left: 86%; } }
+[data-site="restaurant-03"] .nt-cuts { animation: nt-cuts 1s 2.1s ease-out both; }
+@keyframes nt-cuts { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) {
+  [data-site="restaurant-03"] .nt-sheet, [data-site="restaurant-03"] .nt-pin, [data-site="restaurant-03"] .nt-cuts { animation: none; }
+}

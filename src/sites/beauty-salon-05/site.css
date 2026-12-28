@@ -1,0 +1,26 @@
+/* Tailwind utilities for the Glow Theory website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="beauty-salon-05"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="beauty-salon-05"]) { background: #0b0820; }
+
+/* site */
+/* Drifting neon light behind the glass. */
+.gt-blob { filter: blur(70px); animation: gt-drift 18s ease-in-out infinite alternate; }
+@keyframes gt-drift { 50% { translate: 8% -6%; scale: 1.15; } 100% { translate: -6% 8%; scale: 0.95; } }
+.gt-glass { background: linear-gradient(160deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.03)); backdrop-filter: blur(18px); border: 1px solid rgb(255 255 255 / 0.14); }
+.gt-shine { background: linear-gradient(90deg, #ff6ec7, #b79cff, #d4ff4f, #ff6ec7); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gt-shine 8s linear infinite; }
+@keyframes gt-shine { to { background-position: 300% 0; } }
