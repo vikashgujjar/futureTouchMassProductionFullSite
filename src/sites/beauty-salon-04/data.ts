@@ -32,15 +32,16 @@ export const info: SiteInfo = {
   city: "Jaipur",
   phone: "+91 98290 12345",
   email: "hello@aureliabridal.in",
-  hours: [["Monday – Saturday", "11:00 – 19:00, by appointment"], ["Sunday", "Reserved for weddings"]],
+  hours: [["Monday – Saturday", "11 am – 7 pm, by appointment"], ["Sunday", "Reserved for weddings"]],
   updated: "1 December 2026",
   deposit: "Bridal dates are reserved with a non-refundable retainer of 30% of the package price once you accept your quote. The balance is due a week before the first function.",
 };
 
 export const links = [
-  { label: "Our Story", href: to.about, key: "about" },
-  { label: "Packages", href: to.services, key: "services" },
-  { label: "Questions", href: to.faq, key: "faq" },
+  { label: "Services & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
+  { label: "FAQ", href: to.faq, key: "faq" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export const packages = [

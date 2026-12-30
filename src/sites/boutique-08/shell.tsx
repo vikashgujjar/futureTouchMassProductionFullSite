@@ -11,7 +11,7 @@ const redhat = Red_Hat_Text({ subsets: ["latin"], display: "swap", preload: fals
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="boutique-08" className={`${bricolage.variable} ${redhat.variable}`}>
-      <div className="min-h-dvh bg-[#fffaf5] font-red-hat text-[#3b3355]">{children}</div>
+      <div className="min-h-dvh bg-[#fffcf8] font-red-hat text-[#3b3355]">{children}</div>
     </div>
   );
 }

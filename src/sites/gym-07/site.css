@@ -15,25 +15,6 @@
   }
 }
 
-html:has([data-site="gym-07"]) { background: #f4f3ef; }
+html:has([data-site="gym-07"]) { background: #f5f5f2; }
 
 /* site */
-@property --ab-m { syntax: "<integer>"; inherits: true; initial-value: 0; }
-@property --ab-s { syntax: "<integer>"; inherits: true; initial-value: 0; }
-@keyframes ab-m { from { --ab-m: 0; } to { --ab-m: 10; } }
-@keyframes ab-s { from { --ab-s: 0; } to { --ab-s: 60; } }
-[data-site="gym-07"] .ab-clock { animation: ab-m 600s steps(10, end) infinite, ab-s 60s steps(60, end) infinite; counter-reset: m var(--ab-m) s var(--ab-s); }
-[data-site="gym-07"] .ab-clock::after { content: counter(m, decimal-leading-zero) ":" counter(s, decimal-leading-zero); }
-[data-site="gym-07"] .ab-dot { animation: ab-blink 1s steps(2, jump-none) infinite; }
-@keyframes ab-blink { 50% { opacity: .2; } }
-[data-site="gym-07"] .ab-swing { animation: ab-sway 3.6s ease-in-out infinite; }
-[data-site="gym-07"] .group:hover .ab-swing { animation-duration: 1.2s; }
-@keyframes ab-sway { 0%, 100% { rotate: -4deg; } 50% { rotate: 4deg; } }
-[data-site="gym-07"] .ab-ring { animation: ab-ring 4s ease-in-out infinite; }
-@keyframes ab-ring { 0%, 60%, 100% { rotate: 0deg; } 64% { rotate: 14deg; } 70% { rotate: -12deg; } 76% { rotate: 8deg; } 82% { rotate: -5deg; } 88% { rotate: 2deg; } }
-[data-site="gym-07"] .ab-wave { opacity: 0; animation: ab-wave 4s ease-in-out infinite; }
-@keyframes ab-wave { 0%, 60% { opacity: 0; } 66%, 86% { opacity: 1; } 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
-  [data-site="gym-07"] :is(.ab-dot, .ab-swing, .ab-ring, .ab-wave) { animation: none !important; }
-  [data-site="gym-07"] .ab-clock { animation: none; --ab-m: 12; --ab-s: 0; }
-}

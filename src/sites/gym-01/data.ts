@@ -8,6 +8,10 @@ import type { Photo as PhotoData } from "@/types/template";
 
 export const p = getPhotos("gym-01");
 export const to = sitePaths("gym-01");
+const g3 = getPhotos("gym-03");
+const g2 = getPhotos("gym-02");
+/** Extra real photos for the website, none with logos or shirtless lifters. */
+export const extra = { equipment: g3.gallery[3], womanLift: g3.gallery[2], barbell: g2.s.strength, dumbbells: p.gallery[0], ropes: p.gallery[5], floor: g3.about };
 
 export const info: SiteInfo = {
   business: "Ironclad",
@@ -23,10 +27,10 @@ export const info: SiteInfo = {
 };
 
 export const links = [
-  { label: "Training", href: to.services, key: "services" },
-  { label: "The club", href: to.about, key: "about" },
+  { label: "Training & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
   { label: "FAQ", href: to.faq, key: "faq" },
-  { label: "Free session", href: to.contact, key: "contact" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export type Service = {
@@ -53,7 +57,7 @@ export const services: Service[] = [
     faq: [["Do I have to compete?", "No. Most members never do. The programme works the same whether your goal is a meet or just getting strong."], ["How often will I train?", "Usually three or four sessions a week, around 75 minutes each."]],
   },
   {
-    slug: "strongman", no: "02", name: "Strongman", lifts: "Stones · Yoke · Log · Sled", price: "₹1,200 / Saturday", photo: p.gallery[2],
+    slug: "strongman", no: "02", name: "Strongman", lifts: "Stones · Yoke · Log · Sled", price: "₹1,200 / Saturday", photo: g3.gallery[1],
     line: "Stones, yokes, logs and sleds every Saturday morning.",
     lead: "Strongman is strength you can carry. Every Saturday from 8 am, the car park becomes an event floor: Atlas stones, a yoke, logs, axles, farmer's handles and a sled, with a coach who teaches each one from scratch.",
     block: [["Warm-up", "Sled drags", "10 min"], ["Event 1", "Log clean & press", "5 × 3"], ["Event 2", "Yoke walk", "4 × 20 m"], ["Event 3", "Atlas stones", "5 × 1 per stone"], ["Finisher", "Farmer's walk", "3 × 30 m"]],

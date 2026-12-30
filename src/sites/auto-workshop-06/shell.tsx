@@ -11,7 +11,7 @@ const plexmono = IBM_Plex_Mono({ subsets: ["latin"], display: "swap", preload: f
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="auto-workshop-06" className={`${jakarta.variable} ${plexmono.variable}`}>
-      <div className="min-h-dvh bg-[#07110d] font-jakarta text-[#e8f3ee]">{children}</div>
+      <div className="min-h-dvh bg-[#f5f8f7] font-jakarta text-[#0d1714]">{children}</div>
     </div>
   );
 }

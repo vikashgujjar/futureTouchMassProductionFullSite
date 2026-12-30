@@ -11,7 +11,7 @@ const urbanist = Urbanist({ subsets: ["latin"], display: "swap", preload: false,
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="auto-workshop-03" className={`${syne.variable} ${urbanist.variable}`}>
-      <div className="min-h-dvh bg-[#f3f4f6] font-urbanist text-[#0a0d14]">{children}</div>
+      <div className="min-h-dvh bg-[#f5f5f4] font-urbanist text-[#0c0f14]">{children}</div>
     </div>
   );
 }

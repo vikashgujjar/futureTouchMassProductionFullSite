@@ -11,7 +11,7 @@ const dmsans = DM_Sans({ subsets: ["latin"], display: "swap", preload: false, va
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="auto-workshop-07" className={`${barlowcondensed.variable} ${dmsans.variable}`}>
-      <div className="min-h-dvh bg-[#e9e7e1] font-dm-sans text-[#151515]">{children}</div>
+      <div className="min-h-dvh bg-[#f4f5f7] font-dm-sans text-[#12161c]">{children}</div>
     </div>
   );
 }

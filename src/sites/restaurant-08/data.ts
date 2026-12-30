@@ -17,16 +17,16 @@ export const info: SiteInfo = {
   city: "Goa",
   phone: "+91 832 248 9900",
   email: "ahoy@coastalcatch.in",
-  hours: [["Open daily", "12 pm – 11 pm"], ["Golden hour", "6 – 7 pm on the deck"], ["Live music", "Fri & Sat from 6 pm"]],
+  hours: [["Open daily", "12 noon – 11 pm"], ["Golden hour", "6 – 7 pm on the deck"], ["Live music", "Fri & Sat from 6 pm"]],
   updated: "1 December 2026",
   deposit: "Tables need no advance. A private deck booking takes an advance of 25% of the set-menu total, adjusted against the bill.",
 };
 
 export const links = [
-  { label: "Catch & deck", href: to.services, key: "services" },
-  { label: "Our boats", href: to.about, key: "about" },
+  { label: "Menu & deck", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
   { label: "FAQ", href: to.faq, key: "faq" },
-  { label: "Book a table", href: to.contact, key: "contact" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export type Service = {
@@ -137,7 +137,7 @@ export const tide: [string, string, string][] = [
 export const faq: Record<string, [string, string][]> = {
   "Tables": [
     ["Do I need to book?", "For the deck at sunset, yes; book early. Indoor tables are often free for walk-ins."],
-    ["When are you open?", "Every day, 12 pm to 11 pm."],
+    ["When are you open?", "Every day, 12 noon to 11 pm."],
     ["Are children welcome?", "Yes, till 9 pm."],
   ],
   "The catch": [

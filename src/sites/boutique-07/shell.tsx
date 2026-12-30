@@ -11,7 +11,7 @@ const urbanist = Urbanist({ subsets: ["latin"], display: "swap", preload: false,
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="boutique-07" className={`${italiana.variable} ${urbanist.variable}`}>
-      <div className="min-h-dvh bg-[#f4f0ea] font-urbanist text-[#1d1a17]">{children}</div>
+      <div className="min-h-dvh bg-[#fbf9f5] font-urbanist text-[#1d1a17]">{children}</div>
     </div>
   );
 }

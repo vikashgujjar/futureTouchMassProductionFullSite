@@ -12,7 +12,7 @@ const plexmono = IBM_Plex_Mono({ subsets: ["latin"], display: "swap", preload: f
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="restaurant-07" className={`${marcellus.variable} ${worksans.variable} ${plexmono.variable}`}>
-      <div className="min-h-dvh bg-[#f5efe4] font-work-sans text-[#1b1a24]">{children}</div>
+      <div className="min-h-dvh bg-[#fbf8f2] font-work-sans text-[#1b1a24]">{children}</div>
     </div>
   );
 }

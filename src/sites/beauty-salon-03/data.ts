@@ -29,15 +29,15 @@ export const info: SiteInfo = {
   city: "Mumbai",
   phone: "+91 22 2642 1414",
   email: "desk@studiokesh.in",
-  hours: [["Tuesday – Sunday", "10:00 – 21:00"], ["Monday", "Closed"]],
+  hours: [["Tuesday – Sunday", "10 am – 9 pm"], ["Monday", "Closed"]],
   updated: "1 December 2026",
   deposit: "Balayage and keratin bookings are held with a deposit of 20% of the service price, taken when you book and deducted from the final bill. Other services need no deposit.",
 };
 
 export const links = [
-  { label: "Index", href: to.services, key: "services" },
-  { label: "Studio", href: to.about, key: "about" },
-  { label: "Q&A", href: to.faq, key: "faq" },
+  { label: "Services & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
+  { label: "FAQ", href: to.faq, key: "faq" },
   { label: "Contact", href: to.contact, key: "contact" },
 ];
 

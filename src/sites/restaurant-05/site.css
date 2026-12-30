@@ -15,29 +15,6 @@
   }
 }
 
-html:has([data-site="restaurant-05"]) { background: #f6efe3; }
+html:has([data-site="restaurant-05"]) { background: #fcf8f1; }
 
 /* site */
-[data-site="restaurant-05"] .bt-draw { stroke-dasharray: 1; animation: bt-draw 2.8s .3s cubic-bezier(.4,0,.3,1) both; }
-@keyframes bt-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-[data-site="restaurant-05"] .bt-pop { transform-box: fill-box; transform-origin: center; animation: bt-pop .5s var(--d,0s) cubic-bezier(.3,1.6,.5,1) both; }
-@keyframes bt-pop { from { scale: 0; } to { scale: 1; } }
-@property --bt-t { syntax: "<integer>"; inherits: true; initial-value: 208; }
-[data-site="restaurant-05"] .bt-temp { counter-reset: t var(--bt-t); animation: bt-temp 2.8s .3s cubic-bezier(.4,0,.3,1) both; }
-[data-site="restaurant-05"] .bt-temp::before { content: counter(t); }
-@keyframes bt-temp { from { --bt-t: 25; } to { --bt-t: 208; } }
-[data-site="restaurant-05"] .bt-beans { background: linear-gradient(90deg, #9bb26b, #d9c27a 22%, #c98755 45%, #8a4a20 70%, #4a2817); background-size: 100% 100%; }
-[data-site="restaurant-05"] .bt-strip { -webkit-mask: radial-gradient(ellipse 9px 13px at 50% 50%, #000 96%, #0000) 0 0 / 22px 100% repeat-x; mask: radial-gradient(ellipse 9px 13px at 50% 50%, #000 96%, #0000) 0 0 / 22px 100% repeat-x; animation: bt-brown 2.8s .3s cubic-bezier(.4,0,.3,1) both; }
-@keyframes bt-brown { from { filter: hue-rotate(40deg) saturate(.6) brightness(1.4); } to { filter: none; } }
-[data-site="restaurant-05"] .bt-kraft { background: radial-gradient(circle at 30% 20%, rgb(255 255 255/.18), transparent 50%), repeating-linear-gradient(8deg, rgb(0 0 0/.03) 0 2px, transparent 2px 5px), #c9b08a; }
-[data-site="restaurant-05"] .bt-crema { animation: bt-crema 6s var(--d,0s) ease-in-out infinite; }
-@keyframes bt-crema { 50% { transform: rotate(180deg) scale(.96); } }
-[data-site="restaurant-05"] .bt-ridge { stroke-dasharray: 1; }
-@supports (animation-timeline: view()) {
-  [data-site="restaurant-05"] .bt-ridge { animation: bt-draw linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
-  [data-site="restaurant-05"] .bt-stamp { animation: bt-stamp linear both; animation-timeline: view(); animation-range: entry 40% cover 50%; }
-}
-@keyframes bt-stamp { from { opacity: 0; scale: 1.8; } 70% { opacity: 1; scale: .95; } to { opacity: 1; scale: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  [data-site="restaurant-05"] .bt-draw, [data-site="restaurant-05"] .bt-pop, [data-site="restaurant-05"] .bt-temp, [data-site="restaurant-05"] .bt-beans, [data-site="restaurant-05"] .bt-strip, [data-site="restaurant-05"] .bt-crema, [data-site="restaurant-05"] .bt-ridge, [data-site="restaurant-05"] .bt-stamp { animation: none; }
-}

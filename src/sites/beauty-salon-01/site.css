@@ -15,13 +15,6 @@
   }
 }
 
-html:has([data-site="beauty-salon-01"]) { background: #f6f1e9; }
-[data-site="beauty-salon-01"] ::selection { background: #141210; color: #f6f1e9; }
+html:has([data-site="beauty-salon-01"]) { background: #fbf9f7; }
 
-/* The menu rows open a photo beside them on hover. */
-.mv-row { grid-template-columns: 0fr 1fr; transition: grid-template-columns 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
-.mv-row:hover, .mv-row:focus-within { grid-template-columns: 0.42fr 1fr; }
-@media (max-width: 1023px) { .mv-row, .mv-row:hover { grid-template-columns: 1fr; } }
-
-/* Testimonial cards pile up as they scroll. */
-.mv-stack > * { position: sticky; top: calc(7rem + var(--n) * 1.25rem); }
+/* site */

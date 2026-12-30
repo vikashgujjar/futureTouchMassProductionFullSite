@@ -8,6 +8,8 @@ import type { Photo as PhotoData } from "@/types/template";
 
 export const p = getPhotos("plumber-01");
 export const to = sitePaths("plumber-01");
+const p2 = getPhotos("plumber-02");
+const p3 = getPhotos("plumber-03");
 
 export const info: SiteInfo = {
   business: "FlowRight Plumbing",
@@ -17,14 +19,14 @@ export const info: SiteInfo = {
   city: "Pune",
   phone: "1800 209 4455",
   email: "help@flowright.in",
-  hours: [["Emergencies", "24 hours, every day"], ["Office & quotes", "Mon – Sat, 08:00 – 20:00"]],
+  hours: [["Emergencies", "24 hours, every day"], ["Office & quotes", "Mon – Sat, 8 am – 8 pm"]],
   updated: "1 December 2026",
   deposit: "We don't take deposits for repairs. Bathroom refits and pump installations need a 30% materials advance, stated in your quote and adjusted against the final bill.",
 };
 
 export const links = [
-  { label: "Services", href: to.services, key: "services" },
-  { label: "About", href: to.about, key: "about" },
+  { label: "Services & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
   { label: "FAQ", href: to.faq, key: "faq" },
   { label: "Contact", href: to.contact, key: "contact" },
 ];
@@ -73,7 +75,7 @@ export const services: Service[] = [
     faq: [["Can you supply the fittings?", "Yes, at the dealer price, or we fit what you've bought. We'll tell you if a part won't suit your pressure."], ["Do you do full bathroom refits?", "Yes, with our tiling partners. Refits are quoted after a site visit."]],
   },
   {
-    slug: "geysers", tag: "V-04", name: "Geysers & water heaters", from: "₹599", time: "45–120 min", photo: p.gallery[0],
+    slug: "geysers", tag: "V-04", name: "Geysers & water heaters", from: "₹599", time: "45–120 min", photo: p3.hero,
     line: "Repairs, replacements and solar heater servicing.",
     lead: "No hot water, a tripping geyser or rusty water from the hot tap. We repair element, thermostat and valve faults on the spot, descale tanks, and install new geysers with a proper safety valve and earthing.",
     signs: ["No hot water or lukewarm water", "Geyser tripping the MCB", "Rusty or smelly hot water", "Water leaking from the geyser"],
@@ -82,7 +84,7 @@ export const services: Service[] = [
     faq: [["Do you service solar heaters?", "Yes: descaling, valve replacement and tube checks for most brands."], ["Should I repair or replace?", "If the tank is leaking or the geyser is over 8 years old, replacing is usually cheaper over time. We'll tell you honestly."]],
   },
   {
-    slug: "pumps-tanks", tag: "V-05", name: "Water pumps & tanks", from: "₹699", time: "1–3 hours", photo: p.gallery[1],
+    slug: "pumps-tanks", tag: "V-05", name: "Water pumps & tanks", from: "₹699", time: "1–3 hours", photo: p2.gallery[0],
     line: "Pressure pumps, overhead tanks and float valves.",
     lead: "Low pressure on the top floor, a pump that runs dry, an overhead tank that overflows every morning. We service and install pressure pumps, booster systems, float valves and automatic level controllers.",
     signs: ["Weak pressure on upper floors", "Pump running but no water", "Overflowing overhead tank", "Pump humming or tripping"],
@@ -91,7 +93,7 @@ export const services: Service[] = [
     faq: [["Which pump do I need?", "It depends on height, distance and how many bathrooms run at once. We size it on site, not from a catalogue."], ["Do you clean tanks?", "Yes, mechanised cleaning with disinfection, ₹1,499 for tanks up to 1,000 litres."]],
   },
   {
-    slug: "annual-maintenance", tag: "V-06", name: "Annual maintenance", from: "₹2,499/yr", time: "2 visits a year", photo: p.gallery[2],
+    slug: "annual-maintenance", tag: "V-06", name: "Annual maintenance", from: "₹2,499/yr", time: "2 visits a year", photo: p.about,
     line: "Two check-ups a year and priority emergency response.",
     lead: "Two scheduled check-ups that catch leaks, worn washers and failing valves before they become 2 am emergencies, plus priority dispatch and 15% off any repair for the whole year.",
     signs: ["Older building or pipework", "Rented property you manage", "Recurring small leaks", "You'd rather never call at 2 am"],

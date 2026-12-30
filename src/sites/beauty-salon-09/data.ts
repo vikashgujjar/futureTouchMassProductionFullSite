@@ -18,16 +18,16 @@ export const info: SiteInfo = {
   city: "Kochi",
   phone: "+91 484 221 5566",
   email: "care@ojasayurveda.in",
-  hours: [["Every day", "07:00 – 20:00"]],
+  hours: [["Every day", "7 am – 8 pm"]],
   updated: "1 December 2026",
   deposit: "Residential retreats are confirmed with a 30% deposit, refundable in full up to 21 days before arrival and transferable to new dates after that.",
 };
 
 export const links = [
-  { label: "Therapies", href: to.services, key: "services" },
-  { label: "Tharavad", href: to.about, key: "about" },
-  { label: "Questions", href: to.faq, key: "faq" },
-  { label: "Visit", href: to.contact, key: "contact" },
+  { label: "Services & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
+  { label: "FAQ", href: to.faq, key: "faq" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export const therapies = [

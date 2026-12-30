@@ -11,7 +11,7 @@ const rubik = Rubik({ subsets: ["latin"], display: "swap", preload: false, varia
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="gym-03" className={`${kanit.variable} ${rubik.variable}`}>
-      <div className="min-h-dvh bg-[#f4f4f0] font-rubik text-[#111114]">{children}</div>
+      <div className="min-h-dvh bg-[#f6f6f4] font-rubik text-[#111114]">{children}</div>
     </div>
   );
 }

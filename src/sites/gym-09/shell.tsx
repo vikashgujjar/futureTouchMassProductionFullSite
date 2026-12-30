@@ -11,7 +11,7 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap", preload
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="gym-09" className={`${gloock.variable} ${jakarta.variable}`}>
-      <div className="min-h-dvh bg-[#f7f3ea] font-jakarta text-[#101828]">{children}</div>
+      <div className="min-h-dvh bg-[#f8f6f1] font-jakarta text-[#101828]">{children}</div>
     </div>
   );
 }

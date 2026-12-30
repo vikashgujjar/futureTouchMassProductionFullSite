@@ -11,7 +11,7 @@ const nunito = Nunito({ subsets: ["latin"], display: "swap", preload: false, var
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="restaurant-02" className={`${prata.variable} ${nunito.variable}`}>
-      <div className="min-h-dvh bg-[#fbf1df] font-nunito text-[#1f1410]">{children}</div>
+      <div className="min-h-dvh bg-[#fdf8ef] font-nunito text-[#1f1410]">{children}</div>
     </div>
   );
 }

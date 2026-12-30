@@ -15,24 +15,6 @@
   }
 }
 
-html:has([data-site="auto-workshop-09"]) { background: #efe6d4; }
+html:has([data-site="auto-workshop-09"]) { background: #f5f6f8; }
 
 /* site */
-@keyframes fc-stamp { from { opacity: 0; scale: 2.2; } 60% { opacity: 1; scale: .92; } }
-@keyframes fc-crate { from { opacity: 0; translate: 0 -60px; } 70% { translate: 0 6px; } }
-@keyframes fc-lane { to { stroke-dashoffset: -32; } }
-@keyframes fc-drive { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-@keyframes fc-blink { 50% { opacity: .25; } }
-@keyframes fc-row { from { opacity: 0; translate: -24px 0; } }
-@keyframes fc-tick { from { scale: 0; rotate: -30deg; } }
-[data-site="auto-workshop-09"] .fc-stamp { animation: fc-stamp .7s cubic-bezier(.2,.9,.3,1.2) .6s both; }
-[data-site="auto-workshop-09"] .fc-crate { animation: fc-crate .8s cubic-bezier(.3,.8,.3,1) both; }
-[data-site="auto-workshop-09"] .fc-lane { animation: fc-lane 1.2s linear infinite; }
-[data-site="auto-workshop-09"] .fc-truck { offset-rotate: auto; animation: fc-drive 10s linear infinite; }
-[data-site="auto-workshop-09"] .fc-blink { animation: fc-blink 1.4s steps(2) infinite; }
-[data-site="auto-workshop-09"] .fc-row { animation: fc-row both linear; animation-timeline: view(); animation-range: entry 0% entry 80%; }
-[data-site="auto-workshop-09"] .fc-tick { animation: fc-tick both cubic-bezier(.2,.9,.3,1.4); animation-timeline: view(); animation-range: entry 10% entry 90%; }
-@media (prefers-reduced-motion: reduce) {
-  [data-site="auto-workshop-09"] :is(.fc-stamp, .fc-crate, .fc-lane, .fc-blink, .fc-row, .fc-tick) { animation: none; }
-  [data-site="auto-workshop-09"] .fc-truck { animation: none; offset-distance: 45%; }
-}

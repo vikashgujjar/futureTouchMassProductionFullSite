@@ -23,10 +23,10 @@ export const info: SiteInfo = {
 };
 
 export const links = [
-  { label: "Coaching", href: to.services, key: "services" },
-  { label: "About Arjun", href: to.about, key: "about" },
+  { label: "Coaching & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
   { label: "FAQ", href: to.faq, key: "faq" },
-  { label: "Apply", href: to.contact, key: "contact" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export type Service = {
@@ -161,7 +161,7 @@ export const faq: Record<string, [string, string][]> = {
   ],
   "Results": [
     ["How fast will I see results?", "Most clients notice energy and strength changes in 3–4 weeks and visible body changes by week 8. I won't promise numbers I can't see yet."],
-    ["Are the client stories typical?", "They're real clients who stuck with it for months. Everyone's results are different."],
+    ["Are the client stories typical?", "These are examples from clients who stuck with it for months. Everyone's results are different."],
   ],
   "Coaching": [
     ["Do you coach in person?", "Limited in-person slots in Anna Nagar, Chennai, on weekday mornings. Everything else is online."],

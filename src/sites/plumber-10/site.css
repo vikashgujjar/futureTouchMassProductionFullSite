@@ -18,8 +18,3 @@
 html:has([data-site="plumber-10"]) { background: #f4efe6; }
 
 /* site */
-@keyframes oc-sway { 0%, 100% { rotate: -2.5deg; } 50% { rotate: 2.5deg; } }
-@keyframes oc-glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.82; } }
-[data-site="plumber-10"] .oc-sway { animation: oc-sway 7s ease-in-out infinite; }
-[data-site="plumber-10"] .oc-glow, [data-site="plumber-10"] .oc-cone { animation: oc-glow 3.2s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { [data-site="plumber-10"] :is(.oc-sway, .oc-glow, .oc-cone) { animation: none; } }

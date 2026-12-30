@@ -18,16 +18,3 @@
 html:has([data-site="plumber-08"]) { background: #fff8ec; }
 
 /* site */
-@keyframes bs-sun { from { offset-distance: 8%; } to { offset-distance: 92%; } }
-@keyframes bs-curve { from { opacity: 0; scale: 1 0; } to { opacity: 1; scale: 1 1; } }
-@keyframes bs-panel { from { fill: #102542; } 60% { fill: #6fb0ff; } to { fill: #1f4f8a; } }
-@keyframes bs-spin { to { rotate: 360deg; } }
-@keyframes bs-draw { from { stroke-dashoffset: 1400; } to { stroke-dashoffset: 0; } }
-@keyframes bs-export { from { stroke-dasharray: 0 490; } to { stroke-dasharray: 360 490; } }
-[data-site="plumber-08"] .bs-sun { offset-path: path("M40 230 Q 300 -70 560 230"); offset-rotate: 0deg; animation: bs-sun 9s ease-in-out infinite alternate; }
-[data-site="plumber-08"] .bs-curve { transform-box: fill-box; transform-origin: bottom; animation: bs-curve 1.6s cubic-bezier(.3,.7,.2,1) 0.5s both; }
-[data-site="plumber-08"] .bs-panel { animation: bs-panel 1.2s ease var(--d, 0s) both; }
-[data-site="plumber-08"] .bs-spin { animation: bs-spin 24s linear infinite; }
-[data-site="plumber-08"] .bs-draw { animation: bs-draw 2s ease both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
-[data-site="plumber-08"] .bs-export { animation: bs-export 2.2s cubic-bezier(.3,.7,.2,1) 0.4s both; }
-@media (prefers-reduced-motion: reduce) { [data-site="plumber-08"] :is(.bs-sun, .bs-curve, .bs-panel, .bs-spin, .bs-draw, .bs-export) { animation: none; } [data-site="plumber-08"] .bs-sun { offset-distance: 50%; } }

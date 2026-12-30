@@ -11,7 +11,7 @@ const hanken = Hanken_Grotesk({ subsets: ["latin"], display: "swap", preload: fa
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="boutique-01" className={`${fraunces.variable} ${hanken.variable}`}>
-      <div className="min-h-dvh bg-[#f6f1e7] font-hanken text-[#161412]">{children}</div>
+      <div className="min-h-dvh bg-[#faf7f1] font-hanken text-[#211b18]">{children}</div>
     </div>
   );
 }

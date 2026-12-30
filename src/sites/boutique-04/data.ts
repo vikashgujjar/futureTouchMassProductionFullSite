@@ -23,10 +23,10 @@ export const info: SiteInfo = {
 };
 
 export const links = [
-  { label: "The bridal house", href: to.services, key: "services" },
-  { label: "Our story", href: to.about, key: "about" },
+  { label: "Bridal services", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
   { label: "FAQ", href: to.faq, key: "faq" },
-  { label: "Book an appointment", href: to.contact, key: "contact" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export type Service = {

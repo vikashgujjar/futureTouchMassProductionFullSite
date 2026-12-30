@@ -24,9 +24,9 @@ export const info: SiteInfo = {
 
 export const links = [
   { label: "Shop & services", href: to.services, key: "services" },
-  { label: "Provenance", href: to.about, key: "about" },
+  { label: "About us", href: to.about, key: "about" },
   { label: "FAQ", href: to.faq, key: "faq" },
-  { label: "Visit", href: to.contact, key: "contact" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export type Service = {
@@ -127,7 +127,7 @@ export const services: Service[] = [
   },
 ];
 
-export const footprint: [string, string][] = [["0", "synthetic fibres in any garment"], ["85%", "of our fibre is rain-fed, not irrigated"], ["42", "weaving families we buy from directly"], ["100%", "plastic-free packaging"]];
+export const footprint: [string, string][] = [["0", "synthetic fibres in any garment"], ["40", "pieces in each style run"], ["42", "weaving families we buy from directly"], ["100%", "plastic-free packaging"]];
 
 export const journal: [string, string, PhotoData][] = [
   ["Why handloom linen softens with every wash", "5 min read", p.gallery[2]],

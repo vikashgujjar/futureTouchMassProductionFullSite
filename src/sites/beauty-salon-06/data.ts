@@ -32,16 +32,16 @@ export const info: SiteInfo = {
   city: "Hyderabad",
   phone: "+91 40 2345 6789",
   email: "chair@thebarberguild.in",
-  hours: [["Monday – Saturday", "09:00 – 21:00"], ["Sunday", "10:00 – 16:00"]],
+  hours: [["Monday – Saturday", "9 am – 9 pm"], ["Sunday", "10 am – 4 pm"]],
   updated: "1 December 2026",
   deposit: "We don't take deposits. Walk-ins are welcome; a booked chair is held for 10 minutes after your appointment time.",
 };
 
 export const links = [
-  { label: "Price board", href: to.services, key: "services" },
-  { label: "Our history", href: to.about, key: "about" },
-  { label: "Questions", href: to.faq, key: "faq" },
-  { label: "Visit", href: to.contact, key: "contact" },
+  { label: "Services & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
+  { label: "FAQ", href: to.faq, key: "faq" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export const prices: [string, string, string?][] = [

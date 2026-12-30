@@ -11,7 +11,7 @@ const garamond = EB_Garamond({ subsets: ["latin"], display: "swap", preload: fal
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="auto-workshop-05" className={`${marcellus.variable} ${garamond.variable}`}>
-      <div className="min-h-dvh bg-[#1a1416] font-garamond text-[#efe6d2]">{children}</div>
+      <div className="min-h-dvh bg-[#f6f1e7] font-garamond text-[#1f1b16]">{children}</div>
     </div>
   );
 }

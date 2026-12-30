@@ -23,8 +23,8 @@ export const info: SiteInfo = {
 };
 
 export const links = [
-  { label: "Services", href: to.services, key: "services" },
-  { label: "About", href: to.about, key: "about" },
+  { label: "Services & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
   { label: "FAQ", href: to.faq, key: "faq" },
   { label: "Contact", href: to.contact, key: "contact" },
 ];
@@ -101,7 +101,7 @@ export const rates: [string, string, string][] = [
 
 export const stats: [string, string][] = [
   ["2,100+", "Installations since 2012"],
-  ["0", "Failed inspections"],
+  ["Every job", "Handed over with test readings"],
   ["24/7", "Emergency line"],
   ["Class A", "Licensed contractor"],
 ];

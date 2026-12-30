@@ -11,7 +11,7 @@ const outfit = Outfit({ subsets: ["latin"], display: "swap", preload: false, var
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="restaurant-04" className={`${archivoblack.variable} ${outfit.variable}`}>
-      <div className="min-h-dvh bg-[#f4efe6] font-outfit text-[#141414]">{children}</div>
+      <div className="min-h-dvh bg-[#faf8f4] font-outfit text-[#141414]">{children}</div>
     </div>
   );
 }

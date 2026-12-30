@@ -18,9 +18,3 @@
 html:has([data-site="plumber-01"]) { background: #eef1f4; }
 
 /* site */
-
-.fr-needle { rotate: var(--a); animation: fr-needle 1.6s cubic-bezier(.2,.9,.3,1.2) both; }
-@keyframes fr-needle { from { rotate: -120deg; } }
-.fr-flow { animation: fr-flow 1.4s linear infinite; }
-@keyframes fr-flow { to { translate: -56px 0; } }
-@media (prefers-reduced-motion: reduce) { .fr-needle, .fr-flow { animation: none; } }

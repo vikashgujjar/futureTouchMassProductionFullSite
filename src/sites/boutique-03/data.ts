@@ -23,10 +23,10 @@ export const info: SiteInfo = {
 };
 
 export const links = [
-  { label: "Drops", href: to.services, key: "services" },
-  { label: "The crew", href: to.about, key: "about" },
+  { label: "Shop & drops", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
   { label: "FAQ", href: to.faq, key: "faq" },
-  { label: "Store", href: to.contact, key: "contact" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export type Item = { code: string; t: string; pr: string; tag: string; photo: PhotoData };
@@ -44,12 +44,12 @@ export type Service = {
 };
 
 export const drop: Item[] = [
-  { code: "TT-017-01", t: "Boxy tee 'Noise'", pr: "₹2,499", tag: "Low stock", photo: p.gallery[0] },
+  { code: "TT-017-01", t: "Boxy tee 'Noise'", pr: "₹2,499", tag: "New", photo: p.gallery[0] },
   { code: "TT-017-02", t: "Distressed denim set", pr: "₹6,999", tag: "New", photo: p.gallery[2] },
   { code: "TT-017-03", t: "Six-panel cap", pr: "₹1,499", tag: "New", photo: p.gallery[3] },
   { code: "TT-017-04", t: "Heavy hoodie, onyx", pr: "₹4,999", tag: "Raffle", photo: p.gallery[5] },
   { code: "TT-017-05", t: "Varsity jacket", pr: "₹7,999", tag: "New", photo: p.tall },
-  { code: "TT-017-06", t: "Ripstop overshirt", pr: "₹3,999", tag: "Low stock", photo: p.cta },
+  { code: "TT-017-06", t: "Ripstop overshirt", pr: "₹3,999", tag: "New", photo: p.cta },
 ];
 
 export const services: Service[] = [
@@ -91,8 +91,8 @@ export const services: Service[] = [
     photo: p.about,
     line: "Every past drop, from 001 to 016. Never restocked, sometimes exhibited.",
     lead: "Every drop lives on in the archive: the sketches, the screens and one sample of every piece, hung in the back room of the Chapel Road store. Come and look; nothing back there is for sale.",
-    facts: [["Drops", "001 – 016"], ["Fastest sell-out", "Static, 4 min"], ["On show", "Back room, Bandra"], ["For sale", "Never"]],
-    how: [["016 · Static", "Sold out in 4 min"], ["015 · Concrete", "Sold out in 11 min"], ["014 · Monsoon", "Sold out in 9 min"], ["013 · Late Train", "Sold out in 22 min"]],
+    facts: [["Drops", "001 – 016"], ["Latest", "016 · Static"], ["On show", "Back room, Bandra"], ["For sale", "Never"]],
+    how: [["016 · Static", "Graphic tees and a coach jacket"], ["015 · Concrete", "Washed grey fleece"], ["014 · Monsoon", "Ripstop and rain shells"], ["013 · Late Train", "Night-print denim"]],
     faq: [
       ["Can I buy an archive piece?", "No. We never restock or sell archive samples."],
       ["Can I see the archive?", "Yes, it's in the back room of the store during opening hours."],
@@ -130,7 +130,7 @@ export const services: Service[] = [
   },
 ];
 
-export const archive: [string, string, string][] = [["016", "Static", "Sold out in 4 min"], ["015", "Concrete", "Sold out in 11 min"], ["014", "Monsoon", "Sold out in 9 min"], ["013", "Late Train", "Sold out in 22 min"]];
+export const archive: [string, string, string][] = [["016", "Static", "Graphic tees and a coach jacket"], ["015", "Concrete", "Washed grey fleece"], ["014", "Monsoon", "Ripstop and rain shells"], ["013", "Late Train", "Night-print denim"]];
 
 export const rules: [string, string][] = [
   ["One per person", "Every drop is limited to one pair or piece per account."],

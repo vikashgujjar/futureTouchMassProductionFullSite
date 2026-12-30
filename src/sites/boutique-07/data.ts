@@ -23,10 +23,10 @@ export const info: SiteInfo = {
 };
 
 export const links = [
-  { label: "The trays", href: to.services, key: "services" },
-  { label: "Our salon", href: to.about, key: "about" },
+  { label: "Jewellery & services", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
   { label: "FAQ", href: to.faq, key: "faq" },
-  { label: "Private viewing", href: to.contact, key: "contact" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export type Service = {

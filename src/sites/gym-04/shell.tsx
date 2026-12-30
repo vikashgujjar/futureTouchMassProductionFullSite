@@ -11,7 +11,7 @@ const newsreader = Newsreader({ subsets: ["latin"], display: "swap", preload: fa
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="gym-04" className={`${spacegrotesk.variable} ${newsreader.variable}`}>
-      <div className="min-h-dvh bg-[#f5f7f2] font-space-grotesk text-[#14213d]">{children}</div>
+      <div className="min-h-dvh bg-[#f5f7fa] font-space-grotesk text-[#14213d]">{children}</div>
     </div>
   );
 }

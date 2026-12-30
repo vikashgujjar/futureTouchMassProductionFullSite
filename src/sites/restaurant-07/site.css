@@ -15,23 +15,6 @@
   }
 }
 
-html:has([data-site="restaurant-07"]) { background: #f5efe4; }
+html:has([data-site="restaurant-07"]) { background: #fbf8f2; }
 
 /* site */
-[data-site="restaurant-07"] .st-far { animation: st-slide 60s linear infinite; }
-[data-site="restaurant-07"] .st-mid { animation: st-slide 22s linear infinite; }
-[data-site="restaurant-07"] .st-near { animation: st-slide 7s linear infinite; }
-@keyframes st-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-[data-site="restaurant-07"] .st-thread { animation: st-thread 1.1s var(--d,0s) cubic-bezier(.5,0,.6,1) both; }
-@keyframes st-thread { from { translate: 0 -260%; opacity: 0; } 20% { opacity: 1; } to { translate: 0 0; } }
-[data-site="restaurant-07"] .st-bloom { animation: st-bloom 3.5s 1.4s ease-out both; }
-@keyframes st-bloom { from { scale: .1; opacity: 0; } to { scale: 1.3; opacity: .85; } }
-[data-site="restaurant-07"] .st-line { stroke-dasharray: 1; }
-@supports (animation-timeline: view()) {
-  [data-site="restaurant-07"] .st-line { animation: st-line linear both; animation-timeline: view(); animation-range: entry 20% cover 50%; }
-  [data-site="restaurant-07"] .st-thread, [data-site="restaurant-07"] .st-bloom { animation-timeline: view(); animation-range: entry 30% cover 55%; animation-duration: auto; animation-delay: 0s; }
-}
-@keyframes st-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@media (prefers-reduced-motion: reduce) {
-  [data-site="restaurant-07"] .st-far, [data-site="restaurant-07"] .st-mid, [data-site="restaurant-07"] .st-near, [data-site="restaurant-07"] .st-thread, [data-site="restaurant-07"] .st-bloom, [data-site="restaurant-07"] .st-line { animation: none; }
-}

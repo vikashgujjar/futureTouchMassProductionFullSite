@@ -13,7 +13,7 @@ export const info: SiteInfo = {
   business: "Pulse HIIT Studio",
   legalName: "Pulse HIIT Studio",
   industry: "gyms-fitness",
-  address: "Level 2, DLF CyberHub, DLF Phase 2, Gurugram 122002",
+  address: "Level 2, Cyber City, DLF Phase 2, Gurugram 122002",
   city: "Gurugram",
   phone: "+91 97112 23344",
   email: "hello@pulsehiit.in",
@@ -23,10 +23,10 @@ export const info: SiteInfo = {
 };
 
 export const links = [
-  { label: "Classes", href: to.services, key: "services" },
-  { label: "Studio", href: to.about, key: "about" },
+  { label: "Classes & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
   { label: "FAQ", href: to.faq, key: "faq" },
-  { label: "Try free", href: to.contact, key: "contact" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export type Service = {

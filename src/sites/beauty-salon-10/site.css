@@ -18,7 +18,3 @@
 html:has([data-site="beauty-salon-10"]) { background: #f4efe8; }
 
 /* site */
-
-.hl-sway { transform-origin: 50% 0; animation: hl-sway 6s ease-in-out infinite alternate; }
-@keyframes hl-sway { from { rotate: -1.6deg; } to { rotate: 1.6deg; } }
-@media (prefers-reduced-motion: reduce) { .hl-sway { animation: none; } }

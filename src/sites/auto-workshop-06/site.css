@@ -15,23 +15,6 @@
   }
 }
 
-html:has([data-site="auto-workshop-06"]) { background: #07110d; }
+html:has([data-site="auto-workshop-06"]) { background: #f5f8f7; }
 
 /* site */
-@property --pct { syntax: "<integer>"; inherits: true; initial-value: 0; }
-@keyframes ev-cell { from { scale: 1 0; opacity: 0; } }
-@keyframes ev-pct { from { --pct: 0; } to { --pct: var(--to); } }
-@keyframes ev-fill { from { width: 0; } to { width: var(--w); } }
-@keyframes ev-flow { to { stroke-dashoffset: -400; } }
-@keyframes ev-current { from { translate: -100% 0; } to { translate: 400% 0; } }
-@keyframes ev-blink { 50% { opacity: 0.25; } }
-[data-site="auto-workshop-06"] .ev-cell { animation: ev-cell .7s cubic-bezier(.2,.8,.2,1) both; }
-[data-site="auto-workshop-06"] .ev-pct { --pct: var(--to); animation: ev-pct 2.2s cubic-bezier(.2,.7,.2,1) .5s both; }
-[data-site="auto-workshop-06"] .ev-pct::after { counter-reset: pct var(--pct); content: counter(pct); }
-[data-site="auto-workshop-06"] .ev-fill { width: var(--w); animation: ev-fill 2.2s cubic-bezier(.2,.7,.2,1) .5s both; }
-[data-site="auto-workshop-06"] .ev-flow { animation: ev-flow 3s linear infinite; filter: drop-shadow(0 0 4px #b6ff3b); }
-[data-site="auto-workshop-06"] .ev-current { animation: ev-current 2.6s linear infinite; }
-[data-site="auto-workshop-06"] .ev-blink { animation: ev-blink 1.6s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) {
-  [data-site="auto-workshop-06"] :is(.ev-cell, .ev-pct, .ev-fill, .ev-flow, .ev-current, .ev-blink) { animation: none; }
-}

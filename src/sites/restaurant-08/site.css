@@ -15,25 +15,6 @@
   }
 }
 
-html:has([data-site="restaurant-08"]) { background: #f3e9d6; }
+html:has([data-site="restaurant-08"]) { background: #fdfaf4; }
 
 /* site */
-[data-site="restaurant-08"] .cc-wave { animation: cc-wave 12s linear infinite; }
-@keyframes cc-wave { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-[data-site="restaurant-08"] .cc-bob { animation: cc-bob 3.4s ease-in-out infinite; transform-origin: 50% 80%; }
-@keyframes cc-bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8%) rotate(3deg); } }
-[data-site="restaurant-08"] .cc-beam { animation: cc-beam 6s ease-in-out infinite alternate; transform-origin: 0 50%; }
-@keyframes cc-beam { from { rotate: 160deg; opacity: .35; } 50% { opacity: .9; } to { rotate: 200deg; opacity: .35; } }
-[data-site="restaurant-08"] .cc-star { animation: cc-star 3s var(--d,0s) ease-in-out infinite; }
-@keyframes cc-star { 50% { opacity: .2; } }
-[data-site="restaurant-08"] .cc-gull { animation: cc-gull 9s var(--d,0s) ease-in-out infinite; }
-@keyframes cc-gull { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(60%, -40%); } }
-[data-site="restaurant-08"] .cc-ice { background: radial-gradient(circle at 20% 30%, #fff 0 3px, transparent 4px) 0 0 / 26px 26px, radial-gradient(circle at 70% 60%, #eaf6fa 0 5px, transparent 6px) 0 0 / 34px 34px, radial-gradient(circle at 40% 80%, #d6edf3 0 4px, transparent 5px) 0 0 / 22px 22px, linear-gradient(160deg, #e6f3f7, #cfe7ee); }
-[data-site="restaurant-08"] .cc-tide { stroke-dasharray: 1; }
-@supports (animation-timeline: view()) {
-  [data-site="restaurant-08"] .cc-tide { animation: cc-tide linear both; animation-timeline: view(); animation-range: entry 15% cover 50%; }
-}
-@keyframes cc-tide { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@media (prefers-reduced-motion: reduce) {
-  [data-site="restaurant-08"] .cc-wave, [data-site="restaurant-08"] .cc-bob, [data-site="restaurant-08"] .cc-beam, [data-site="restaurant-08"] .cc-star, [data-site="restaurant-08"] .cc-gull, [data-site="restaurant-08"] .cc-tide { animation: none; }
-}

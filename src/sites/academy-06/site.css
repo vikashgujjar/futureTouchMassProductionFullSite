@@ -1,0 +1,20 @@
+/* Tailwind utilities for the Little Explorers Learning Centre website only, scoped so pages of other websites can't mix them up. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../../styles/theme.css";
+@import "../kit/kit.css" layer(components);
+@source "./";
+@source "../kit";
+@source "../../components/ui/ContactForm.tsx";
+@source "../../components/ui/Photo.tsx";
+@source "../../components/site/LegalArticle.tsx";
+
+@layer utilities {
+  :where([data-site="academy-06"]) {
+    @tailwind utilities source(none);
+  }
+}
+
+html:has([data-site="academy-06"]) { background: #fffdf7; }
+
+/* site */

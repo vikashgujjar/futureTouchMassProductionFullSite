@@ -11,7 +11,7 @@ const epilogue = Epilogue({ subsets: ["latin"], display: "swap", preload: false,
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="gym-05" className={`${anton.variable} ${epilogue.variable}`}>
-      <div className="min-h-dvh bg-[#ebe7df] font-epilogue text-[#111111]">{children}</div>
+      <div className="min-h-dvh bg-[#f6f3ee] font-epilogue text-[#111111]">{children}</div>
     </div>
   );
 }

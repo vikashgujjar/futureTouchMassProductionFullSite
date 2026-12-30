@@ -11,7 +11,7 @@ const worksans = Work_Sans({ subsets: ["latin"], display: "swap", preload: false
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="boutique-03" className={`${anton.variable} ${worksans.variable}`}>
-      <div className="min-h-dvh bg-[#f2efe6] font-work-sans text-[#151515]">{children}</div>
+      <div className="min-h-dvh bg-[#ffffff] font-work-sans text-[#151515]">{children}</div>
     </div>
   );
 }

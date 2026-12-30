@@ -15,17 +15,6 @@
   }
 }
 
-html:has([data-site="auto-workshop-07"]) { background: #e9e7e1; }
+html:has([data-site="auto-workshop-07"]) { background: #f4f5f7; }
 
 /* site */
-@keyframes ht-tread { to { background-position: 600px 0, 600px 0; } }
-@keyframes ht-roll { from { rotate: 0deg; } to { rotate: 50deg; } }
-@keyframes ht-wear { from { height: 100%; } to { height: 22%; } }
-[data-site="auto-workshop-07"] .ht-wear { height: 22%; }
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-site="auto-workshop-07"] .ht-tread { animation: ht-tread linear both; animation-timeline: scroll(root block); }
-    [data-site="auto-workshop-07"] .ht-roll { animation: ht-roll linear both; animation-timeline: scroll(root block); animation-range: 0 900px; }
-    [data-site="auto-workshop-07"] .ht-wear { animation: ht-wear cubic-bezier(.3,.6,.3,1) both; animation-timeline: view(); animation-range: entry 30% cover 60%; }
-  }
-}

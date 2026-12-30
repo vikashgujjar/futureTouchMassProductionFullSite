@@ -23,10 +23,10 @@ export const info: SiteInfo = {
 };
 
 export const links = [
-  { label: "Catalogue", href: to.services, key: "services" },
-  { label: "The studio", href: to.about, key: "about" },
-  { label: "Questions", href: to.faq, key: "faq" },
-  { label: "Visit", href: to.contact, key: "contact" },
+  { label: "Services & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
+  { label: "FAQ", href: to.faq, key: "faq" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export type Service = {

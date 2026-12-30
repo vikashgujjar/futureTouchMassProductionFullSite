@@ -1,0 +1,17 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
+import "./site.css";
+
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], display: "swap", preload: false, variable: "--f-bricolage" });
+const dmsans = DM_Sans({ subsets: ["latin"], display: "swap", preload: false, variable: "--f-dm-sans" });
+
+/** Fonts and stylesheet of the PackRight Packaging website. */
+export default function Shell({ children }: { children: ReactNode }) {
+  return (
+    <div data-site="b2b-03" className={`${bricolage.variable} ${dmsans.variable}`}>
+      <div className="min-h-dvh bg-[#faf6ef] font-dm-sans text-[#1f1a15]">{children}</div>
+    </div>
+  );
+}

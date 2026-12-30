@@ -12,7 +12,7 @@ const caveat = Caveat({ subsets: ["latin"], display: "swap", preload: false, var
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="restaurant-08" className={`${abril.variable} ${mulish.variable} ${caveat.variable}`}>
-      <div className="min-h-dvh bg-[#f3e9d6] font-mulish text-[#0f2f46]">{children}</div>
+      <div className="min-h-dvh bg-[#fdfaf4] font-mulish text-[#0f2f46]">{children}</div>
     </div>
   );
 }

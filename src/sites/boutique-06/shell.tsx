@@ -11,7 +11,7 @@ const plexsans = IBM_Plex_Sans({ subsets: ["latin"], display: "swap", preload: f
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="boutique-06" className={`${bodoni.variable} ${plexsans.variable}`}>
-      <div className="min-h-dvh bg-[#1b1b1d] font-plex-sans text-[#f2efe9]">{children}</div>
+      <div className="min-h-dvh bg-[#ffffff] font-plex-sans text-[#1b1b1d]">{children}</div>
     </div>
   );
 }

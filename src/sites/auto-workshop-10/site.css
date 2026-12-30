@@ -15,22 +15,6 @@
   }
 }
 
-html:has([data-site="auto-workshop-10"]) { background: #ece8de; }
+html:has([data-site="auto-workshop-10"]) { background: #f7f5ef; }
 
 /* site */
-@keyframes gh-swing { 0% { rotate: -14deg; } 35% { rotate: 9deg; } 60% { rotate: -5deg; } 80% { rotate: 2deg; } 100% { rotate: 0deg; } }
-@keyframes gh-punch { from { scale: 0; } 60% { scale: 1.25; } }
-@keyframes gh-magnet { from { opacity: 0; translate: 0 -14px; scale: 1.1; } }
-@keyframes gh-ticker { to { translate: -50% 0; } }
-@keyframes gh-under { from { scale: 0 1; } }
-[data-site="auto-workshop-10"] .gh-swing { transform-origin: 50% 0; animation: gh-swing 1.6s ease-out both; }
-[data-site="auto-workshop-10"] .gh-tool { transition: translate .35s cubic-bezier(.3,1.4,.5,1), rotate .35s; transform-box: fill-box; transform-origin: 50% 0; }
-[data-site="auto-workshop-10"] .group:hover .gh-tool, [data-site="auto-workshop-10"] .group:focus-visible .gh-tool { translate: 14px -18px; rotate: 8deg; }
-[data-site="auto-workshop-10"] .gh-punch { animation: gh-punch both cubic-bezier(.2,.9,.3,1.4); animation-timeline: view(); animation-range: entry 20% cover 40%; }
-[data-site="auto-workshop-10"] .gh-magnet { animation: gh-magnet both ease-out; animation-timeline: view(); animation-range: entry 10% cover 35%; }
-[data-site="auto-workshop-10"] .gh-ticker { animation: gh-ticker 30s linear infinite; }
-[data-site="auto-workshop-10"] .gh-under { transform-origin: 0 50%; animation: gh-under .8s cubic-bezier(.2,.8,.2,1) .7s both; }
-@media (prefers-reduced-motion: reduce) {
-  [data-site="auto-workshop-10"] :is(.gh-swing, .gh-punch, .gh-magnet, .gh-ticker, .gh-under) { animation: none; }
-  [data-site="auto-workshop-10"] .gh-tool { transition: none; }
-}

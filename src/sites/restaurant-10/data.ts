@@ -24,9 +24,9 @@ export const info: SiteInfo = {
 
 export const links = [
   { label: "Cakes & classes", href: to.services, key: "services" },
-  { label: "Our kitchen", href: to.about, key: "about" },
-  { label: "Petites questions", href: to.faq, key: "faq" },
-  { label: "Pre-order", href: to.contact, key: "contact" },
+  { label: "About us", href: to.about, key: "about" },
+  { label: "FAQ", href: to.faq, key: "faq" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export type Service = {

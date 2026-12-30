@@ -15,15 +15,6 @@
   }
 }
 
-html:has([data-site="boutique-06"]) { background: #1b1b1d; }
+html:has([data-site="boutique-06"]) { background: #ffffff; }
 
 /* site */
-[data-site="boutique-06"] .mm-pin { background-image: repeating-linear-gradient(90deg, transparent 0 22px, rgb(242 239 233/.05) 22px 23px); }
-[data-site="boutique-06"] .mm-ruled { background-image: repeating-linear-gradient(180deg, transparent 0 31px, rgb(36 52 94/.12) 31px 32px); }
-[data-site="boutique-06"] .mm-chalk { stroke-dasharray: 1; animation: mm-chalk 1.4s var(--d, 0s) cubic-bezier(.6,0,.3,1) both; }
-[data-site="boutique-06"] .mm-chalk[stroke-dasharray] { stroke-dasharray: .01 .012; animation-name: mm-fade; }
-@keyframes mm-chalk { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes mm-fade { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  [data-site="boutique-06"] .mm-chalk { animation: none; }
-}

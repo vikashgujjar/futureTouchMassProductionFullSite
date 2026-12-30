@@ -11,7 +11,7 @@ const manrope = Manrope({ subsets: ["latin"], display: "swap", preload: false, v
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="auto-workshop-09" className={`${bebas.variable} ${manrope.variable}`}>
-      <div className="min-h-dvh bg-[#efe6d4] font-manrope text-[#13233a]">{children}</div>
+      <div className="min-h-dvh bg-[#f5f6f8] font-manrope text-[#13233a]">{children}</div>
     </div>
   );
 }

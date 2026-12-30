@@ -15,23 +15,6 @@
   }
 }
 
-html:has([data-site="auto-workshop-03"]) { background: #f3f4f6; }
+html:has([data-site="auto-workshop-03"]) { background: #f5f5f4; }
 
 /* site */
-@property --gu { syntax: "<integer>"; inherits: true; initial-value: 0; }
-@keyframes sl-sheen { 0% { translate: -120% 0; } 55%, 100% { translate: 420% 0; } }
-@keyframes sl-gu { from { --gu: var(--from); } to { --gu: var(--to); } }
-@keyframes sl-bar { from { width: var(--w0); } to { width: var(--w); } }
-@keyframes sl-drop { 0%, 100% { scale: 1 1; } 50% { scale: 1.06 0.94; } }
-@keyframes sl-tube { 0% { opacity: 0.1; } 20% { opacity: 1; } 28% { opacity: 0.3; } 40%, 100% { opacity: 1; } }
-@keyframes sl-pulse { 50% { opacity: 0.3; } }
-[data-site="auto-workshop-03"] .sl-sheen { rotate: 12deg; animation: sl-sheen 6.5s cubic-bezier(.45,0,.2,1) infinite; }
-[data-site="auto-workshop-03"] .sl-gu { --gu: var(--to); animation: sl-gu 2.4s cubic-bezier(.2,.7,.2,1) .6s both; }
-[data-site="auto-workshop-03"] .sl-gu::after { counter-reset: gu var(--gu); content: counter(gu); }
-[data-site="auto-workshop-03"] .sl-bar { width: var(--w); animation: sl-bar 2.4s cubic-bezier(.2,.7,.2,1) .6s both; }
-[data-site="auto-workshop-03"] .sl-drop { animation: sl-drop 4s ease-in-out infinite; }
-[data-site="auto-workshop-03"] .sl-tube { box-shadow: 0 0 18px 4px rgb(159 192 255 / 0.55); animation: sl-tube 1.4s steps(1) both; }
-[data-site="auto-workshop-03"] .sl-pulse { animation: sl-pulse 1.4s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) {
-  [data-site="auto-workshop-03"] :is(.sl-sheen, .sl-gu, .sl-bar, .sl-drop, .sl-tube, .sl-pulse) { animation: none; }
-}

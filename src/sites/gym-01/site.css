@@ -15,16 +15,6 @@
   }
 }
 
-html:has([data-site="gym-01"]) { background: #f1efe9; }
+html:has([data-site="gym-01"]) { background: #ffffff; }
 
 /* site */
-@keyframes ic-light { to { background: #fff; box-shadow: 0 0 24px #fff, 0 0 60px rgb(255 255 255 / .5); } }
-@keyframes ic-good { from { opacity: 0; letter-spacing: .6em; } }
-@keyframes ic-plate { from { opacity: 0; translate: var(--x) 0; } }
-[data-site="gym-01"] .ic-light { animation: ic-light .25s ease-out both; }
-[data-site="gym-01"] .ic-good { animation: ic-good .6s ease-out 1.8s both; }
-[data-site="gym-01"] .ic-plate { animation: ic-plate .45s cubic-bezier(.3,0,.2,1.35) both; }
-@media (prefers-reduced-motion: reduce) {
-  [data-site="gym-01"] :is(.ic-good, .ic-plate) { animation: none; }
-  [data-site="gym-01"] .ic-light { animation-duration: 0s; animation-delay: 0s !important; }
-}

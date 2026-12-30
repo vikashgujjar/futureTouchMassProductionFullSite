@@ -15,17 +15,6 @@
   }
 }
 
-html:has([data-site="gym-04"]) { background: #f5f7f2; }
+html:has([data-site="gym-04"]) { background: #f5f7fa; }
 
 /* site */
-@keyframes pp-draw { from { stroke-dashoffset: 1; } }
-@keyframes pp-dot { from { opacity: 0; scale: 0; } }
-@keyframes pp-fill { from { scale: 1 0; } }
-@keyframes pp-wave { to { translate: -20px 0; } }
-[data-site="gym-04"] .pp-draw { stroke-dasharray: 1; animation: pp-draw 1.6s cubic-bezier(.4,0,.2,1) .2s both; }
-[data-site="gym-04"] .pp-dot { transform-box: fill-box; transform-origin: center; animation: pp-dot .4s ease-out both; }
-[data-site="gym-04"] .pp-fill { transform-origin: 50% 100%; animation: pp-fill 1.4s cubic-bezier(.3,.8,.3,1) both; }
-[data-site="gym-04"] .pp-wave { animation: pp-wave 1.2s linear infinite; }
-@media (prefers-reduced-motion: reduce) {
-  [data-site="gym-04"] :is(.pp-draw, .pp-dot, .pp-fill, .pp-wave) { animation: none; }
-}

@@ -11,7 +11,7 @@ const intertight = Inter_Tight({ subsets: ["latin"], display: "swap", preload: f
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="plumber-06" className={`${sora.variable} ${intertight.variable}`}>
-      <div className="min-h-dvh bg-[#0d0c1d] font-inter-tight text-[#ffffff]">{children}</div>
+      <div className="min-h-dvh bg-[#f8f8fc] font-inter-tight text-[#151827]">{children}</div>
     </div>
   );
 }

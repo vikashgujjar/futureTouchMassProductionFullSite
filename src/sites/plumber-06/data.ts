@@ -23,8 +23,8 @@ export const info: SiteInfo = {
 };
 
 export const links = [
-  { label: "Solutions", href: to.services, key: "services" },
-  { label: "About", href: to.about, key: "about" },
+  { label: "Services & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
   { label: "FAQ", href: to.faq, key: "faq" },
   { label: "Contact", href: to.contact, key: "contact" },
 ];
@@ -55,7 +55,7 @@ export const services: Service[] = [
     faq: [["Do I need new wiring?", "Usually not. Our switches need a neutral wire, which most homes built after 2005 already have. We check during the audit."], ["What if the Wi-Fi goes down?", "Switches still work by hand, and local scenes keep running on the hub."]],
   },
   {
-    slug: "climate-control", name: "Climate control", module: "CLIMATE", status: "4 ACs · 24°C", from: "₹28,000", photo: p.gallery[0],
+    slug: "climate-control", name: "Climate control", module: "CLIMATE", status: "4 ACs · 24°C", from: "₹28,000", photo: p.gallery[4],
     line: "Smart IR and VRV integration, schedules and energy reports.",
     lead: "Hyderabad summers run ACs for eight months. We connect split ACs through smart IR controllers or integrate your VRV system directly, then set schedules, geofencing and limits so rooms are cool when you arrive and off when you leave.",
     features: [["Split & VRV", "IR controllers or direct integration"], ["Geofencing", "Cools before you reach home"], ["Limits", "Kids' rooms capped at 24°C"], ["Energy report", "Monthly hours and units per AC"]],
@@ -64,7 +64,7 @@ export const services: Service[] = [
     faq: [["Will it work with my AC brand?", "IR control works with virtually any split AC. VRV integration depends on the gateway; we confirm before quoting."], ["Does it really save power?", "Most families see fewer AC hours simply because nothing is left running in empty rooms."]],
   },
   {
-    slug: "security-access", name: "Security & access", module: "SECURE", status: "Armed · 2 cameras", from: "₹38,000", photo: p.hero,
+    slug: "security-access", name: "Security & access", module: "SECURE", status: "Armed · 2 cameras", from: "₹38,000", photo: p.cta,
     line: "Video doorbells, smart locks and sensor alerts on your phone.",
     lead: "See who's at the door from anywhere, let the cook in with a one-time code, get an alert if the balcony door opens at night. We install video doorbells, smart locks, cameras and sensors, all on one app with family access.",
     features: [["Video doorbell", "Answer from your phone, anywhere"], ["Smart lock", "PIN, fingerprint, card or one-time code"], ["Sensors", "Doors, windows, water leaks, smoke"], ["Cameras", "Local recording, no monthly fee"]],
@@ -93,7 +93,7 @@ export const services: Service[] = [
 ];
 
 export const scenes: [string, string, PhotoData, string[]][] = [
-  ["6:30 am", "Good morning", p.gallery[3], ["Curtains open to 60%", "Geyser switches on for 20 minutes", "Kitchen lights fade up to warm white", "Weather & traffic read out on the speaker"]],
+  ["6:30 am", "Good morning", p.s.lights, ["Curtains open to 60%", "Geyser switches on for 20 minutes", "Kitchen lights fade up to warm white", "Weather & traffic read out on the speaker"]],
   ["9:10 am", "Away", p.gallery[1], ["All lights & ACs switch off", "Door locks and cameras arm", "Water pump cuts out", "Random lights simulate presence at night"]],
   ["9:00 pm", "Movie night", p.gallery[4], ["Ceiling lights off, cove lights to 10%", "Blinds close", "Projector & soundbar power on", "Doorbell goes to phone-only"]],
 ];

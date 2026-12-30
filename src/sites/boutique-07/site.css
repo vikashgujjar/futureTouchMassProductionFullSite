@@ -15,18 +15,6 @@
   }
 }
 
-html:has([data-site="boutique-07"]) { background: #f4f0ea; }
+html:has([data-site="boutique-07"]) { background: #fbf9f5; }
 
 /* site */
-@property --kx { syntax: "<number>"; inherits: true; initial-value: 0.32; }
-@property --ky { syntax: "<number>"; inherits: true; initial-value: 0.3; }
-[data-site="boutique-07"] .kl-scan { animation: kl-scan 16s ease-in-out infinite alternate; }
-@keyframes kl-scan { 0% { --kx: 0.06; --ky: 0.08; } 30% { --kx: 0.5; --ky: 0.22; } 60% { --kx: 0.32; --ky: 0.42; } 100% { --kx: 0.55; --ky: 0.62; } }
-[data-site="boutique-07"] .kl-lens { left: calc(var(--kx) * 100%); top: calc(var(--ky) * 100%); }
-[data-site="boutique-07"] .kl-zoom { width: 500%; height: 625%; left: calc(-50% - var(--kx) * 500%); top: calc(-50% - var(--ky) * 625%); }
-[data-site="boutique-07"] .kl-velvet { background: radial-gradient(120% 90% at 30% 20%, #7a1428, #4a0816 60%, #33050f); }
-[data-site="boutique-07"] .kl-slot { background: radial-gradient(circle at 50% 40%, #5c0c1d, #2a040c); box-shadow: inset 0 3px 6px rgb(0 0 0/.5); }
-[data-site="boutique-07"] .kl-guilloche { background: #b8892f repeating-radial-gradient(circle at 50% 50%, rgb(255 255 255/.18) 0 1px, transparent 1px 6px); }
-@media (prefers-reduced-motion: reduce) {
-  [data-site="boutique-07"] .kl-scan { animation: none; }
-}

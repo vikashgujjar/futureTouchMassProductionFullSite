@@ -11,7 +11,7 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap", preload
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="boutique-10" className={`${youngserif.variable} ${jakarta.variable}`}>
-      <div className="min-h-dvh bg-[#fbf3e4] font-jakarta text-[#2a1a12]">{children}</div>
+      <div className="min-h-dvh bg-[#fdf8ef] font-jakarta text-[#2a1a12]">{children}</div>
     </div>
   );
 }

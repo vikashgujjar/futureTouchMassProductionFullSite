@@ -11,7 +11,7 @@ const figtree = Figtree({ subsets: ["latin"], display: "swap", preload: false, v
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="gym-08" className={`${unbounded.variable} ${figtree.variable}`}>
-      <div className="min-h-dvh bg-[#0b0b0f] font-figtree text-[#f3f3f0]">{children}</div>
+      <div className="min-h-dvh bg-[#f6f6f8] font-figtree text-[#141217]">{children}</div>
     </div>
   );
 }

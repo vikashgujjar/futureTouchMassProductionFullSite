@@ -12,7 +12,7 @@ const jetbrains = JetBrains_Mono({ subsets: ["latin"], display: "swap", preload:
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="restaurant-05" className={`${gloock.variable} ${epilogue.variable} ${jetbrains.variable}`}>
-      <div className="min-h-dvh bg-[#f6efe3] font-epilogue text-[#2a1a12]">{children}</div>
+      <div className="min-h-dvh bg-[#fcf8f1] font-epilogue text-[#2a1a12]">{children}</div>
     </div>
   );
 }

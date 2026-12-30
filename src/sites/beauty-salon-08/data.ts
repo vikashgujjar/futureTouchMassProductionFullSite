@@ -18,16 +18,16 @@ export const info: SiteInfo = {
   city: "Bengaluru",
   phone: "+91 90081 23456",
   email: "sets@nailsociety.in",
-  hours: [["Monday – Wednesday", "11:00 – 20:00"], ["Thursday", "11:00 – 22:00"], ["Friday – Sunday", "10:00 – 21:00"]],
+  hours: [["Monday – Wednesday", "11 am – 8 pm"], ["Thursday", "11 am – 10 pm"], ["Friday – Sunday", "10 am – 9 pm"]],
   updated: "1 December 2026",
   deposit: "Hand-painted art sets are held with a ₹500 deposit, deducted from your bill. Nail Club memberships run for a minimum of 3 months.",
 };
 
 export const links = [
-  { label: "Swatches", href: to.services, key: "services" },
-  { label: "Studio", href: to.about, key: "about" },
+  { label: "Services & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
   { label: "FAQ", href: to.faq, key: "faq" },
-  { label: "Visit", href: to.contact, key: "contact" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export const swatches = [

@@ -23,10 +23,10 @@ export const info: SiteInfo = {
 };
 
 export const links = [
-  { label: "The menu", href: to.services, key: "services" },
-  { label: "The kitchen", href: to.about, key: "about" },
-  { label: "Before you dine", href: to.faq, key: "faq" },
-  { label: "Request a seat", href: to.contact, key: "contact" },
+  { label: "Menus & tickets", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
+  { label: "FAQ", href: to.faq, key: "faq" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export type Service = {

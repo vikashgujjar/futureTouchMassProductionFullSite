@@ -11,7 +11,7 @@ const worksans = Work_Sans({ subsets: ["latin"], display: "swap", preload: false
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="auto-workshop-01" className={`${teko.variable} ${worksans.variable}`}>
-      <div className="min-h-dvh bg-[#141416] font-work-sans text-[#ececec]">{children}</div>
+      <div className="min-h-dvh bg-[#f4f4f2] font-work-sans text-[#17181b]">{children}</div>
     </div>
   );
 }

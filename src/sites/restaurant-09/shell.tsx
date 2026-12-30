@@ -12,7 +12,7 @@ const caveat = Caveat({ subsets: ["latin"], display: "swap", preload: false, var
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="restaurant-09" className={`${bebas.variable} ${figtree.variable} ${caveat.variable}`}>
-      <div className="min-h-dvh bg-[#f5efe6] font-figtree text-[#161311]">{children}</div>
+      <div className="min-h-dvh bg-[#faf7f2] font-figtree text-[#161311]">{children}</div>
     </div>
   );
 }

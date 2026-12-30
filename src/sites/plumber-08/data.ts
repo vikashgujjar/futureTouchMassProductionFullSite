@@ -13,7 +13,7 @@ export const info: SiteInfo = {
   business: "BrightSpark Solar",
   legalName: "BrightSpark Solar Energy Private Limited",
   industry: "plumbers-electricians",
-  address: "3rd Floor, Shivalik Shilp, Iscon Cross Road, Ahmedabad 380015",
+  address: "3rd Floor, Iscon Cross Road, S.G. Highway, Ahmedabad 380015",
   city: "Ahmedabad",
   phone: "079 4005 5500",
   email: "solar@brightspark.in",
@@ -23,8 +23,8 @@ export const info: SiteInfo = {
 };
 
 export const links = [
-  { label: "Solutions", href: to.services, key: "services" },
-  { label: "About", href: to.about, key: "about" },
+  { label: "Services & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
   { label: "FAQ", href: to.faq, key: "faq" },
   { label: "Contact", href: to.contact, key: "contact" },
 ];

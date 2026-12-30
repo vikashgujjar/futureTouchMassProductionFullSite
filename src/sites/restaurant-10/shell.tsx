@@ -11,7 +11,7 @@ const sora = Sora({ subsets: ["latin"], display: "swap", preload: false, variabl
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="restaurant-10" className={`${cormorant.variable} ${sora.variable}`}>
-      <div className="min-h-dvh bg-[#fbf5ee] font-sora text-[#3b2340]">{children}</div>
+      <div className="min-h-dvh bg-[#fdf9f4] font-sora text-[#3b2340]">{children}</div>
     </div>
   );
 }

@@ -15,16 +15,6 @@
   }
 }
 
-html:has([data-site="boutique-01"]) { background: #f6f1e7; }
+html:has([data-site="boutique-01"]) { background: #faf7f1; }
 
 /* site */
-[data-site="boutique-01"] .nc-shears { offset-rotate: auto; animation: nc-cut 14s linear infinite; }
-@keyframes nc-cut { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-[data-site="boutique-01"] .nc-tape { animation: nc-tape 40s linear infinite; }
-@keyframes nc-tape { to { transform: translateX(-50%); } }
-@supports (animation-timeline: scroll()) {
-  [data-site="boutique-01"] .nc-tape { animation: nc-tape linear both; animation-timeline: scroll(root); }
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-site="boutique-01"] :is(.nc-shears, .nc-tape) { animation: none !important; }
-}

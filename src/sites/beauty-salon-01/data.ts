@@ -17,7 +17,7 @@ export const info: SiteInfo = {
   city: "New Delhi",
   phone: "+91 98110 44120",
   email: "concierge@maisonvelour.in",
-  hours: [["Tuesday – Sunday", "10:00 – 20:00"], ["Monday", "Closed"]],
+  hours: [["Tuesday – Sunday", "10 am – 8 pm"], ["Monday", "Closed"]],
   updated: "1 December 2026",
 };
 
@@ -91,7 +91,7 @@ export const issues = [
   { year: "2014", line: "The colour bar opens", photo: p.gallery[1] },
   { year: "2018", line: "A bridal studio upstairs", photo: p.gallery[2] },
   { year: "2021", line: "The skin room", photo: p.gallery[3] },
-  { year: "2026", line: "Vol. XII — nine artists", photo: p.gallery[4] },
+  { year: "2026", line: "Nine artists today", photo: p.s.nails },
 ];
 
 export const rules = [
@@ -125,7 +125,7 @@ export const letters: Record<string, [string, string, string][]> = {
     ["When should I book my trial?", "Six to eight weeks before the wedding, once your outfit colours are fixed.", "M. Khanna, Panchsheel"],
     ["Do you do makeup for the family?", "Yes. We add artists for the family and bridal party; the lead artist stays with the bride.", "T. Bhalla, Chandigarh"],
   ],
-  "The house": [
+  "Visiting us": [
     ["Is there anything I should bring?", "Photographs of hair you love, and of hair you never want again. Both help.", "D. Iyer, Lodhi Colony"],
     ["Do you sell gift vouchers?", "Yes, for any amount or service, valid for twelve months. The concierge can post or email them.", "L. George, Saket"],
     ["Is the salon accessible?", "We're on the first floor without a lift. Tell us when booking and we'll arrange a ground-floor room at our partner studio next door.", "J. Thomas, Greater Kailash"],
@@ -135,10 +135,10 @@ export const letters: Record<string, [string, string, string][]> = {
 export type Service = (typeof services)[number];
 
 export const links = [
-  { label: "The House", href: to.about, key: "about" },
-  { label: "The Menu", href: to.services, key: "services" },
-  { label: "Letters", href: to.faq, key: "faq" },
-  { label: "Visit", href: to.contact, key: "contact" },
+  { label: "Services & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
+  { label: "FAQ", href: to.faq, key: "faq" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export const reviews = [

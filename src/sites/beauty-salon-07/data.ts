@@ -14,19 +14,19 @@ export const info: SiteInfo = {
   business: "Lumière Skin & Spa",
   legalName: "Lumière Skin Clinic Private Limited",
   industry: "beauty-salons",
-  address: "4th floor, Westend Mall, Aundh, Pune 411007",
+  address: "4th floor, ITI Road, Aundh, Pune 411007",
   city: "Pune",
   phone: "+91 20 6711 2233",
   email: "care@lumiereskin.in",
-  hours: [["Monday – Saturday", "10:00 – 20:00"], ["Sunday", "Closed"]],
+  hours: [["Monday – Saturday", "10 am – 8 pm"], ["Sunday", "Closed"]],
   updated: "1 December 2026",
   deposit: "A skin analysis costs ₹500, adjusted against your first treatment. Treatment courses paid in advance can be refunded for unused sessions within 6 months of purchase.",
 };
 
 export const links = [
-  { label: "Treatments", href: to.services, key: "services" },
-  { label: "The clinic", href: to.about, key: "about" },
-  { label: "Questions", href: to.faq, key: "faq" },
+  { label: "Services & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
+  { label: "FAQ", href: to.faq, key: "faq" },
   { label: "Contact", href: to.contact, key: "contact" },
 ];
 
@@ -138,7 +138,7 @@ export const faq: Record<string, [string, string][]> = {
 export const team = [
   { n: "Dr. Neha Deshpande", r: "MD Dermatology · Founder", c: "14 years in practice" },
   { n: "Dr. Anjali Joshi", r: "Aesthetic physician", c: "9 years in practice" },
-  { n: "Shalini Rao", r: "Lead skin therapist", c: "Internationally certified" },
+  { n: "Shalini Rao", r: "Lead skin therapist", c: "11 years in practice" },
 ];
 
 export const reviews = [

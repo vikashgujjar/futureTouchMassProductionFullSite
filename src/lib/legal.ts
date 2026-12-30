@@ -19,6 +19,10 @@ type IndustryText = {
   privacyExtra?: LegalSection;
   /** Booking, cancellation and conduct rules. */
   terms: { bookings: LegalBlock[]; deposit?: string; cancellations: LegalBlock[]; yours: string[]; quality: LegalBlock[] };
+  /** Business-to-business supplier: no gift vouchers or children's data, prices before GST, orders instead of bookings. */
+  b2b?: boolean;
+  /** Fee-based professional firm: fees quoted before GST and no gift vouchers. */
+  professional?: boolean;
 };
 
 const INDUSTRY: Partial<Record<CategorySlug, IndustryText>> & { default: IndustryText } = {
@@ -244,6 +248,242 @@ const INDUSTRY: Partial<Record<CategorySlug, IndustryText>> & { default: Industr
       ],
     },
   },
+  "car-rentals": {
+    booking: "rent a car, book a chauffeur or airport transfer, or ask for a corporate or event quote",
+    collect: [
+      "Your driving licence, government ID and, for self-drive rentals, the details we need to verify them.",
+      "Trip details: pickup and return dates, places, flight numbers and the number of passengers.",
+      "Security deposit records, and fuel, charge, kilometre, toll, fine and damage records linked to your rental.",
+      "Vehicle location and driving data from the car's tracking system while the car is rented to you.",
+    ],
+    privacyExtra: {
+      id: "vehicle-data",
+      title: "Licences and vehicle tracking",
+      body: [
+        "We check your licence and ID before handing over a self-drive car and keep copies only for as long as the law and our insurer require.",
+        "Our cars carry a tracking device for safety, theft recovery and billing of kilometres. We look at this data to help you after a breakdown or accident, to recover a stolen car, or to settle a dispute about your rental, never to market to you.",
+        "We share your details with the police, a court, the transport department or our insurer only when the law requires it, or to deal with an accident, a traffic fine or a claim on your rental.",
+      ],
+    },
+    terms: {
+      bookings: [
+        "A booking is confirmed once we send you a written confirmation by message or email. The car class is guaranteed; a particular model or colour is a preference we try to meet.",
+        "Self-drive renters must meet the age and licence rules shown on our website and bring the original licence and ID at handover. We may refuse a car if the documents don't match or the driver isn't fit to drive.",
+        "Prices on this website include GST unless stated otherwise. Fuel, charging, extra kilometres, tolls, parking, interstate permits and traffic fines are charged as described in your confirmation.",
+      ],
+      deposit: "Self-drive rentals need a refundable security deposit, shown in your confirmation, held or collected before handover and released after the car is returned and checked.",
+      cancellations: [
+        "You can cancel or change a booking free of charge up to 24 hours before pickup unless your confirmation says otherwise. Chauffeur, wedding, event and corporate bookings follow the notice period in your confirmation.",
+        { list: ["Late returns are charged by the hour, and after a few hours as an extra day.", "If we can't provide the booked car, we will offer the same class or better at no extra cost, or a full refund.", "If the car breaks down through no fault of yours, we will arrange roadside help and a replacement where we can, and refund the time lost."] },
+      ],
+      yours: [
+        "Drive lawfully and only on roads and routes allowed in your confirmation; no racing, towing or driving under the influence.",
+        "Only the drivers named in the booking may drive the car.",
+        "Return the car on time, at the agreed place, in the condition it was handed over, with the agreed fuel or charge level.",
+        "Report any accident, damage, theft or warning light to us straight away, and to the police where the law requires.",
+      ],
+      quality: [
+        "Every car is cleaned, checked and insured before it is handed over. Damage is covered as described in your confirmation, up to the stated amount you are liable for.",
+        "You are responsible for damage, fines and costs caused by misuse or by breaking these terms, as far as the law allows.",
+      ],
+    },
+  },
+  clinics: {
+    booking: "book an appointment, a test, a home visit or a session",
+    collect: [
+      "Health information you or your doctor share with us: symptoms, medical history, medicines, allergies, test results, scans and treatment notes.",
+      "Details of family members or children you book for, provided by you as their parent or guardian.",
+      "Insurance and TPA details, where you ask us to process a cashless or reimbursement claim.",
+    ],
+    privacyExtra: {
+      id: "health-records",
+      title: "Your health records",
+      body: [
+        "Your health information is used only to care for you, to keep the medical records the law requires, and to process insurance claims you ask us to make. It is seen only by the clinicians and staff involved in your care.",
+        "We never use health information for marketing, and we never share it with employers, family members or anyone else without your consent, except where the law requires it or where someone's life is at immediate risk.",
+        "Medical records are kept for the period required by medical regulations, usually at least three years after your last visit, and longer for children. You can ask for a copy of your records at any time.",
+      ],
+    },
+    terms: {
+      bookings: [
+        "An appointment is confirmed once we send you a confirmation by message or email. We try hard to run to time; emergencies can occasionally cause delays, and we will tell you if your doctor is running late.",
+        "Information on this website is general and is not a substitute for advice from a qualified professional who has examined you. Treatment plans, results and recovery times vary from person to person.",
+        "Fees shown on this website are indicative and include taxes where applicable. Your clinician will explain the cost of any test, procedure or treatment plan before it starts.",
+      ],
+      deposit: "Some procedures and treatment plans need an advance, which is shown in your written estimate and adjusted against your final bill.",
+      cancellations: [
+        "Please give us at least 4 hours' notice to cancel or move an appointment, so we can offer the slot to someone else. Procedures and packages follow the notice in your estimate.",
+        { list: ["Advances are refunded in full if you cancel before the procedure is scheduled; after that, costs already incurred may be deducted.", "If we have to cancel, we will offer the earliest new slot or a full refund.", "If you are unhappy with any part of your care, tell us and we will review it with you."] },
+      ],
+      yours: [
+        "Give us accurate and complete information about your health, medicines and allergies.",
+        "Follow the preparation instructions you are given, such as fasting before a test.",
+        "Treat our team and other patients with respect.",
+        "In an emergency, call 112 or 108, or go to the nearest hospital emergency department.",
+      ],
+      quality: [
+        "Our clinicians are qualified and registered with the relevant councils, and we follow accepted clinical practice and infection-control standards.",
+        "We are not responsible for outcomes affected by information withheld from us or by advice not followed, as far as the law allows.",
+      ],
+    },
+  },
+  "home-services": {
+    booking: "book a visit, an inspection, a quote, a project or a maintenance plan",
+    collect: [
+      "The address of the property, access instructions, and details about it that you share with us, such as its size, layout and the problem to be fixed.",
+      "Photos or videos of the property you send us for a quote, and before-and-after photos our team takes on the job.",
+      "For plans and contracts, the schedule of visits and the service history of your appliances and property.",
+    ],
+    privacyExtra: {
+      id: "your-home",
+      title: "Your home and your keys",
+      body: [
+        "Your address and access details are shared only with the team assigned to your job, and only for the time they need them.",
+        "If you leave a key or access code with us, it is logged, kept securely and returned or deleted when the job ends.",
+        "Photos of your home are used to quote, plan and record the work. We use them in our marketing only if you agree in writing, and never with your address.",
+      ],
+    },
+    terms: {
+      bookings: [
+        "A booking is confirmed once we send you a confirmation by message or email. We give you an arrival window, and we will tell you if we are running late.",
+        "Fixed prices shown on this website cover the work described. If we find something different on site, we explain it and give you a price before doing any extra work.",
+        "Larger projects follow a written quote or contract that sets out the scope, the price, the timeline and the payment milestones.",
+      ],
+      deposit: "Some projects need an advance, which is set out in your written quote and adjusted against the final bill.",
+      cancellations: [
+        "Please give us at least 12 hours' notice to cancel or move a visit. Projects and plans follow the cancellation terms in your quote or contract.",
+        { list: ["Advances are refunded in full if you cancel before materials are ordered or work starts; after that, costs already incurred may be deducted.", "If we have to cancel, we will offer the earliest new slot or a full refund.", "Plans can be cancelled as described on the plan page, with any refund worked out pro rata."] },
+      ],
+      yours: [
+        "Give us safe access to the work area at the agreed time, with water and power where the job needs them.",
+        "Tell us about anything that affects safety, such as known leaks, damaged wiring, pets or people with allergies.",
+        "Get any society or building permissions that are yours to get, unless we have agreed to handle them.",
+      ],
+      quality: [
+        "Our team members are background-checked and trained, and we use safe, suitable materials for every job.",
+        "Workmanship is guaranteed for the period shown for each service. If the same problem comes back within that period, we return to fix it at no charge.",
+        "Our guarantee does not cover damage from misuse, from work done by others after us, or from parts and materials you supplied.",
+      ],
+    },
+  },
+  "b2b-industrial": {
+    b2b: true,
+    booking: "request a quote, place an order, open a trade account or book a site visit",
+    collect: [
+      "Your company name, GST number, billing and delivery addresses, and the names and contact details of the people who order from us.",
+      "Drawings, specifications, samples and volumes you share with us for a quote or an order.",
+      "For credit accounts, the business documents and references needed for a credit check.",
+    ],
+    privacyExtra: {
+      id: "confidential-information",
+      title: "Your drawings and business information",
+      body: [
+        "Drawings, specifications and commercial details you share are used only to quote, make and deliver your order. They are seen only by the staff who need them.",
+        "We do not share your drawings or prices with other customers or suppliers, and we will sign a non-disclosure agreement on request.",
+        "We keep order and quality records for the period required by tax law and by our quality system, and then delete or return them.",
+      ],
+    },
+    terms: {
+      bookings: [
+        "Quotes are valid for the period shown on them. An order is confirmed once we accept your purchase order or written confirmation.",
+        "Prices on this website are indicative and exclude GST, freight and insurance unless stated. Your quote or order confirmation sets out the final price.",
+        "Technical data, weights and sizes are typical values; the specification agreed in your order is the one that applies.",
+      ],
+      deposit: "Some orders need an advance, which is shown on your quote. Credit terms are offered to approved accounts only.",
+      cancellations: [
+        "Orders can be changed or cancelled free of charge until materials are bought or production starts. After that, costs already incurred are charged.",
+        { list: ["Made-to-order and custom products cannot be returned unless they are faulty or do not meet the agreed specification.", "Report shortages or transit damage within 48 hours of delivery, with photos.", "If we cannot meet an agreed delivery date, we will tell you as early as possible and agree a new date or cancel without charge."] },
+      ],
+      yours: [
+        "Give us complete, correct drawings, specifications and quantities, and approve samples or first articles promptly.",
+        "Provide safe access and unloading at the delivery site, unless we have agreed to handle it.",
+        "Pay invoices within the agreed terms.",
+      ],
+      quality: [
+        "Products are made and inspected to the specification agreed in your order, with test reports or certificates where agreed.",
+        "If a product does not meet the agreed specification, we will repair, replace or credit it. Our liability is limited to the value of the affected order, as far as the law allows.",
+      ],
+    },
+  },
+  "professional-services": {
+    professional: true,
+    booking: "book a consultation, request a proposal or engage us",
+    collect: [
+      "Information about your matter, business, finances or project that you share so we can advise you, including documents you send us.",
+      "Identity and address documents where the law or our professional rules require us to verify who our clients are.",
+      "For job seekers who contact a recruitment firm, your CV and career details, shared with employers only with your permission.",
+    ],
+    privacyExtra: {
+      id: "confidentiality",
+      title: "Client confidentiality",
+      body: [
+        "Everything you tell us about your matter is treated as confidential and is seen only by the people working on it. Where professional privilege or secrecy rules apply, we follow them.",
+        "We do not share your information with anyone else without your consent, except where the law or a court requires it.",
+        "We keep files for the period our professional rules and tax law require, usually at least eight years, and then destroy them securely.",
+      ],
+    },
+    terms: {
+      bookings: [
+        "A consultation is confirmed once we send you a confirmation. Before we take on ongoing work, we agree the scope, fees and timelines in writing in an engagement letter or proposal.",
+        "Information on this website is general and is not advice for your situation. We are responsible only for advice given to you after we agree to act for you.",
+        "We may need to run a conflict check or verify your identity before we can act for you.",
+      ],
+      deposit: "Some engagements need an advance or a retainer, which is set out in your engagement letter and adjusted against our invoices.",
+      cancellations: [
+        "Please give us at least 24 hours' notice to cancel or move a consultation. You can end an engagement at any time by writing to us; fees for work already done remain payable.",
+        { list: ["Retainers or advances for work not yet done are refunded when an engagement ends.", "If we have to cancel a meeting, we will offer the earliest new time.", "We may stop acting for you where our professional rules require it, and will tell you in writing."] },
+      ],
+      yours: [
+        "Give us complete and accurate information and documents, on time.",
+        "Tell us promptly about anything that changes your situation or instructions.",
+        "Pay invoices within the agreed terms.",
+      ],
+      quality: [
+        "We carry out every engagement with reasonable care and skill and in line with the rules of our profession.",
+        "If you are unhappy with our work, tell the partner or person responsible and we will review it with you.",
+        "Our liability is limited as set out in your engagement letter, as far as the law allows.",
+      ],
+    },
+  },
+  "coaching-academies": {
+    booking: "enrol, book a trial class or register for a test",
+    collect: [
+      "The student's name, age, school or class, and the parent's or guardian's contact details.",
+      "Attendance, test scores, progress notes and, where relevant, photographs or videos of performances and events.",
+      "Any medical conditions or allergies you tell us about, so teachers and coaches can keep the student safe.",
+    ],
+    privacyExtra: {
+      id: "students",
+      title: "Students and progress records",
+      body: [
+        "Progress reports, test scores and attendance are shared only with the student and, for students under 18, with their parent or guardian.",
+        "We publish a student's name, photograph, results or performance video only with written consent, which you can withdraw at any time.",
+        "Records are kept while the student is enrolled and for up to three years afterwards, so we can issue certificates and references, and are then deleted.",
+      ],
+    },
+    terms: {
+      bookings: [
+        "A seat in a batch, class or programme is confirmed once the registration form is complete and the first fee instalment is paid.",
+        "Batch timings, teachers and venues may change occasionally. We will tell you in advance and offer a suitable alternative.",
+        "Trial classes and assessments are free unless we say otherwise, and do not reserve a seat.",
+      ],
+      cancellations: [
+        "Fees are payable in advance for the month, term or course shown at enrolment. Classes missed by the student are not refunded, but we will help them catch up where we can.",
+        { list: ["If you withdraw, the refund rules shown at enrolment apply; registration fees are not refundable.", "If we cancel a class, we will reschedule it or adjust the fee.", "We may end an enrolment for repeated misconduct or unpaid fees, after telling you in writing."] },
+      ],
+      yours: [
+        "Arrive on time and bring what the class needs.",
+        "Treat teachers, coaches and other students with respect.",
+        "Tell us about any health condition that affects the student's participation.",
+        "Parents or guardians must drop off and collect students under 12 at the agreed times.",
+      ],
+      quality: [
+        "Our teachers and coaches deliver every class with care and follow the published syllabus or plan.",
+        "Results in exams, tests, auditions or competitions depend on the student's own effort and are not guaranteed.",
+        "If you are unhappy with a class or teacher, tell the centre head and we will put it right.",
+      ],
+    },
+  },
   default: {
     booking: "make a booking or enquiry",
     collect: [],
@@ -330,11 +570,13 @@ export function privacyPolicy(info: SiteInfo): LegalSection[] {
       title: "Cookies",
       body: ["This website uses only the cookies it needs to work and to remember your choices. We do not use advertising cookies. You can block cookies in your browser settings; some parts of the site may then stop working."],
     },
-    {
-      id: "children",
-      title: "Children",
-      body: ["We collect data about children under 18 only with a parent or guardian's consent, usually when the parent books for them."],
-    },
+    ...(text(info.industry).b2b
+      ? []
+      : [{
+          id: "children",
+          title: "Children",
+          body: ["We collect data about children under 18 only with a parent or guardian's consent, usually when the parent books for them."],
+        }]),
     {
       id: "changes",
       title: "Changes to this policy",
@@ -356,26 +598,38 @@ export function termsAndConditions(info: SiteInfo): LegalSection[] {
     {
       id: "about",
       title: "About these terms",
-      body: [`These terms apply when you use this website or ${t.booking} with ${info.legalName}, trading as ${info.business}, at ${info.address}. By booking, you agree to them.`],
+      body: [`These terms apply when you use this website or ${t.booking} with ${info.legalName}, trading as ${info.business}, at ${info.address}. ${t.b2b ? "By placing an order" : "By booking"}, you agree to them.`],
     },
-    { id: "bookings", title: "Bookings", body: [...t.terms.bookings, ...[info.deposit ?? t.terms.deposit].filter((x): x is string => !!x)] },
+    { id: "bookings", title: t.b2b ? "Quotes and orders" : "Bookings", body: [...t.terms.bookings, ...[info.deposit ?? t.terms.deposit].filter((x): x is string => !!x)] },
     {
       id: "prices",
       title: "Prices and payment",
-      body: ["Prices are in Indian Rupees and include GST unless stated otherwise. We accept UPI, debit and credit cards and cash. We may change prices from time to time; the price confirmed at booking is the one you pay."],
+      body: [
+        t.b2b
+          ? "Prices are in Indian Rupees and exclude GST unless stated otherwise. We accept bank transfer, UPI and cards, and we invoice approved accounts on agreed credit terms. The price in your quote or order confirmation is the one you pay."
+          : t.professional
+          ? "Fees are in Indian Rupees and exclude GST, which is added to every invoice. We accept bank transfer, UPI and cards. The fee agreed in your engagement letter or quote is the one you pay; work outside that scope is quoted separately before we start."
+          : "Prices are in Indian Rupees and include GST unless stated otherwise. We accept UPI, debit and credit cards and cash. We may change prices from time to time; the price confirmed at booking is the one you pay.",
+      ],
     },
-    { id: "cancellations", title: "Cancellations, late arrival and no-shows", body: t.terms.cancellations },
+    { id: "cancellations", title: t.b2b ? "Changes, cancellations and returns" : "Cancellations, late arrival and no-shows", body: t.terms.cancellations },
     { id: "yours", title: "What we ask of you", body: [{ list: t.terms.yours }] },
     { id: "quality", title: "If you're not happy", body: t.terms.quality },
-    {
-      id: "vouchers",
-      title: "Gift vouchers",
-      body: ["Gift vouchers are valid for 12 months from purchase, can be used for any service, and can't be exchanged for cash. Lost vouchers can be reissued if you have proof of purchase."],
-    },
+    ...(t.b2b || t.professional
+      ? []
+      : [{
+          id: "vouchers",
+          title: "Gift vouchers",
+          body: ["Gift vouchers are valid for 12 months from purchase, can be used for any service, and can't be exchanged for cash. Lost vouchers can be reissued if you have proof of purchase."],
+        }]),
     {
       id: "liability",
       title: "Our responsibility",
-      body: ["We carry out every service with reasonable care and skill. We are not responsible for reactions or results caused by information you didn't share with us, or by not following our advice. Nothing in these terms limits your rights under the Consumer Protection Act, 2019."],
+      body: [
+        t.b2b
+          ? "We supply every product and service with reasonable care and skill and to the agreed specification. We are not liable for indirect or consequential losses, such as lost production or profit, as far as the law allows."
+          : "We carry out every service with reasonable care and skill. We are not responsible for reactions or results caused by information you didn't share with us, or by not following our advice. Nothing in these terms limits your rights under the Consumer Protection Act, 2019.",
+      ],
     },
     {
       id: "website",

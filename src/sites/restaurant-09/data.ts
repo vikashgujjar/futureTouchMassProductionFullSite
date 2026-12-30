@@ -23,10 +23,10 @@ export const info: SiteInfo = {
 };
 
 export const links = [
-  { label: "Combos & catering", href: to.services, key: "services" },
-  { label: "The pit", href: to.about, key: "about" },
+  { label: "Menu & catering", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
   { label: "FAQ", href: to.faq, key: "faq" },
-  { label: "Order ahead", href: to.contact, key: "contact" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export type Service = {
@@ -111,7 +111,7 @@ export const services: Service[] = [
 /* The truck's weekly stops: id, days, place, hours. */
 export const stops: [string, string, string, string][] = [
   ["mon", "Mon – Wed", "Jubilee Hills Road No. 36", "6 pm – 11 pm"],
-  ["thu", "Thu – Fri", "HITEC City, Cyber Towers lane", "12 – 3 pm, 7 – 11 pm"],
+  ["thu", "Thu – Fri", "HITEC City, Madhapur main road", "12 – 3 pm, 7 – 11 pm"],
   ["sat", "Sat – Sun", "Gachibowli Stadium, gate 2", "1 pm – midnight"],
 ];
 
@@ -126,7 +126,7 @@ export const meats = ["Brisket", "Pulled pork", "Smash burgers", "Burnt ends", "
 
 export const faq: Record<string, [string, string][]> = {
   "The truck": [
-    ["Where is the truck today?", "Mon – Wed at Jubilee Hills Road No. 36, Thu – Fri in HITEC City by the Cyber Towers lane, Sat – Sun at Gachibowli Stadium gate 2."],
+    ["Where is the truck today?", "Mon – Wed at Jubilee Hills Road No. 36, Thu – Fri in HITEC City on Madhapur main road, Sat – Sun at Gachibowli Stadium gate 2."],
     ["Can I order ahead?", "Yes, call us or use the form and pick up at the hatch."],
   ],
   "The meat": [

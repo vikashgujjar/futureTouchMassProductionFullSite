@@ -17,14 +17,14 @@ export const info: SiteInfo = {
   city: "Bengaluru",
   phone: "+91 80 4987 6543",
   email: "projects@voltandwire.in",
-  hours: [["Monday – Saturday", "09:00 – 19:00"], ["Breakdown line", "24 hours for contract clients"]],
+  hours: [["Monday – Saturday", "9 am – 7 pm"], ["Breakdown line", "24 hours for contract clients"]],
   updated: "1 December 2026",
   deposit: "Projects start with a 40% advance for materials, a further 40% at rough-in inspection and 20% on handover with the test report.",
 };
 
 export const links = [
-  { label: "Services", href: to.services, key: "services" },
-  { label: "Practice", href: to.about, key: "about" },
+  { label: "Services & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
   { label: "FAQ", href: to.faq, key: "faq" },
   { label: "Contact", href: to.contact, key: "contact" },
 ];
@@ -81,7 +81,7 @@ export const services: Service[] = [
     faq: [["Who is it for?", "Offices, restaurants, schools and large homes with bills over about ₹40,000 a month."], ["Will you sell me equipment?", "The report recommends; you choose who does the work."]],
   },
   {
-    slug: "earthing-surge", code: "E-105", name: "Earthing & surge protection", from: "₹9,800", photo: p.gallery[0],
+    slug: "earthing-surge", code: "E-105", name: "Earthing & surge protection", from: "₹9,800", photo: p.gallery[3],
     line: "Chemical earthing pits and Type 2 surge protection.",
     lead: "A healthy earth is what makes every safety device in your board work. We test your existing earth, install maintenance-free chemical earth pits where readings are high, and fit surge protection to guard inverters and electronics from lightning-season spikes.",
     spec: [["Target", "Earth resistance under 1 Ω"], ["Pit", "Maintenance-free chemical electrode"], ["Surge", "Type 2 SPD at the main board"], ["Testing", "Fall-of-potential method"]],

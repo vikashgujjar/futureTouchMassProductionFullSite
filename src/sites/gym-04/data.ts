@@ -17,16 +17,16 @@ export const info: SiteInfo = {
   city: "Hyderabad",
   phone: "+91 40 4567 2210",
   email: "lab@peakperformancelab.in",
-  hours: [["Testing slots", "Mon – Sat, 6 am – 12 pm"], ["Debriefs", "Mon – Fri, 2 pm – 7 pm"], ["Squad days", "By arrangement"]],
+  hours: [["Testing slots", "Mon – Sat, 6 am – 12 noon"], ["Debriefs", "Mon – Fri, 2 pm – 7 pm"], ["Squad days", "By arrangement"]],
   updated: "1 December 2026",
   deposit: "Testing packages are paid in full when you book your slot. A slot can be moved free of charge up to 24 hours before; tests missed without notice are charged at 50%.",
 };
 
 export const links = [
-  { label: "Tests", href: to.services, key: "services" },
-  { label: "The lab", href: to.about, key: "about" },
+  { label: "Tests & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
   { label: "FAQ", href: to.faq, key: "faq" },
-  { label: "Book a test", href: to.contact, key: "contact" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export type Service = {
@@ -106,7 +106,7 @@ export const packages = [
 ];
 
 export const team = [
-  { n: "Kartik Rao", r: "Lead exercise physiologist", photo: p.team[0] },
+  { n: "Kartik Rao", r: "Lead exercise physiologist", photo: p.team[1] },
   { n: "Ananya Varma", r: "Strength & conditioning scientist", photo: p.team[2] },
 ];
 

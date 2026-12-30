@@ -29,16 +29,16 @@ export const info: SiteInfo = {
   city: "Mumbai",
   phone: "+91 99300 11223",
   email: "hey@glowtheory.in",
-  hours: [["Every day", "11:00 – 22:00"]],
+  hours: [["Every day", "11 am – 10 pm"]],
   updated: "1 December 2026",
   deposit: "We don't take deposits for regular services. Glow Club is billed monthly and can be cancelled any time before the next billing date.",
 };
 
 export const links = [
-  { label: "Menu", href: to.services, key: "services" },
-  { label: "Lore", href: to.about, key: "about" },
+  { label: "Services & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
   { label: "FAQ", href: to.faq, key: "faq" },
-  { label: "DM us", href: to.contact, key: "contact" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export const hits = [
@@ -119,22 +119,22 @@ export const combos = [
 ];
 
 export const chat: Record<string, [string, string][]> = {
-  booking: [
-    ["do u take walk-ins??", "yes! but weekends get busy, so booking skips the queue."],
-    ["can i cancel last minute", "free up to 24 hrs before. later than that we charge 50%, because someone kept that slot for you."],
-    ["student discount?", "20% off Mon–Thu with a valid college ID. always."],
+  Booking: [
+    ["Do you take walk-ins?", "Yes, but weekends get busy, so booking skips the queue."],
+    ["Can I cancel at the last minute?", "Free up to 24 hours before. Later than that we charge 50%, because someone kept that slot for you."],
+    ["Do you have a student discount?", "Yes: 20% off Monday to Thursday with a valid college ID."],
   ],
-  hair: [
-    ["can u fix my DIY bleach", "we've seen worse. book a consult and we'll make a plan, no judgement."],
-    ["do i need a patch test", "for any colour, yes, 48 hrs before. it's free and takes five minutes."],
+  Hair: [
+    ["Can you fix my DIY bleach?", "Yes. Book a consultation and we'll make a plan, no judgement."],
+    ["Do I need a patch test?", "For any colour, yes, 48 hours before. It's free and takes five minutes."],
   ],
-  nails: [
-    ["how long do chrome nails last", "about 3 weeks chip-free if you use cuticle oil and don't pick."],
-    ["can i bring my own design", "yes, send it on WhatsApp when you book so we can time it."],
+  Nails: [
+    ["How long do chrome nails last?", "About three weeks chip-free, if you use cuticle oil and don't pick."],
+    ["Can I bring my own nail design?", "Yes. Send it on WhatsApp when you book so we can plan the time."],
   ],
-  "the bar": [
-    ["can i bring my dog", "if they're chill, yes. the lounge has a water bowl and treats."],
-    ["what is glow club", "₹499/month: 15% off every visit, a birthday blowout and first dibs on weekend slots."],
+  "Visiting": [
+    ["Can I bring my dog?", "If they're calm, yes. The lounge has a water bowl."],
+    ["What is Glow Club?", "₹499 a month: 15% off every visit, a birthday blow-dry and first pick of weekend slots."],
   ],
 };
 
@@ -148,7 +148,7 @@ export const crew = [
 ];
 
 export const reviews = [
-  { q: "walked in with box-dye orange, walked out copper. ria is a genius and didn't judge me once", n: "@tanvi.k", s: "Copper Glow Colour" },
-  { q: "the glass skin facial is not a myth. my selfie camera has never been this kind", n: "@meera.makes", s: "Glass Skin Facial" },
-  { q: "open till 10 + student pricing + they let my dog nap in the lounge. 10/10 no notes", n: "@arjun.r", s: "Wolf Cut" },
+  { q: "Walked in with box-dye orange, walked out copper. Ria didn't judge me once.", n: "Tanvi K.", s: "Copper Glow Colour" },
+  { q: "The glass skin facial really works. My skin looked great for a week.", n: "Meera S.", s: "Glass Skin Facial" },
+  { q: "Open till 10, student prices, and they let my dog nap in the lounge. Love this place.", n: "Arjun R.", s: "Wolf Cut" },
 ];

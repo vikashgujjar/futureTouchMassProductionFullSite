@@ -11,7 +11,7 @@ const mulish = Mulish({ subsets: ["latin"], display: "swap", preload: false, var
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="gym-02" className={`${youngserif.variable} ${mulish.variable}`}>
-      <div className="min-h-dvh bg-[#eef0ee] font-mulish text-[#232a40]">{children}</div>
+      <div className="min-h-dvh bg-[#f7f6f1] font-mulish text-[#232a33]">{children}</div>
     </div>
   );
 }

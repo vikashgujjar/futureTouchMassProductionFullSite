@@ -17,16 +17,16 @@ export const info: SiteInfo = {
   city: "Bengaluru",
   phone: "+91 80 4126 5530",
   email: "coach@ascendbox.in",
-  hours: [["Mon – Fri", "6 am – 9 pm"], ["Saturday", "8 am – 12 pm"], ["Sunday", "9 – 10:30 am"]],
+  hours: [["Mon – Fri", "6 am – 9 pm"], ["Saturday", "8 am – 12 noon"], ["Sunday", "9 – 10:30 am"]],
   updated: "1 December 2026",
   deposit: "Memberships are paid monthly in advance and the On-ramp is paid before your first session. Drop-ins are paid on the day.",
 };
 
 export const links = [
-  { label: "Programs", href: to.services, key: "services" },
-  { label: "The box", href: to.about, key: "about" },
+  { label: "Classes & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
   { label: "FAQ", href: to.faq, key: "faq" },
-  { label: "Free class", href: to.contact, key: "contact" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export type Service = {

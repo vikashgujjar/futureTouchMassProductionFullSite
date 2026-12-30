@@ -18,15 +18,3 @@
 html:has([data-site="plumber-05"]) { background: #f6efe4; }
 
 /* site */
-@keyframes af-wave { to { translate: -240px 0; } }
-@keyframes af-drift { to { translate: -50% 0; } }
-@keyframes af-flow { to { stroke-dashoffset: -64; } }
-@keyframes af-fill { from { height: 0; } to { height: var(--lvl); } }
-@keyframes af-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
-[data-site="plumber-05"] .af-wave { animation: af-wave 5s linear infinite; }
-[data-site="plumber-05"] .af-wave-2 { animation-duration: 3.4s; animation-direction: reverse; }
-[data-site="plumber-05"] .af-drift { animation: af-drift 18s linear infinite; }
-[data-site="plumber-05"] .af-flow { animation: af-flow 1.6s linear infinite; }
-[data-site="plumber-05"] .af-fill { height: var(--lvl); animation: af-fill 1.6s cubic-bezier(.3,.7,.3,1) 0.3s both; }
-[data-site="plumber-05"] .af-bob { animation: af-bob 4s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { [data-site="plumber-05"] :is(.af-wave, .af-drift, .af-flow, .af-fill, .af-bob) { animation: none; } }

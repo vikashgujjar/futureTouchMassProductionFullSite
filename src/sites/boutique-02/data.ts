@@ -23,10 +23,10 @@ export const info: SiteInfo = {
 };
 
 export const links = [
-  { label: "Collections", href: to.services, key: "services" },
-  { label: "Our heritage", href: to.about, key: "about" },
+  { label: "Shop & services", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
   { label: "FAQ", href: to.faq, key: "faq" },
-  { label: "Visit the haveli", href: to.contact, key: "contact" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export type Piece = { t: string; pr: string; craft: string };

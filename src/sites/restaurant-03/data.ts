@@ -17,16 +17,16 @@ export const info: SiteInfo = {
   city: "Bengaluru",
   phone: "+91 80 4123 7788",
   email: "ciao@trattorianonna.in",
-  hours: [["Pranzo · Tue – Sun", "12:00 – 15:30"], ["Cena · Tue – Sun", "19:00 – 23:00"], ["Monday", "Chiuso, Nonna rests"]],
+  hours: [["Lunch, Tue – Sun", "12 noon – 3:30 pm"], ["Dinner, Tue – Sun", "7 pm – 11 pm"], ["Monday", "Closed"]],
   updated: "1 December 2026",
   deposit: "Tables need no advance. Long-table bookings for 12 or more take an advance of ₹1,000 per guest, adjusted against the bill.",
 };
 
 export const links = [
-  { label: "La cucina", href: to.services, key: "services" },
-  { label: "Nonna's story", href: to.about, key: "about" },
-  { label: "Domande", href: to.faq, key: "faq" },
-  { label: "Prenota", href: to.contact, key: "contact" },
+  { label: "Menu & dining", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
+  { label: "FAQ", href: to.faq, key: "faq" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export type Service = {
@@ -50,7 +50,7 @@ export const services: Service[] = [
     line: "Lasagne, trofie, tagliatelle al ragù and 48-hour Margherita.",
     lead: "Cucina di casa, cooked from Nonna Lucia's notebook: seven-layer lasagne, trofie with basil from our terrace, tagliatelle with a six-hour ragù, and pizza on a 48-hour dough. Bronze-die pasta, Italian 00 flour, local eggs.",
     note: "the ragù never takes less than six hours",
-    facts: [["Pranzo", "12:00 – 15:30"], ["Cena", "19:00 – 23:00"], ["Pasta", "Made today"], ["Seconds", "Free, always"]],
+    facts: [["Lunch", "12 noon – 3:30 pm"], ["Dinner", "7 pm – 11 pm"], ["Pasta", "Made the same morning"], ["Second helping of pasta", "Free"]],
     faq: [
       ["Do you have vegetarian dishes?", "Yes, trofie al pesto, the Margherita, ravioli di zucca and most antipasti."],
       ["Is seconds really free?", "It's rule three in Nonna's notebook. Ask for seconds of any pasta."],
@@ -62,9 +62,9 @@ export const services: Service[] = [
     it: "Oggi",
     photo: p.s.chef,
     line: "Written fresh every morning by Marco, until they run out.",
-    lead: "Every morning Marco writes the day's specials on the board by the door, from whatever came in that morning: osso buco with saffron risotto, ravioli di zucca with sage brown butter, and twenty portions of Nonna's tiramisù.",
+    lead: "Every morning Marco writes the day's specials on the board by the door, from whatever came in that morning: osso buco with saffron risotto, ravioli di zucca with sage brown butter, and a tray of Nonna's tiramisù that usually goes by evening.",
     note: "only twenty tiramisù a day!",
-    facts: [["Written", "Every morning"], ["By", "Marco"], ["Tiramisù", "20 a day"], ["Osso buco", "₹1,250"]],
+    facts: [["Written", "Every morning"], ["By", "Marco"], ["Tiramisù", "Limited each day"], ["Osso buco", "₹1,250"]],
     faq: [
       ["Can I reserve a special?", "Call before noon and we'll put one aside for your table."],
       ["Where can I see today's board?", "By the door, or ask us on the phone."],
@@ -135,14 +135,46 @@ export const sunday: [string, string][] = [
 ];
 
 export const faq: Record<string, [string, string][]> = {
-  "Prenotare": [
+  "Booking": [
     ["Do I need to book?", "For dinner and Sunday lunch, yes. Weekday lunch is usually fine without."],
     ["How long do you hold a table?", "15 minutes past your booking; ring us if you're running late."],
-    ["Are you open on Mondays?", "No. Monday is chiuso: Nonna rests, and so do we."],
+    ["Are you open on Mondays?", "No, we are closed on Mondays."],
   ],
-  "A tavola": [
+  "Food & allergies": [
     ["Can you cook for allergies?", "Tell us when you book and when you order. Our kitchen uses gluten, dairy, eggs and nuts every day, so we can't promise a dish is free of traces."],
     ["Do you have gluten-free pasta?", "We have gluten-free penne, cooked in fresh water, but it's made in a kitchen full of flour."],
     ["Is there a service charge?", "No. Tips are welcome and shared with the whole kitchen."],
   ],
 };
+
+/* The full menu: section, then [dish, description, price, veg]. */
+export const fullMenu: [string, [string, string, string, boolean][]][] = [
+  ["Antipasti", [
+    ["Bruschetta al pomodoro", "Grilled sourdough, tomato, garlic, basil", "₹320", true],
+    ["Burrata", "With roasted cherry tomatoes and olive oil", "₹540", true],
+    ["Arancini", "Fried risotto balls, mozzarella centre (3 pcs)", "₹380", true],
+    ["Calamari fritti", "Lemon, aioli", "₹520", false],
+  ]],
+  ["Pasta", [
+    ["Tagliatelle al ragù", "Hand-cut egg pasta, beef and pork ragù cooked 6 hours", "₹650", false],
+    ["Lasagne della domenica", "Seven layers, slow ragù, béchamel", "₹720", false],
+    ["Trofie al pesto", "Basil from our terrace, pine nuts, pecorino", "₹590", true],
+    ["Ravioli di zucca", "Pumpkin ravioli, sage brown butter", "₹620", true],
+  ]],
+  ["Pizza", [
+    ["Margherita", "48-hour dough, fior di latte, basil", "₹540", true],
+    ["Diavola", "Spicy salami, chilli oil, mozzarella", "₹690", false],
+    ["Quattro formaggi", "Mozzarella, gorgonzola, parmesan, provolone", "₹660", true],
+  ]],
+  ["Dolci", [
+    ["Tiramisù", "Nonna's recipe, made every morning", "₹380", true],
+    ["Panna cotta", "Vanilla, seasonal fruit", "₹340", true],
+    ["Affogato", "Vanilla gelato, hot espresso", "₹260", true],
+  ]],
+];
+
+export const reviews: [string, string][] = [
+  ["The tagliatelle tasted like it was made an hour ago, because it was. Staff remembered us from our last visit.", "Priya S., Indiranagar"],
+  ["We came for Sunday lunch with three kids and both grandparents. Nobody left hungry, and the kids ate free.", "Arjun & family"],
+  ["Small, a bit noisy on weekends, and worth it. Book ahead for dinner.", "Meera K."],
+];

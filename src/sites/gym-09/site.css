@@ -15,20 +15,6 @@
   }
 }
 
-html:has([data-site="gym-09"]) { background: #f7f3ea; }
+html:has([data-site="gym-09"]) { background: #f8f6f1; }
 
 /* site */
-[data-site="gym-09"] .ar-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ar-draw 2s .3s cubic-bezier(.4,0,.2,1) forwards; }
-@keyframes ar-draw { to { stroke-dashoffset: 0; } }
-[data-site="gym-09"] .ar-pin { opacity: 0; animation: ar-pin .5s cubic-bezier(.2,1.4,.4,1) forwards; }
-@keyframes ar-pin { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-[data-site="gym-09"] .ar-tick { animation: ar-tick .4s cubic-bezier(.2,1.4,.4,1) both; }
-@keyframes ar-tick { from { transform: scale(0); } }
-[data-site="gym-09"] .ar-pulse { animation: ar-pulse 1.8s ease-in-out infinite; }
-@keyframes ar-pulse { 50% { box-shadow: 0 0 0 6px rgb(47 181 124 / 0); } 0% { box-shadow: 0 0 0 0 rgb(47 181 124 / .5); } }
-@supports (animation-timeline: view()) {
-  [data-site="gym-09"] .ar-draw { animation: ar-draw linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-site="gym-09"] :is(.ar-draw, .ar-pin, .ar-tick, .ar-pulse) { animation: none !important; opacity: 1; stroke-dashoffset: 0; }
-}

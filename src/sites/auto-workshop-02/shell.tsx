@@ -11,7 +11,7 @@ const hanken = Hanken_Grotesk({ subsets: ["latin"], display: "swap", preload: fa
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="auto-workshop-02" className={`${bodoni.variable} ${hanken.variable}`}>
-      <div className="min-h-dvh bg-[#eceae5] font-hanken text-[#121212]">{children}</div>
+      <div className="min-h-dvh bg-[#f6f5f1] font-hanken text-[#15171c]">{children}</div>
     </div>
   );
 }

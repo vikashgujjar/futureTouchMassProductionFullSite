@@ -18,16 +18,16 @@ export const info: SiteInfo = {
   city: "Hyderabad",
   phone: "+91 40 4012 9090",
   email: "lab@halohair.in",
-  hours: [["Tuesday – Sunday", "10:00 – 20:00"], ["Monday", "By appointment"]],
+  hours: [["Tuesday – Sunday", "10 am – 8 pm"], ["Monday", "By appointment"]],
   updated: "1 December 2026",
   deposit: "Colour corrections and appointments longer than three hours are held with a ₹2,000 deposit, deducted from your bill.",
 };
 
 export const links = [
-  { label: "Signatures", href: to.services, key: "services" },
-  { label: "The Lab", href: to.about, key: "about" },
-  { label: "Questions", href: to.faq, key: "faq" },
-  { label: "Visit", href: to.contact, key: "contact" },
+  { label: "Services & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
+  { label: "FAQ", href: to.faq, key: "faq" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export const signatures = [

@@ -13,7 +13,7 @@ export const info: SiteInfo = {
   business: "PipeLine Masters",
   legalName: "PipeLine Masters Engineering Limited",
   industry: "plumbers-electricians",
-  address: "14th Floor, Lodha Excelus, Mahalaxmi, Mumbai 400011",
+  address: "14th Floor, Dr. E. Moses Road, Mahalaxmi, Mumbai 400011",
   city: "Mumbai",
   phone: "+91 22 6655 4400",
   email: "tenders@pipelinemasters.com",
@@ -23,9 +23,9 @@ export const info: SiteInfo = {
 };
 
 export const links = [
-  { label: "Capabilities", href: to.services, key: "services" },
-  { label: "Company", href: to.about, key: "about" },
-  { label: "Clarifications", href: to.faq, key: "faq" },
+  { label: "Services & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
+  { label: "FAQ", href: to.faq, key: "faq" },
   { label: "Contact", href: to.contact, key: "contact" },
 ];
 
@@ -125,7 +125,7 @@ export const team = [
   { n: "Anil Joshi", r: "Head, Health & Safety", q: "Diploma, Industrial Safety", y: "21 years" },
 ];
 
-export const offices: [string, string][] = [["Head office", "14th Floor, Lodha Excelus, Mahalaxmi, Mumbai 400011"], ["Regional", "Pune · Bengaluru · Hyderabad · Delhi NCR"]];
+export const offices: [string, string][] = [["Head office", "14th Floor, Dr. E. Moses Road, Mahalaxmi, Mumbai 400011"], ["Regional", "Pune · Bengaluru · Hyderabad · Delhi NCR"]];
 
 export const faq: Record<string, [string, string][]> = {
   "Tendering": [
@@ -139,6 +139,6 @@ export const faq: Record<string, [string, string][]> = {
   ],
   "Safety & quality": [
     ["What is your safety record?", "6.2 million safe man-hours and an LTIFR of 0.00 since 2019. Every worker gets a 48-hour induction and is insured."],
-    ["Which certifications do you hold?", "ISO 9001, ISO 14001 and ISO 45001 management systems."],
+    ["How do you manage quality?", "Our quality, environment and safety procedures are documented, audited every year and shared with every tender."],
   ],
 };

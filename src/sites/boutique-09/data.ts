@@ -17,16 +17,16 @@ export const info: SiteInfo = {
   city: "Pune",
   phone: "+91 20 2615 4090",
   email: "bonjour@atelierrue.in",
-  hours: [["Mardi – Dimanche", "11h – 20h"], ["Lundi", "Fermé"], ["Stylisme privé", "Weekday mornings, by appointment"]],
+  hours: [["Tue – Sun", "11 am – 8 pm"], ["Monday", "Closed"], ["Private styling", "Weekday mornings, by appointment"]],
   updated: "1 December 2026",
   deposit: "Orders are paid in full at checkout or in the boutique. Private styling sessions need no deposit.",
 };
 
 export const links = [
-  { label: "La boutique", href: to.services, key: "services" },
-  { label: "La maison", href: to.about, key: "about" },
-  { label: "Questions", href: to.faq, key: "faq" },
-  { label: "Rendez-vous", href: to.contact, key: "contact" },
+  { label: "Shop & styling", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
+  { label: "FAQ", href: to.faq, key: "faq" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export type Service = {
@@ -86,7 +86,7 @@ export const services: Service[] = [
     en: "Private styling",
     photo: p.team[0],
     line: "One hour in the boutique before it opens, free with any purchase.",
-    lead: "On weekday mornings, before the doors open at 11h, we close the boutique for you: one hour to try everything, with a stylist who will tell you honestly what works. It's free with any purchase, and coffee is included.",
+    lead: "On weekday mornings, before the doors open at 11 am, we close the boutique for you: one hour to try everything, with a stylist who will tell you honestly what works. It's free with any purchase, and coffee is included.",
     facts: [["Length", "One hour"], ["When", "Weekday mornings"], ["Cost", "Free with any purchase"], ["Includes", "Coffee & honesty"]],
     faq: [
       ["What if I don't buy anything?", "Then it's simply a nice morning. We don't charge for sessions."],
@@ -132,16 +132,16 @@ export const looks: [string, string, PhotoData][] = [
 ];
 
 export const faq: Record<string, [string, string][]> = {
-  "Tailles": [
+  "Sizing": [
     ["How do your sizes run?", "French sizing, true to size. Each product page lists flat measurements in centimetres."],
     ["Can I alter something?", "Trouser hems and sleeve lengths are free on our pieces, usually within three days."],
   ],
-  "Livraison & retours": [
+  "Delivery & returns": [
     ["Do you ship across India?", "Yes, free shipping over ₹5,000, delivered in 3–5 working days in a reusable garment bag."],
     ["Can I return something?", "Yes, unworn with tags, within 7 days of delivery, for an exchange or refund. Altered pieces can't be returned."],
   ],
-  "La boutique": [
+  "The boutique": [
     ["Can I book a private styling?", "Our boutique offers one-hour private sessions on weekday mornings, free with any purchase."],
-    ["When are you open?", "Tuesday to Sunday, 11h to 20h. Closed on Mondays."],
+    ["When are you open?", "Tuesday to Sunday, 11 am to 8 pm. Closed on Mondays."],
   ],
 };

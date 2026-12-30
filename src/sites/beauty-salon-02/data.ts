@@ -29,16 +29,16 @@ export const info: SiteInfo = {
   city: "Bengaluru",
   phone: "+91 80 4123 7788",
   email: "hello@bloomandbare.in",
-  hours: [["Wednesday – Monday", "10:00 – 19:00"], ["Tuesday", "Closed"]],
+  hours: [["Wednesday – Monday", "10 am – 7 pm"], ["Tuesday", "Closed"]],
   updated: "1 December 2026",
   deposit: "We don't take deposits for rituals. Couples rituals are confirmed by phone.",
 };
 
 export const links = [
-  { label: "Our story", href: to.about, key: "about" },
-  { label: "Rituals", href: to.services, key: "services" },
-  { label: "Questions", href: to.faq, key: "faq" },
-  { label: "Visit", href: to.contact, key: "contact" },
+  { label: "Services & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
+  { label: "FAQ", href: to.faq, key: "faq" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export const rituals = [

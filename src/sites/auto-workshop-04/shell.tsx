@@ -11,7 +11,7 @@ const intertight = Inter_Tight({ subsets: ["latin"], display: "swap", preload: f
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="auto-workshop-04" className={`${unbounded.variable} ${intertight.variable}`}>
-      <div className="min-h-dvh bg-[#f4f3ee] font-inter-tight text-[#0b0b0b]">{children}</div>
+      <div className="min-h-dvh bg-[#f7f7f5] font-inter-tight text-[#111111]">{children}</div>
     </div>
   );
 }

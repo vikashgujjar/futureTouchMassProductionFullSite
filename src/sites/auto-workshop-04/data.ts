@@ -13,7 +13,7 @@ export const info: SiteInfo = {
   business: "Pit Stop Express",
   legalName: "Pit Stop Express Car Care Pvt. Ltd.",
   industry: "car-workshops",
-  address: "Link Road, opp. Infiniti Mall, Andheri West, Mumbai 400053",
+  address: "New Link Road, Andheri West, Mumbai 400053",
   city: "Mumbai",
   phone: "+91 86550 30030",
   email: "hello@pitstopexpress.in",
@@ -23,10 +23,10 @@ export const info: SiteInfo = {
 };
 
 export const links = [
-  { label: "Menu", href: to.services, key: "services" },
-  { label: "How we're fast", href: to.about, key: "about" },
-  { label: "Quick Qs", href: to.faq, key: "faq" },
-  { label: "Pit lanes", href: to.contact, key: "contact" },
+  { label: "Services & prices", href: to.services, key: "services" },
+  { label: "About us", href: to.about, key: "about" },
+  { label: "FAQ", href: to.faq, key: "faq" },
+  { label: "Contact", href: to.contact, key: "contact" },
 ];
 
 export type Service = {
@@ -94,7 +94,7 @@ export const services: Service[] = [
 ];
 
 export const branches: { n: string; a: string; h: string; wait: number; lanes: number; map: string }[] = [
-  { n: "Andheri West", a: "Link Road, opp. Infiniti Mall", h: "7 am – 10 pm", wait: 6, lanes: 4, map: "https://maps.google.com/?q=Link+Road+Andheri+West+Mumbai" },
+  { n: "Andheri West", a: "New Link Road, Andheri West", h: "7 am – 10 pm", wait: 6, lanes: 4, map: "https://maps.google.com/?q=Link+Road+Andheri+West+Mumbai" },
   { n: "Thane", a: "Ghodbunder Road, Kasarvadavali", h: "7 am – 10 pm", wait: 3, lanes: 3, map: "https://maps.google.com/?q=Ghodbunder+Road+Kasarvadavali+Thane" },
   { n: "Navi Mumbai", a: "Palm Beach Road, Sanpada", h: "8 am – 9 pm", wait: 11, lanes: 3, map: "https://maps.google.com/?q=Palm+Beach+Road+Sanpada+Navi+Mumbai" },
 ];

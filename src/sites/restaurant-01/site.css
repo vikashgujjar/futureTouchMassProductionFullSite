@@ -15,18 +15,6 @@
   }
 }
 
-html:has([data-site="restaurant-01"]) { background: #f1ece4; }
+html:has([data-site="restaurant-01"]) { background: #faf7f2; }
 
 /* site */
-@property --eo-t { syntax: "<integer>"; inherits: true; initial-value: 800; }
-[data-site="restaurant-01"] .eo-log { background: radial-gradient(circle, #6b4426 0 6%, transparent 7%), repeating-radial-gradient(circle, var(--t) 0 3px, color-mix(in oklab, var(--t), #3b2414 30%) 3px 5px); box-shadow: inset 0 0 0 3px #4a2d18, inset 0 0 12px rgb(0 0 0/.35); }
-[data-site="restaurant-01"] .eo-flame { transform-origin: 50% 100%; animation: eo-flame 1.4s ease-in-out infinite alternate; }
-@keyframes eo-flame { 0% { transform: scaleY(1) skewX(0deg); opacity: .95; } 50% { transform: scaleY(1.08) skewX(2deg); } 100% { transform: scaleY(.92) skewX(-3deg); opacity: 1; } }
-[data-site="restaurant-01"] .eo-mercury { height: 92%; animation: eo-mercury 2.4s .4s cubic-bezier(.3,0,.2,1) both; }
-@keyframes eo-mercury { from { height: 8%; } to { height: 92%; } }
-[data-site="restaurant-01"] .eo-temp { animation: eo-temp 2.4s .4s cubic-bezier(.3,0,.2,1) both; }
-[data-site="restaurant-01"] .eo-temp::before { counter-reset: t var(--eo-t); content: counter(t); }
-@keyframes eo-temp { from { --eo-t: 20; } to { --eo-t: 800; } }
-@media (prefers-reduced-motion: reduce) {
-  [data-site="restaurant-01"] .eo-flame, [data-site="restaurant-01"] .eo-mercury, [data-site="restaurant-01"] .eo-temp { animation: none; }
-}

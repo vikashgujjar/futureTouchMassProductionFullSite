@@ -11,7 +11,7 @@ const figtree = Figtree({ subsets: ["latin"], display: "swap", preload: false, v
 export default function Shell({ children }: { children: ReactNode }) {
   return (
     <div data-site="auto-workshop-08" className={`${gloock.variable} ${figtree.variable}`}>
-      <div className="min-h-dvh bg-[#fbfaf7] font-figtree text-[#141217]">{children}</div>
+      <div className="min-h-dvh bg-[#faf9f7] font-figtree text-[#16141a]">{children}</div>
     </div>
   );
 }

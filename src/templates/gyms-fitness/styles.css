@@ -4,6 +4,7 @@
 @import "../../styles/theme.css";
 @source "./";
 @source "../../components/ui";
+@source "../../components/real";
 @source "../../components/animations";
 @source "../../components/fx";
 

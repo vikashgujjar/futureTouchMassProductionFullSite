@@ -1,6 +1,6 @@
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
-import { ArrowRight } from "lucide-react";
+import type { ReactNode } from "react";
+import { ArrowRight, Clock, MapPin, Phone } from "lucide-react";
 import { Photo } from "@/components/ui/Photo";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { LegalArticle } from "@/components/site/LegalArticle";
@@ -8,124 +8,87 @@ import { privacyPolicy, termsAndConditions } from "@/lib/legal";
 import type { PageKey, SiteModule } from "@/types/site";
 import { Menu } from "../kit/Menu";
 import { Faq } from "../kit/Faq";
-import { faq, info, links, menu, p, rules, services, sunday, to, type Service } from "./data";
+import { faq, fullMenu, info, links, p, reviews, services, sunday, to, type Service } from "./data";
 
 /*
- * Trattoria Nonna, the website: "Il Tagliere" (the pasta board). The landing page is parchment and chalked specials;
- * the website is Nonna's kitchen table at 9 a.m.: on the home page a rolling pin rolls a sheet of egg pasta out of a
- * flour well and the sheet is cut into tagliatelle; the house rules are written in Nonna's notebook, coffee ring and
- * all; each part of the trattoria is a recipe card taped to the page; Sunday lunch is laid out as four plates on a
- * gingham runner; and booking is a note on a fresh notebook page.
+ * Trattoria Nonna, the website. Built to look like a real neighbourhood restaurant's site rather than a showpiece:
+ * photographs do the work, the menu is a plain priced list with Indian veg / non-veg marks, opening hours and the
+ * phone number are always one glance away, inner pages open on a photo banner with a breadcrumb, and there is almost
+ * no animation.
  */
 
-const wrap = "mx-auto max-w-[1280px] px-5 md:px-10";
+const wrap = "mx-auto max-w-[1180px] px-5 md:px-8";
 const serif = "font-lora";
-const hand = "font-caveat";
-const small = "text-[11px] font-bold tracking-[0.24em] uppercase";
 const tel = `tel:${info.phone.replace(/\s/g, "")}`;
-const d = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
+const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${info.business}, ${info.address}`)}`;
+const red = "#b5452b";
 
-/* ───────────────────────── Kitchen pieces ───────────────────────── */
+/* ───────────────────────── Pieces ───────────────────────── */
 
-/** A strip of sticky tape. */
-function Tape({ className = "" }: { className?: string }) {
-  return <span aria-hidden className={`absolute h-6 w-20 bg-[#f3e6b0]/80 shadow-sm ${className}`} />;
-}
-
-/** The home page's hero: a pasta sheet rolled out of a flour well and cut into tagliatelle. */
-function Board() {
+/** The Indian veg (green dot in a square) or non-veg (brown triangle in a square) mark. */
+function Mark({ veg }: { veg: boolean }) {
   return (
-    <div className="nt-board relative mx-auto aspect-[5/4] w-full max-w-lg rounded-[18px] shadow-[0_40px_60px_-30px_rgb(43_33_24/0.7)]" role="img" aria-label="A wooden board with a flour well and egg; a rolling pin rolls a sheet of pasta that is then cut into tagliatelle">
-      <span className="absolute top-[8%] left-[6%] size-[30%] rounded-full bg-[radial-gradient(circle,#fff_0_28%,#f6f0e2_45%,#ece2cc_70%,transparent_72%)]">
-        <span className="absolute top-1/2 left-1/2 size-[30%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_40%_35%,#ffd65a,#f0a31c)] shadow-[0_0_0_6px_rgb(255_255_255/0.7)]" />
-      </span>
-      <div className="nt-sheet absolute top-[44%] right-[10%] left-[10%] h-[36%] origin-left rounded-[4px] bg-[#f4d98c] shadow-[0_6px_10px_-6px_rgb(0_0_0/0.4)]">
-        <span className="nt-cuts absolute inset-0 rounded-[4px] bg-[repeating-linear-gradient(90deg,transparent_0_13px,rgb(120_80_20/0.25)_13px_15px)]" />
-      </div>
-      <div className="nt-pin absolute top-[38%] h-[48%] w-[8%]">
-        <span className="absolute inset-x-0 top-[14%] bottom-[14%] rounded-full bg-[linear-gradient(90deg,#8a5a2e,#d9a36a_45%,#a06c3a)] shadow-md" />
-        <span className="absolute top-0 left-1/2 h-[16%] w-[45%] -translate-x-1/2 rounded-full bg-[#6b4220]" />
-        <span className="absolute bottom-0 left-1/2 h-[16%] w-[45%] -translate-x-1/2 rounded-full bg-[#6b4220]" />
-      </div>
-      <svg viewBox="0 0 60 40" className="absolute top-[10%] right-[8%] w-[22%] rotate-12" aria-hidden><path d="M2 20C14 0 44 0 58 20 44 40 14 40 2 20Z" fill="#4f7d3a" /><path d="M2 20H56" stroke="#a7c98a" strokeWidth="1.5" /></svg>
-      <p className={`ld-fade ${hand} absolute -bottom-6 left-4 -rotate-3 rounded-[4px] bg-[#fffdf6] px-4 py-1.5 text-3xl text-[#c8341f] shadow-md`} style={d(2.6)}>ore 9:00 · la pasta!</p>
-    </div>
+    <span className={`inline-grid size-[14px] shrink-0 place-items-center border-[1.5px] ${veg ? "border-[#1a8a3a]" : "border-[#8b3a1e]"}`} role="img" aria-label={veg ? "Vegetarian" : "Non-vegetarian"}>
+      {veg ? <span className="size-[6px] rounded-full bg-[#1a8a3a]" /> : <span className="size-0 border-x-[4px] border-b-[7px] border-x-transparent border-b-[#8b3a1e]" />}
+    </span>
   );
 }
 
-/** A page of Nonna's notebook. */
-function Notebook({ children, className = "" }: { children: ReactNode; className?: string }) {
+function MenuSection({ title, items }: { title: string; items: [string, string, string, boolean][] }) {
   return (
-    <div className={`nt-lined relative rounded-[4px] bg-[#fffdf6] px-6 py-8 pl-14 shadow-[0_30px_40px_-30px_rgb(43_33_24/0.6)] md:pl-20 ${className}`}>
-      <span aria-hidden className="absolute inset-y-0 left-9 w-px bg-[#c8341f]/50 md:left-14" />
-      <span aria-hidden className="absolute -top-4 right-10 size-28 rounded-full border-[10px] border-[#8a5a2e]/12" />
-      <Tape className="-top-3 left-1/2 -translate-x-1/2 rotate-2" />
-      {children}
-    </div>
-  );
-}
-
-function Rules() {
-  return (
-    <Notebook className="-rotate-1">
-      <p className={`${hand} text-4xl text-[#c8341f]`}>Le regole della Nonna</p>
-      <ol className="sv-kids mt-4 space-y-3">
-        {rules.map((r, i) => <li key={r} className={`${hand} text-[1.9rem] leading-[1.2]`}><span className="mr-2 text-[#3f6a2d]">{i + 1}.</span>{r}</li>)}
-      </ol>
-      <p className={`${hand} mt-6 text-right text-2xl text-[#2b2118]/55`}>, Lucia, Bologna 1994</p>
-    </Notebook>
-  );
-}
-
-/** A recipe card taped onto the page: one part of the trattoria. */
-function Card({ s, i }: { s: Service; i: number }) {
-  return (
-    <Link href={to.service(s.slug)} className={`group relative block bg-[#fffdf6] p-4 pb-5 shadow-[0_20px_30px_-22px_rgb(43_33_24/0.6)] transition hover:-translate-y-1 hover:rotate-0 ${["-rotate-2", "rotate-1", "-rotate-1", "rotate-2", "-rotate-[1.5deg]"][i % 5]}`}>
-      <Tape className={`-top-3 ${i % 2 ? "right-6 rotate-6" : "left-6 -rotate-6"}`} />
-      <div className="overflow-clip"><Photo photo={s.photo} sizes="(min-width:1024px) 28vw, (min-width:640px) 45vw, 90vw" frameClassName="aspect-[4/3]" className="transition duration-700 group-hover:scale-105" /></div>
-      <p className={`${small} mt-4 text-[#3f6a2d]`}>{s.it}</p>
-      <p className={`${serif} mt-1 text-[1.7rem] leading-tight font-semibold`}>{s.name}</p>
-      <p className="mt-1.5 text-[15px] leading-relaxed text-[#2b2118]/70">{s.line}</p>
-      <p className={`${hand} mt-2 text-2xl text-[#c8341f]`}>{s.note}</p>
-    </Link>
-  );
-}
-
-function Cards({ list = services }: { list?: Service[] }) {
-  return <div className="sv-kids grid gap-10 sm:grid-cols-2 lg:grid-cols-3">{list.map((s) => <Card key={s.slug} s={s} i={services.indexOf(s)} />)}</div>;
-}
-
-/** Sunday lunch: four plates on a gingham runner. */
-function Runner() {
-  return (
-    <div className="nt-gingham rounded-[10px] p-5 md:p-8">
-      <ol className="sv-kids grid gap-6 md:grid-cols-4">
-        {sunday.map(([course, x], i) => (
-          <li key={course} className="text-center">
-            <div className="mx-auto grid aspect-square w-[70%] place-items-center rounded-full bg-white shadow-[0_10px_20px_-10px_rgb(0_0_0/0.45),inset_0_0_0_10px_#f4efe4]">
-              <span className={`${serif} text-2xl italic`}>{course}</span>
-            </div>
-            <p className="mx-auto mt-4 max-w-[14rem] rounded-[6px] bg-[#fffdf6]/95 px-3 py-2 text-sm leading-snug"><span className={`${hand} mr-1 text-xl text-[#c8341f]`}>{i + 1}.</span>{x}</p>
+    <div>
+      <h3 className={`${serif} border-b border-[#2a211b]/15 pb-2 text-2xl`}>{title}</h3>
+      <ul className="mt-2">
+        {items.map(([n, x, pr, veg]) => (
+          <li key={n} className="flex gap-3 border-b border-dashed border-[#2a211b]/12 py-3">
+            <span className="pt-1"><Mark veg={veg} /></span>
+            <span className="min-w-0 flex-1"><span className="font-semibold">{n}</span><span className="block text-sm text-[#2a211b]/65">{x}</span></span>
+            <span className="font-semibold">{pr}</span>
           </li>
         ))}
-      </ol>
+      </ul>
     </div>
   );
 }
 
-/** The menu, with a photo per dish. */
-function Dishes() {
-  const photos = [p.gallery[0], p.gallery[5], p.gallery[3], p.gallery[2]];
+function FullMenu({ only }: { only?: string[] }) {
+  const list = only ? fullMenu.filter(([t]) => only.includes(t)) : fullMenu;
   return (
-    <ul className="sv-kids grid gap-6 sm:grid-cols-2">
-      {menu.map(([n, x, pr], i) => (
-        <li key={n} className="flex items-center gap-5 rounded-[10px] bg-[#fffdf6] p-3 pr-5 shadow-[0_14px_24px_-20px_rgb(43_33_24/0.6)]">
-          <div className="size-24 shrink-0 overflow-clip rounded-full ring-4 ring-[#f4efe4]"><Photo photo={photos[i]} sizes="96px" frameClassName="size-full" /></div>
-          <div className="min-w-0 flex-1"><p className={`${serif} text-xl font-semibold`}>{n}</p><p className="text-sm text-[#2b2118]/65">{x}</p></div>
-          <p className={`${hand} shrink-0 text-3xl text-[#c8341f]`}>{pr}</p>
-        </li>
+    <div>
+      <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">{list.map(([t, items]) => <MenuSection key={t} title={t} items={items} />)}</div>
+      <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#2a211b]/60"><span className="flex items-center gap-2"><Mark veg /> Vegetarian</span><span className="flex items-center gap-2"><Mark veg={false} /> Non-vegetarian</span><span>Prices in ₹, GST extra. Gluten-free penne on request.</span></p>
+    </div>
+  );
+}
+
+function Hours({ className = "" }: { className?: string }) {
+  return (
+    <dl className={`divide-y divide-[#2a211b]/10 ${className}`}>
+      {info.hours.map(([k, v]) => <div key={k} className="flex justify-between gap-4 py-2"><dt className="text-[#2a211b]/70">{k}</dt><dd className="text-right font-semibold">{v}</dd></div>)}
+    </dl>
+  );
+}
+
+function Reviews() {
+  return (
+    <div className="grid gap-6 md:grid-cols-3">
+      {reviews.map(([q, who]) => (
+        <figure key={who} className="rounded-[6px] bg-white p-6 shadow-[0_1px_3px_rgb(0_0_0/0.08)]">
+          <p aria-hidden className="text-[#e0a526]">★★★★★</p>
+          <blockquote className="mt-3 leading-relaxed text-[#2a211b]/85">&ldquo;{q}&rdquo;</blockquote>
+          <figcaption className="mt-4 text-sm font-semibold">{who}</figcaption>
+        </figure>
       ))}
-    </ul>
+    </div>
+  );
+}
+
+function Gallery() {
+  const ph = [p.gallery[3], p.gallery[1], p.about, p.gallery[0], p.s.chef, p.gallery[5]];
+  return (
+    <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
+      {ph.map((x, i) => <Photo key={i} photo={x} sizes="(min-width:768px) 33vw, 50vw" frameClassName="aspect-[4/3] rounded-[4px]" />)}
+    </div>
   );
 }
 
@@ -133,9 +96,9 @@ function Dishes() {
 
 function Logo({ light }: { light?: boolean }) {
   return (
-    <Link href={to.home} className="flex items-baseline gap-1.5" aria-label="Trattoria Nonna, home">
-      <span className={`${serif} text-[15px] font-semibold tracking-[0.2em] uppercase ${light ? "text-[#f4d98c]" : "text-[#3f6a2d]"}`}>Trattoria</span>
-      <span className={`${hand} text-[40px] leading-none ${light ? "text-[#fbf8f1]" : "text-[#c8341f]"}`}>Nonna</span>
+    <Link href={to.home} className="leading-none" aria-label="Trattoria Nonna, home">
+      <span className={`${serif} block text-[26px] font-semibold ${light ? "text-white" : "text-[#2a211b]"}`}>Trattoria Nonna</span>
+      <span className={`mt-1 block text-[11px] tracking-[0.18em] uppercase ${light ? "text-white/60" : "text-[#2a211b]/55"}`}>Italian kitchen · Indiranagar</span>
     </Link>
   );
 }
@@ -144,64 +107,69 @@ function Header({ current }: { current: PageKey }) {
   const active = current === "service" ? "services" : current;
   return (
     <header className="sh">
-      <div className="bg-[rgb(251_248_241/calc(0.84+var(--sh)*0.14))] shadow-[0_8px_24px_-18px_rgb(43_33_24/calc(var(--sh)*0.5))] backdrop-blur-xl">
-        <div className={`${wrap} flex h-[78px] items-center justify-between gap-4`}>
+      <div className="hidden bg-[#2a211b] text-[13px] text-white/80 md:block">
+        <div className={`${wrap} flex h-9 items-center justify-between`}>
+          <span className="flex items-center gap-2"><Clock className="size-3.5" aria-hidden /> Tue – Sun · Lunch 12 – 3:30 pm · Dinner 7 – 11 pm · Closed Mondays</span>
+          <a href={tel} className="flex items-center gap-2 hover:text-white"><Phone className="size-3.5" aria-hidden /> {info.phone}</a>
+        </div>
+      </div>
+      <div className="border-b border-[#2a211b]/10 bg-white">
+        <div className={`${wrap} flex h-[76px] items-center justify-between gap-4`}>
           <Logo />
-          <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
-            {links.slice(0, 3).map((l) => (
-              <Link key={l.key} href={l.href} aria-current={l.key === active ? "page" : undefined} className={`relative py-2 text-[15px] font-semibold transition ${l.key === active ? "text-[#c8341f]" : "text-[#2b2118]/65 hover:text-[#2b2118]"}`}>
-                {l.label}{l.key === active && <svg aria-hidden viewBox="0 0 100 8" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-1 h-2 w-full"><path d="M2 5 Q25 1 50 4 T98 3" fill="none" stroke="#c8341f" strokeWidth="2.5" strokeLinecap="round" /></svg>}
-              </Link>
+          <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+            {[{ label: "Home", href: to.home, key: "home" }, ...links.slice(0, 3)].map((l) => (
+              <Link key={l.key} href={l.href} aria-current={l.key === active ? "page" : undefined} className={`py-2 text-[15px] transition ${l.key === active ? "font-semibold text-[#b5452b]" : "text-[#2a211b]/75 hover:text-[#2a211b]"}`}>{l.label}</Link>
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <Link href={`${to.contact}#prenota`} aria-current={active === "contact" ? "page" : undefined} className="hidden items-center gap-2 rounded-full bg-[#c8341f] px-5 py-3 text-[15px] font-semibold text-white transition hover:bg-[#3f6a2d] sm:inline-flex">Prenota un tavolo</Link>
+            <Link href={`${to.contact}#book`} aria-current={active === "contact" ? "page" : undefined} className="hidden rounded-[4px] bg-[#b5452b] px-5 py-2.5 text-[15px] font-semibold text-white transition hover:bg-[#933620] sm:inline-block">Book a table</Link>
             <Menu
               id="nt-menu"
               links={[{ label: "Home", href: to.home, key: "home" }, ...links]}
               current={active}
-              button={<span className="nt-gingham block size-6 rounded-[4px]" aria-hidden />}
-              buttonClassName="lg:hidden grid size-12 place-items-center rounded-full bg-[#fffdf6] shadow ring-1 ring-[#2b2118]/10"
-              panelClassName="bg-[#fbf8f1] p-6 text-[#2b2118]"
+              button={<span aria-hidden className="flex flex-col gap-[5px]">{[0, 1, 2].map((i) => <span key={i} className="block h-0.5 w-6 bg-[#2a211b]" />)}</span>}
+              buttonClassName="lg:hidden grid size-11 place-items-center rounded-[4px] border border-[#2a211b]/15"
+              panelClassName="bg-white p-6 text-[#2a211b]"
               top={<Logo />}
-              closeClassName="rounded-full bg-[#c8341f] px-5 py-3 text-sm font-semibold text-white"
-              linkClassName="block border-b border-dashed border-[#2b2118]/20 py-3 font-caveat text-5xl transition hover:text-[#c8341f]"
-              currentClassName="text-[#c8341f]"
-              bottom={<a href={tel} className="block rounded-full bg-[#3f6a2d] py-4 text-center font-semibold text-white">Chiama {info.phone}</a>}
+              closeClassName="rounded-[4px] border border-[#2a211b]/20 px-4 py-2 text-sm"
+              linkClassName="block border-b border-[#2a211b]/10 py-4 text-xl"
+              currentClassName="font-semibold text-[#b5452b]"
+              bottom={<div className="space-y-3"><a href={tel} className="block rounded-[4px] bg-[#b5452b] py-3.5 text-center font-semibold text-white">Call {info.phone}</a><p className="text-center text-sm text-[#2a211b]/60">Tue – Sun · Closed Mondays</p></div>}
             />
           </div>
         </div>
       </div>
-      <div aria-hidden className="nt-gingham h-2" />
     </header>
   );
 }
 
 function Footer() {
   return (
-    <footer className="bg-[#2b2118] text-[#fbf8f1]">
-      <div aria-hidden className="nt-gingham h-3" />
-      <div className={`${wrap} grid gap-12 py-16 md:grid-cols-12`}>
-        <div className="md:col-span-5">
+    <footer className="bg-[#2a211b] text-white/75">
+      <div className={`${wrap} grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4`}>
+        <div>
           <Logo light />
-          <p className={`${serif} mt-8 text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.05] italic`}>Like Sunday lunch at Nonna&apos;s,<br /><span className="text-[#f4d98c]">every day.</span></p>
+          <p className="mt-5 text-sm leading-relaxed">A family-run Italian kitchen cooking from Nonna Lucia&apos;s recipes, with pasta made fresh every morning.</p>
         </div>
-        <div className="md:col-span-4">
-          <p className={`${small} text-[#f4d98c]`}>Dove siamo</p>
-          <p className="mt-4 text-[#fbf8f1]/80">{info.address}</p>
-          <a href={tel} className="mt-3 block text-[#fbf8f1]/80 hover:text-[#f4d98c]">{info.phone}</a>
-          <a href={`mailto:${info.email}`} className="block text-[#fbf8f1]/80 hover:text-[#f4d98c]">{info.email}</a>
+        <div>
+          <p className="font-semibold text-white">Visit</p>
+          <p className="mt-3 text-sm leading-relaxed">{info.address}</p>
+          <a href={maps} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm text-white underline underline-offset-4">Get directions</a>
         </div>
-        <nav aria-label="Footer" className="md:col-span-3">
-          <p className={`${small} text-[#f4d98c]`}>Pagine</p>
-          <ul className="mt-4 space-y-2">
-            {[{ label: "Home", href: to.home }, ...links, { label: "Privacy policy", href: to.privacy }, { label: "Terms & conditions", href: to.terms }].map((l) => (
-              <li key={l.href}><Link href={l.href} className="text-[#fbf8f1]/75 transition hover:text-[#f4d98c]">{l.label}</Link></li>
-            ))}
+        <div>
+          <p className="font-semibold text-white">Opening hours</p>
+          <dl className="mt-3 space-y-1 text-sm">{info.hours.map(([k, v]) => <div key={k}><dt className="inline">{k}: </dt><dd className="inline text-white">{v}</dd></div>)}</dl>
+          <a href={tel} className="mt-3 block text-sm text-white">{info.phone}</a>
+          <a href={`mailto:${info.email}`} className="block text-sm">{info.email}</a>
+        </div>
+        <nav aria-label="Footer">
+          <p className="font-semibold text-white">Pages</p>
+          <ul className="mt-3 space-y-1.5 text-sm">
+            {[{ label: "Home", href: to.home }, ...links, { label: "Privacy policy", href: to.privacy }, { label: "Terms & conditions", href: to.terms }].map((l) => <li key={l.href}><Link href={l.href} className="hover:text-white">{l.label}</Link></li>)}
           </ul>
         </nav>
       </div>
-      <p className={`${wrap} border-t border-[#fbf8f1]/12 py-6 text-xs text-[#fbf8f1]/50`}>© 2026 {info.legalName} · Fatto con amore in Bengaluru</p>
+      <div className="border-t border-white/10"><p className={`${wrap} py-5 text-xs text-white/50`}>© 2026 {info.legalName}. All rights reserved.</p></div>
     </footer>
   );
 }
@@ -209,7 +177,7 @@ function Footer() {
 function Page({ current, children }: { current: PageKey; children: ReactNode }) {
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[90] focus:rounded-full focus:bg-[#c8341f] focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[90] focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
       <Header current={current} />
       <main id="main" className="overflow-x-clip">{children}</main>
       <Footer />
@@ -217,74 +185,65 @@ function Page({ current, children }: { current: PageKey; children: ReactNode }) 
   );
 }
 
-/* ───────────────────────── Sections ───────────────────────── */
-
-function Heading({ kicker, children, center, light }: { kicker: string; children: ReactNode; center?: boolean; light?: boolean }) {
+/** Inner-page banner: a photo, the page title and a breadcrumb. */
+function Banner({ title, crumb, photo, children }: { title: ReactNode; crumb: [string, string?][]; photo: Service["photo"]; children?: ReactNode }) {
   return (
-    <div className={`sv-up ${center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}`}>
-      <p className={`${hand} text-3xl ${light ? "text-[#f4d98c]" : "text-[#c8341f]"}`}>{kicker}</p>
-      <h2 className={`${serif} mt-1 text-[clamp(2.3rem,4.8vw,4.2rem)] leading-[1.05] font-semibold ${light ? "text-[#fbf8f1]" : ""}`}>{children}</h2>
-    </div>
-  );
-}
-
-function Cover({ kicker, title, intro, photo, children }: { kicker: string; title: ReactNode; intro: string; photo?: Service["photo"]; children?: ReactNode }) {
-  return (
-    <section className={`${wrap} pt-14 pb-16 md:pt-20`}>
-      <div className={`grid items-center gap-14 ${photo ? "lg:grid-cols-12" : ""}`}>
-        <div className={photo ? "lg:col-span-7" : "max-w-4xl"}>
-          <p className={`ld-fade ${hand} text-3xl text-[#c8341f]`}>{kicker}</p>
-          <h1 className={`ld-blur ${serif} mt-2 text-[clamp(2.9rem,7vw,6rem)] leading-[1] font-semibold break-words`} style={d(0.08)}>{title}</h1>
-          <p className="ld-up mt-7 max-w-xl text-lg leading-relaxed text-[#2b2118]/75" style={d(0.2)}>{intro}</p>
-          {children}
-        </div>
-        {photo && (
-          <div className="ld-scale relative mx-auto w-full max-w-md lg:col-span-5" style={d(0.12)}>
-            <div className="relative rotate-2 bg-[#fffdf6] p-3 pb-12 shadow-[0_30px_40px_-30px_rgb(43_33_24/0.7)]">
-              <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-3" />
-              <Photo photo={photo} priority sizes="(min-width:1024px) 34vw, 85vw" frameClassName="aspect-[4/5]" />
-              <p className={`${hand} absolute bottom-2 left-4 text-2xl text-[#2b2118]/70`}>dalla cucina, con amore</p>
-            </div>
-          </div>
-        )}
+    <section className="relative isolate bg-[#2a211b] text-white">
+      <Photo photo={photo} alt="" priority sizes="100vw" frameClassName="absolute inset-0 -z-10" className="opacity-45" />
+      <div className={`${wrap} py-16 md:py-24`}>
+        <nav aria-label="Breadcrumb" className="text-sm text-white/70">
+          <Link href={to.home} className="hover:text-white">Home</Link>
+          {crumb.map(([label, href]) => <span key={label}> / {href ? <Link href={href} className="hover:text-white">{label}</Link> : <span className="text-white">{label}</span>}</span>)}
+        </nav>
+        <h1 className={`${serif} mt-3 max-w-3xl text-[clamp(2.2rem,5vw,3.6rem)] leading-tight`}>{title}</h1>
+        {children}
       </div>
     </section>
   );
 }
 
-function Prenota({ preset }: { preset?: string }) {
+function H2({ children, sub, center }: { children: ReactNode; sub?: string; center?: boolean }) {
   return (
-    <section id="prenota" className="scroll-mt-28 bg-[#3f6a2d] py-20 text-[#fbf8f1] md:py-28">
-      <div className={`${wrap} grid items-center gap-14 lg:grid-cols-12`}>
+    <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
+      <h2 className={`${serif} text-[clamp(1.8rem,3.4vw,2.6rem)] leading-tight`}>{children}</h2>
+      {sub && <p className="mt-3 text-lg text-[#2a211b]/70">{sub}</p>}
+    </div>
+  );
+}
+
+function Book({ preset }: { preset?: string }) {
+  return (
+    <section id="book" className="scroll-mt-28 bg-[#f1ebe1] py-16 md:py-20">
+      <div className={`${wrap} grid gap-10 lg:grid-cols-12`}>
         <div className="lg:col-span-5">
-          <Heading kicker="Prenota un tavolo" light>Nonna is expecting you.</Heading>
-          <p className="sv-up mt-6 max-w-md text-lg leading-relaxed text-[#fbf8f1]/80">Book lunch, dinner, Sunday lunch or a long table. We&apos;ll text a confirmation shortly.</p>
-          <dl className="sv-up mt-8 space-y-2">{info.hours.map(([k, v]) => <div key={k} className="flex flex-wrap justify-between gap-2 border-b border-[#fbf8f1]/15 pb-2"><dt className="text-[#fbf8f1]/70">{k}</dt><dd className="font-semibold">{v}</dd></div>)}</dl>
+          <H2 sub="Book online and we'll confirm by SMS within a few hours. For tables of 8 or more, please call us.">Book a table</H2>
+          <div className="mt-8 rounded-[6px] bg-white p-6">
+            <p className="font-semibold">Opening hours</p>
+            <Hours className="mt-2" />
+            <a href={tel} className="mt-5 flex items-center gap-2 font-semibold text-[#b5452b]"><Phone className="size-4" aria-hidden /> {info.phone}</a>
+          </div>
         </div>
-        <div className="sv-up text-[#2b2118] lg:col-span-7">
-          <Notebook className="rotate-1">
-            <p className={`${hand} text-5xl text-[#c8341f]`}>Prenotazione</p>
-            <div className="mt-6">
-              <ContactForm
-                fields={[
-                  { name: "name", label: "Nome", type: "text", required: true, half: true },
-                  { name: "phone", label: "Telefono", type: "tel", required: true, half: true },
-                  { name: "date", label: "Data", type: "date", required: true, half: true },
-                  { name: "time", label: "Ora", type: "select", options: ["12:30", "13:30", "14:30", "19:30", "20:30", "21:30"], half: true },
-                  { name: "guests", label: "Ospiti", type: "number", half: true },
-                  { name: "for", label: "Per", type: "select", options: services.map((s) => s.name), defaultValue: preset ?? services[0].name, half: true },
-                  { name: "notes", label: "Allergies or occasion", type: "textarea", rows: 2 },
-                ]}
-                submitLabel="Prenota"
-                successTitle="Grazie mille!"
-                successMessage="Nonna is expecting you. We'll text a confirmation shortly."
-                labelClassName="text-[11px] font-bold tracking-[0.2em] uppercase text-[#2b2118]/55"
-                inputClassName="mt-1 w-full border-0 border-b border-[#2b2118]/25 bg-transparent px-0 py-2.5 font-caveat text-2xl outline-none transition focus:border-[#c8341f]"
-                buttonClassName="flex w-full items-center justify-center gap-2 rounded-full bg-[#c8341f] px-6 py-4 font-semibold text-white transition hover:bg-[#2b2118]"
-                successClassName="p-8 text-center [&_h3]:font-caveat [&_h3]:text-5xl [&_h3]:text-[#c8341f]"
-              />
-            </div>
-          </Notebook>
+        <div className="lg:col-span-7">
+          <div className="rounded-[6px] bg-white p-6 shadow-[0_1px_3px_rgb(0_0_0/0.08)] md:p-8">
+            <ContactForm
+              fields={[
+                { name: "name", label: "Name", type: "text", required: true, half: true },
+                { name: "phone", label: "Mobile number", type: "tel", required: true, half: true },
+                { name: "date", label: "Date", type: "date", required: true, half: true },
+                { name: "time", label: "Time", type: "select", options: ["12:30 pm", "1:30 pm", "2:30 pm", "7:30 pm", "8:30 pm", "9:30 pm"], half: true },
+                { name: "guests", label: "Number of guests", type: "select", options: ["1", "2", "3", "4", "5", "6", "7"], defaultValue: "2", half: true },
+                { name: "for", label: "Booking for", type: "select", options: services.map((s) => s.name), defaultValue: preset ?? services[0].name, half: true },
+                { name: "notes", label: "Allergies or special requests (optional)", type: "textarea", rows: 3 },
+              ]}
+              submitLabel="Request booking"
+              successTitle="Thank you!"
+              successMessage="We've received your request and will confirm by SMS shortly."
+              labelClassName="text-sm font-medium text-[#2a211b]/80"
+              inputClassName="mt-1 w-full rounded-[4px] border border-[#2a211b]/20 bg-white px-3 py-2.5 outline-none transition focus:border-[#b5452b] focus:ring-2 focus:ring-[#b5452b]/15"
+              buttonClassName="w-full rounded-[4px] bg-[#b5452b] px-6 py-3.5 font-semibold text-white transition hover:bg-[#933620]"
+              successClassName="p-8 text-center [&_h3]:font-lora [&_h3]:text-3xl"
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -296,12 +255,27 @@ function Questions({ name, items }: { name: string; items: [string, string][] })
     <Faq
       name={name}
       items={items}
-      className="space-y-3"
-      itemClassName="rounded-[8px] bg-[#fffdf6] shadow-[0_10px_20px_-16px_rgb(43_33_24/0.5)]"
-      summaryClassName="flex cursor-pointer items-center justify-between gap-4 p-5 font-lora text-xl font-semibold"
-      answerClassName="px-5 pb-5 leading-relaxed text-[#2b2118]/75"
-      icon={<span aria-hidden className="nt-gingham block size-6 shrink-0 rounded-full transition duration-500 group-open:rotate-90" />}
+      className="divide-y divide-[#2a211b]/12 border-y border-[#2a211b]/12"
+      itemClassName=""
+      summaryClassName="flex cursor-pointer items-center justify-between gap-4 py-4 text-lg font-medium"
+      answerClassName="pb-5 leading-relaxed text-[#2a211b]/75"
+      icon={<span aria-hidden className="text-2xl leading-none text-[#b5452b] transition group-open:rotate-45">+</span>}
     />
+  );
+}
+
+/** A service shown as an alternating row. */
+function Row({ s, i }: { s: Service; i: number }) {
+  return (
+    <article className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
+      <Photo photo={s.photo} sizes="(min-width:768px) 50vw, 100vw" frameClassName={`aspect-[4/3] rounded-[6px] ${i % 2 ? "md:order-2" : ""}`} />
+      <div>
+        <h2 className={`${serif} text-3xl`}>{s.name}</h2>
+        <p className="mt-3 text-lg leading-relaxed text-[#2a211b]/75">{s.lead}</p>
+        <dl className="mt-5 grid grid-cols-2 gap-3 text-sm">{s.facts.slice(0, 2).map(([k, v]) => <div key={k} className="rounded-[4px] bg-[#f1ebe1] px-3 py-2"><dt className="text-[#2a211b]/60">{k}</dt><dd className="font-semibold">{v}</dd></div>)}</dl>
+        <Link href={to.service(s.slug)} className="mt-6 inline-flex items-center gap-2 font-semibold text-[#b5452b] hover:underline">More details <ArrowRight className="size-4" aria-hidden /></Link>
+      </div>
+    </article>
   );
 }
 
@@ -310,54 +284,72 @@ function Questions({ name, items }: { name: string; items: [string, string][] })
 function Home() {
   return (
     <Page current="home">
-      <section className={`${wrap} pt-12 pb-24 md:pt-16`}>
-        <div className="grid items-center gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <p className={`ld-fade ${hand} text-3xl text-[#c8341f]`}>Cucina di casa · Indiranagar, Bengaluru</p>
-            <h1 className={`ld-blur ${serif} mt-2 text-[clamp(3.2rem,8vw,6.8rem)] leading-[0.98] font-semibold`} style={d(0.08)}>Rolled at nine,<br /><span className="italic text-[#c8341f]">on your plate by one.</span></h1>
-            <p className="ld-up mt-7 max-w-lg text-lg leading-relaxed text-[#2b2118]/75" style={d(0.2)}>Nonna Lucia came from Bologna in 1994 with a rolling pin and a notebook. Her grandchildren still cook from it, and still roll the pasta every morning in the window.</p>
-            <div className="ld-up mt-9 flex flex-wrap gap-3" style={d(0.3)}>
-              <Link href={`${to.contact}#prenota`} className="inline-flex items-center gap-2 rounded-full bg-[#c8341f] px-7 py-4 font-semibold text-white transition hover:bg-[#3f6a2d]">Prenota un tavolo <ArrowRight className="size-4" aria-hidden /></Link>
-              <Link href={to.service("oggi")} className="inline-flex items-center gap-2 rounded-full border-2 border-[#2b2118]/20 px-7 py-4 font-semibold transition hover:border-[#2b2118]">Today&apos;s specials</Link>
-            </div>
+      <section className="relative isolate min-h-[560px] bg-[#2a211b] text-white md:min-h-[640px]">
+        <Photo photo={p.hero} alt="" priority sizes="100vw" frameClassName="absolute inset-0 -z-10" className="opacity-55" />
+        <div className={`${wrap} flex min-h-[560px] flex-col justify-center py-20 md:min-h-[640px]`}>
+          <p className="text-sm font-semibold tracking-wide text-white/80">Italian restaurant in Indiranagar, Bengaluru</p>
+          <h1 className={`${serif} mt-3 max-w-2xl text-[clamp(2.6rem,6vw,4.4rem)] leading-[1.08]`}>Fresh pasta, made every morning.</h1>
+          <p className="mt-5 max-w-xl text-lg text-white/85">Home-style Italian cooking from Nonna Lucia&apos;s recipes. Lunch and dinner, Tuesday to Sunday, and a family lunch every Sunday.</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href={`${to.contact}#book`} className="rounded-[4px] bg-[#b5452b] px-6 py-3.5 font-semibold transition hover:bg-[#933620]">Book a table</Link>
+            <Link href={to.service("la-cucina")} className="rounded-[4px] bg-white px-6 py-3.5 font-semibold text-[#2a211b] transition hover:bg-white/85">See the menu</Link>
           </div>
-          <div className="ld-scale lg:col-span-6" style={d(0.1)}><Board /></div>
         </div>
       </section>
 
-      <section className="bg-[#f4efe4] py-20 md:py-28">
-        <div className={`${wrap} grid items-center gap-14 lg:grid-cols-12`}>
-          <div className="lg:col-span-5">
-            <Heading kicker="Mangia, mangia!">Three rules from Nonna&apos;s notebook.</Heading>
-            <p className="sv-up mt-6 max-w-md text-lg leading-relaxed text-[#2b2118]/75">Bronze-die pasta, Italian 00 flour and local eggs, and three rules nobody in the kitchen is allowed to break.</p>
+      <section className={`${wrap} relative z-10 -mt-12`}>
+        <div className="grid divide-y divide-[#2a211b]/10 rounded-[6px] bg-white shadow-[0_8px_30px_rgb(0_0_0/0.08)] md:grid-cols-3 md:divide-x md:divide-y-0">
+          <div className="flex gap-4 p-6"><Clock className="mt-0.5 size-5 shrink-0" style={{ color: red }} aria-hidden /><div><p className="font-semibold">Opening hours</p><p className="mt-1 text-sm text-[#2a211b]/70">Tue – Sun, 12 – 3:30 pm and 7 – 11 pm. Closed Mondays.</p></div></div>
+          <div className="flex gap-4 p-6"><MapPin className="mt-0.5 size-5 shrink-0" style={{ color: red }} aria-hidden /><div><p className="font-semibold">12th Main, Indiranagar</p><a href={maps} target="_blank" rel="noopener noreferrer" className="mt-1 block text-sm text-[#2a211b]/70 underline underline-offset-4">Get directions</a></div></div>
+          <div className="flex gap-4 p-6"><Phone className="mt-0.5 size-5 shrink-0" style={{ color: red }} aria-hidden /><div><p className="font-semibold">Reservations</p><a href={tel} className="mt-1 block text-sm text-[#2a211b]/70">{info.phone}</a></div></div>
+        </div>
+      </section>
+
+      <section className={`${wrap} grid items-center gap-10 py-16 md:grid-cols-2 md:py-24`}>
+        <Photo photo={p.tall} sizes="(min-width:768px) 50vw, 100vw" frameClassName="aspect-[4/5] rounded-[6px] md:aspect-[5/6]" />
+        <div>
+          <H2>Welcome to our family&apos;s kitchen</H2>
+          <div className="mt-5 space-y-4 text-lg leading-relaxed text-[#2a211b]/80">
+            <p>My grandmother, Nonna Lucia, moved from Bologna to Bengaluru in 1994 with a rolling pin and a notebook full of recipes. We still cook from that notebook every day.</p>
+            <p>The pasta is rolled at 9 every morning in the front window, the ragù cooks for six hours, and if you finish your pasta and want more, the second helping is on us.</p>
           </div>
-          <div className="sv-up lg:col-span-7"><Rules /></div>
+          <p className="mt-6 font-semibold">Marco <span className="font-normal text-[#2a211b]/60">· Head chef, and Nonna&apos;s grandson</span></p>
         </div>
       </section>
 
-      <section className="py-20 md:py-28">
+      <section className="bg-white py-16 md:py-24">
         <div className={wrap}>
-          <Heading kicker="Dalla cucina">From the kitchen.</Heading>
-          <div className="mt-12"><Dishes /></div>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <H2 sub="A few dishes from our menu. The full menu changes a little with the seasons.">From the menu</H2>
+            <Link href={to.service("la-cucina")} className="inline-flex items-center gap-2 font-semibold text-[#b5452b] hover:underline">Full menu <ArrowRight className="size-4" aria-hidden /></Link>
+          </div>
+          <div className="mt-10"><FullMenu only={["Pasta", "Pizza"]} /></div>
         </div>
       </section>
 
-      <section className="bg-[#f4efe4] py-20 md:py-28">
+      <section className={`${wrap} grid items-center gap-10 py-16 md:grid-cols-2 md:py-24`}>
+        <div className="md:order-2"><Photo photo={p.cta} sizes="(min-width:768px) 50vw, 100vw" frameClassName="aspect-[4/3] rounded-[6px]" /></div>
+        <div>
+          <H2>Sunday family lunch</H2>
+          <p className="mt-4 text-lg leading-relaxed text-[#2a211b]/80">Every Sunday from noon we set long tables and serve four courses to share. ₹1,450 per person, and children under 10 eat free.</p>
+          <ol className="mt-6 space-y-3">{sunday.map(([c, x]) => <li key={c} className="flex gap-4"><span className="w-24 shrink-0 font-semibold">{c}</span><span className="text-[#2a211b]/75">{x}</span></li>)}</ol>
+          <Link href={to.service("pranzo-della-domenica")} className="mt-7 inline-block rounded-[4px] border border-[#2a211b]/25 px-5 py-3 font-semibold transition hover:border-[#2a211b]">About Sunday lunch</Link>
+        </div>
+      </section>
+
+      <section className="bg-[#f1ebe1] py-16 md:py-24">
         <div className={wrap}>
-          <Heading kicker="Ogni domenica" center>Sunday family lunch.</Heading>
-          <p className="sv-up mx-auto mt-5 max-w-xl text-center text-lg text-[#2b2118]/75">Long tables, sharing platters and no menus. Four courses, ₹1,450 per person; children under 10 eat free.</p>
-          <div className="mt-12"><Runner /></div>
+          <H2 center>What our guests say</H2>
+          <div className="mt-10"><Reviews /></div>
         </div>
       </section>
 
-      <section className="py-20 md:py-28">
-        <div className={wrap}>
-          <Heading kicker="Il quaderno">Five recipe cards.</Heading>
-          <div className="mt-14"><Cards /></div>
-        </div>
+      <section className={`${wrap} py-16 md:py-24`}>
+        <H2 sub="Our dining room, our kitchen and some of our favourite plates.">A look inside</H2>
+        <div className="mt-8"><Gallery /></div>
       </section>
 
-      <Prenota />
+      <Book />
     </Page>
   );
 }
@@ -365,30 +357,33 @@ function Home() {
 function About() {
   return (
     <Page current="about">
-      <Cover kicker="La storia" title={<>A rolling pin <span className="italic text-[#c8341f]">and a notebook.</span></>} intro="Nonna Lucia came from Bologna to Bengaluru in 1994, carrying a rolling pin and the notebook she had cooked from all her life. Her grandchildren opened the trattoria to cook from it every day. Marco writes the specials; the whole family rolls the pasta." photo={p.team[0]} />
-      <section className="bg-[#f4efe4] py-20 md:py-28">
-        <div className={`${wrap} grid items-center gap-14 lg:grid-cols-12`}>
-          <div className="lg:col-span-5"><Heading kicker="Le regole">Still the rules.</Heading></div>
-          <div className="sv-up lg:col-span-7"><Rules /></div>
+      <Banner title="About us" crumb={[["About us"]]} photo={p.about} />
+      <section className={`${wrap} grid gap-12 py-16 md:grid-cols-12 md:py-24`}>
+        <div className="md:col-span-7">
+          <H2>A rolling pin and a notebook</H2>
+          <div className="mt-5 space-y-4 text-lg leading-relaxed text-[#2a211b]/80">
+            <p>Nonna Lucia came from Bologna to Bengaluru in 1994, carrying the rolling pin and the notebook she had cooked from all her life. Her grandchildren opened Trattoria Nonna on 12th Main to cook from that notebook for everyone else.</p>
+            <p>We use bronze-die pasta, Italian 00 flour and local eggs. Fresh pasta is rolled every morning at 9 in the front window, the ragù never cooks for less than six hours, and Marco writes the day&apos;s specials on the board by the door before we open.</p>
+            <p>It&apos;s a small room, it gets loud on weekends, and we like it that way.</p>
+          </div>
         </div>
+        <div className="md:col-span-5"><Photo photo={p.tall} sizes="(min-width:768px) 40vw, 100vw" frameClassName="aspect-[4/5] rounded-[6px]" /><p className="mt-3 text-sm text-[#2a211b]/60">In the kitchen before lunch service</p></div>
       </section>
-      <section className="py-20 md:py-28">
+      <section className="bg-white py-16 md:py-24">
         <div className={wrap}>
-          <Heading kicker="In cucina" center>How the day goes.</Heading>
-          <ol className="sv-kids mt-12 grid gap-5 md:grid-cols-4">
-            {[["9:00", "The pasta is rolled in the window."], ["10:00", "Marco writes the specials."], ["11:00", "The ragù has been on since 5 am."], ["12:00", "The doors open. Mangia!"]].map(([t, x]) => (
-              <li key={t} className="relative rounded-[8px] bg-[#fffdf6] p-6 shadow-[0_14px_24px_-20px_rgb(43_33_24/0.6)]"><p className={`${hand} text-5xl text-[#c8341f]`}>{t}</p><p className="mt-2 text-[#2b2118]/75">{x}</p></li>
+          <H2>A day in our kitchen</H2>
+          <ol className="mt-10 grid gap-6 md:grid-cols-4">
+            {[["9:00 am", "Fresh pasta is rolled in the front window."], ["10:00 am", "Marco writes the specials board."], ["12 noon", "Doors open for lunch."], ["7:00 pm", "Dinner service, until 11."]].map(([t, x]) => (
+              <li key={t} className="border-t-2 pt-4" style={{ borderColor: red }}><p className="font-semibold">{t}</p><p className="mt-1 text-[#2a211b]/75">{x}</p></li>
             ))}
           </ol>
         </div>
       </section>
-      <section className="bg-[#f4efe4] py-20 md:py-28">
-        <div className={wrap}>
-          <Heading kicker="Ogni domenica" center>The way Nonna did it.</Heading>
-          <div className="mt-12"><Runner /></div>
-        </div>
+      <section className={`${wrap} py-16 md:py-24`}>
+        <H2 center>What our guests say</H2>
+        <div className="mt-10"><Reviews /></div>
       </section>
-      <Prenota />
+      <Book />
     </Page>
   );
 }
@@ -396,15 +391,14 @@ function About() {
 function Services() {
   return (
     <Page current="services">
-      <Cover kicker="La cucina" title={<>Five recipe <span className="italic text-[#c8341f]">cards.</span></>} intro="Lunch and dinner from Nonna's notebook, the specials Marco writes each morning, Sunday family lunch, fresh pasta to take home, and long tables for celebrations." />
-      <section className={`${wrap} pb-24`}><Cards /></section>
-      <section className="bg-[#f4efe4] py-20 md:py-28">
-        <div className={wrap}>
-          <Heading kicker="Dalla cucina">From the kitchen.</Heading>
-          <div className="mt-12"><Dishes /></div>
-        </div>
+      <Banner title="Menu & dining" crumb={[["Menu & dining"]]} photo={p.gallery[4]}>
+        <p className="mt-4 max-w-xl text-lg text-white/85">Lunch and dinner, daily specials, Sunday family lunch, fresh pasta to take home and long tables for celebrations.</p>
+      </Banner>
+      <section className={`${wrap} space-y-16 py-16 md:space-y-24 md:py-24`}>{services.map((s, i) => <Row key={s.slug} s={s} i={i} />)}</section>
+      <section className="bg-white py-16 md:py-24">
+        <div className={wrap}><H2>Our menu</H2><div className="mt-10"><FullMenu /></div></div>
       </section>
-      <Prenota />
+      <Book />
     </Page>
   );
 }
@@ -414,48 +408,49 @@ function ServiceDetail({ slug }: { slug: string }) {
   const others = services.filter((x) => x.slug !== slug);
   return (
     <Page current="service">
-      <Cover kicker={s.it} title={s.name} intro={s.lead} photo={s.photo}>
-        <p className={`ld-up ${hand} mt-5 text-3xl text-[#3f6a2d]`} style={d(0.25)}>, {s.note}</p>
-        <div className="ld-up mt-7" style={d(0.3)}>
-          <Link href={`${to.contact}#prenota`} className="inline-flex items-center gap-2 rounded-full bg-[#c8341f] px-7 py-4 font-semibold text-white transition hover:bg-[#3f6a2d]">Prenota <ArrowRight className="size-4" aria-hidden /></Link>
-        </div>
-      </Cover>
-      <section className="bg-[#f4efe4] py-20 md:py-28">
-        <div className={wrap}>
-          <Heading kicker="In breve" center>The details.</Heading>
-          <dl className="sv-kids mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {s.facts.map(([k, v], i) => <div key={k} className={`rounded-[8px] bg-[#fffdf6] p-6 text-center shadow-[0_14px_24px_-20px_rgb(43_33_24/0.6)] ${i % 2 ? "rotate-1" : "-rotate-1"}`}><dt className={`${small} text-[#3f6a2d]`}>{k}</dt><dd className={`${hand} mt-2 text-4xl text-[#c8341f]`}>{v}</dd></div>)}
+      <Banner title={s.name} crumb={[["Menu & dining", to.services], [s.name]]} photo={s.photo} />
+      <section className={`${wrap} grid gap-12 py-16 lg:grid-cols-12 md:py-20`}>
+        <div className="lg:col-span-8">
+          <p className="text-xl leading-relaxed text-[#2a211b]/85">{s.lead}</p>
+          <dl className="mt-8 grid gap-px overflow-hidden rounded-[6px] border border-[#2a211b]/12 bg-[#2a211b]/12 sm:grid-cols-2">
+            {s.facts.map(([k, v]) => <div key={k} className="bg-white px-5 py-4"><dt className="text-sm text-[#2a211b]/60">{k}</dt><dd className="mt-0.5 font-semibold">{v}</dd></div>)}
           </dl>
-        </div>
-      </section>
-      {s.slug === "pranzo-della-domenica" || s.slug === "tavolata" ? (
-        <section className="py-20 md:py-28">
-          <div className={wrap}>
-            <Heading kicker="A tavola" center>Four courses.</Heading>
-            <div className="mt-12"><Runner /></div>
+          {s.slug === "la-cucina" && <div className="mt-12"><FullMenu /></div>}
+          {(s.slug === "pranzo-della-domenica" || s.slug === "tavolata") && (
+            <div className="mt-12">
+              <h2 className={`${serif} text-2xl`}>What&apos;s served</h2>
+              <ol className="mt-4 space-y-3">{sunday.map(([c, x]) => <li key={c} className="flex gap-4 border-b border-[#2a211b]/10 pb-3"><span className="w-24 shrink-0 font-semibold">{c}</span><span className="text-[#2a211b]/75">{x}</span></li>)}</ol>
+            </div>
+          )}
+          <div className="mt-12">
+            <h2 className={`${serif} text-2xl`}>Questions</h2>
+            <div className="mt-4"><Questions name={`nt-${s.slug}`} items={s.faq} /></div>
           </div>
-        </section>
-      ) : (
-        <section className="py-20 md:py-28">
-          <div className={wrap}>
-            <Heading kicker="Dalla cucina">From the kitchen.</Heading>
-            <div className="mt-12"><Dishes /></div>
-          </div>
-        </section>
-      )}
-      <section className="bg-[#f4efe4] py-20 md:py-28">
-        <div className={`${wrap} grid gap-12 lg:grid-cols-12`}>
-          <div className="lg:col-span-4"><Heading kicker="Domande">People ask.</Heading></div>
-          <div className="lg:col-span-8"><Questions name={`nt-${s.slug}`} items={s.faq} /></div>
         </div>
+        <aside className="lg:col-span-4">
+          <div className="sticky top-32 rounded-[6px] bg-[#f1ebe1] p-6">
+            <p className="font-semibold">Book or ask a question</p>
+            <Hours className="mt-3 text-sm" />
+            <Link href={`${to.contact}#book`} className="mt-5 block rounded-[4px] bg-[#b5452b] py-3 text-center font-semibold text-white transition hover:bg-[#933620]">Book a table</Link>
+            <a href={tel} className="mt-3 block rounded-[4px] border border-[#2a211b]/20 bg-white py-3 text-center font-semibold">Call {info.phone}</a>
+          </div>
+        </aside>
       </section>
-      <section className="py-20 md:py-28">
+      <section className="bg-white py-16">
         <div className={wrap}>
-          <Heading kicker="Il quaderno">More cards.</Heading>
-          <div className="mt-14"><Cards list={others.slice(0, 3)} /></div>
+          <H2>You might also like</H2>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {others.slice(0, 3).map((o) => (
+              <Link key={o.slug} href={to.service(o.slug)} className="group">
+                <Photo photo={o.photo} sizes="(min-width:768px) 33vw, 100vw" frameClassName="aspect-[4/3] rounded-[6px]" />
+                <p className="mt-3 text-lg font-semibold group-hover:text-[#b5452b]">{o.name}</p>
+                <p className="text-sm text-[#2a211b]/65">{o.line}</p>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
-      <Prenota preset={s.name} />
+      <Book preset={s.name} />
     </Page>
   );
 }
@@ -463,15 +458,13 @@ function ServiceDetail({ slug }: { slug: string }) {
 function Contact() {
   return (
     <Page current="contact">
-      <Cover kicker="Dove siamo" title={<>12th Main, <span className="italic text-[#c8341f]">Indiranagar.</span></>} intro="Look for the pasta window. Open Tuesday to Sunday for lunch and dinner; Monday, Nonna rests." photo={p.hero} />
-      <section className={`${wrap} pb-20`}>
-        <div className="sv-kids grid gap-5 md:grid-cols-3">
-          <div className="rounded-[8px] bg-[#fffdf6] p-7 shadow-[0_14px_24px_-20px_rgb(43_33_24/0.6)]"><p className={`${small} text-[#3f6a2d]`}>Indirizzo</p><p className={`${serif} mt-3 text-2xl font-semibold`}>{info.address}</p></div>
-          <div className="rounded-[8px] bg-[#c8341f] p-7 text-white"><p className={`${small} text-white/75`}>Telefono & email</p><a href={tel} className={`${serif} mt-3 block text-3xl font-semibold`}>{info.phone}</a><a href={`mailto:${info.email}`} className="mt-2 block break-all text-white/85">{info.email}</a></div>
-          <div className="rounded-[8px] bg-[#fffdf6] p-7 shadow-[0_14px_24px_-20px_rgb(43_33_24/0.6)]"><p className={`${small} text-[#3f6a2d]`}>Orari</p><dl className="mt-3 space-y-2">{info.hours.map(([k, v]) => <div key={k}><dt className="text-sm text-[#2b2118]/55">{k}</dt><dd className="font-semibold">{v}</dd></div>)}</dl></div>
-        </div>
+      <Banner title="Contact & reservations" crumb={[["Contact"]]} photo={p.hero} />
+      <section className={`${wrap} grid gap-6 py-16 md:grid-cols-3`}>
+        <div className="rounded-[6px] bg-white p-6 shadow-[0_1px_3px_rgb(0_0_0/0.08)]"><MapPin className="size-5" style={{ color: red }} aria-hidden /><p className="mt-3 font-semibold">Address</p><p className="mt-1 text-[#2a211b]/75">{info.address}</p><p className="mt-2 text-sm text-[#2a211b]/60">Street parking on 12th Main; easier at lunch.</p><a href={maps} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block font-semibold text-[#b5452b] underline underline-offset-4">Open in Google Maps</a></div>
+        <div className="rounded-[6px] bg-white p-6 shadow-[0_1px_3px_rgb(0_0_0/0.08)]"><Phone className="size-5" style={{ color: red }} aria-hidden /><p className="mt-3 font-semibold">Phone & email</p><a href={tel} className="mt-1 block text-[#2a211b]/75">{info.phone}</a><a href={`mailto:${info.email}`} className="block break-all text-[#2a211b]/75">{info.email}</a><p className="mt-2 text-sm text-[#2a211b]/60">We answer the phone from 11 am.</p></div>
+        <div className="rounded-[6px] bg-white p-6 shadow-[0_1px_3px_rgb(0_0_0/0.08)]"><Clock className="size-5" style={{ color: red }} aria-hidden /><p className="mt-3 font-semibold">Opening hours</p><Hours className="mt-1 text-sm" /></div>
       </section>
-      <Prenota />
+      <Book />
     </Page>
   );
 }
@@ -479,43 +472,46 @@ function Contact() {
 function FaqPage() {
   return (
     <Page current="faq">
-      <Cover kicker="Domande" title={<>Before you <span className="italic text-[#c8341f]">sit down.</span></>} intro="About booking, allergies, gluten-free pasta and Mondays." />
-      <section className={`${wrap} pb-24`}>
-        <div className="space-y-16">
-          {Object.entries(faq).map(([group, items], gi) => (
-            <div key={group} className="grid gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-4"><span aria-hidden className="nt-gingham block size-12 rounded-full" /><h2 className={`sv-up ${hand} mt-3 text-6xl text-[#c8341f]`}>{group}</h2></div>
-              <div className="lg:col-span-8"><Questions name={`nt-faq-${gi}`} items={items} /></div>
-            </div>
-          ))}
-        </div>
+      <Banner title="Frequently asked questions" crumb={[["FAQ"]]} photo={p.gallery[3]} />
+      <section className={`${wrap} max-w-[860px] space-y-12 py-16 md:py-20`}>
+        {Object.entries(faq).map(([group, items], gi) => (
+          <div key={group}>
+            <h2 className={`${serif} text-2xl`}>{group}</h2>
+            <div className="mt-4"><Questions name={`nt-faq-${gi}`} items={items} /></div>
+          </div>
+        ))}
+        <p className="text-[#2a211b]/75">Didn&apos;t find your answer? Call us on <a href={tel} className="font-semibold text-[#b5452b]">{info.phone}</a>.</p>
       </section>
-      <Prenota />
+      <Book />
     </Page>
   );
 }
 
-function Legal({ current, title, sections }: { current: PageKey; title: ReactNode; sections: ReturnType<typeof privacyPolicy> }) {
+function Legal({ current, title, sections }: { current: PageKey; title: string; sections: ReturnType<typeof privacyPolicy> }) {
   return (
     <Page current={current}>
-      <Cover kicker={`Updated ${info.updated}`} title={title} intro={`How ${info.legalName} handles bookings, allergies, orders and your details.`} />
-      <section className={`${wrap} pb-24`}>
-        <div className="rounded-[8px] bg-[#fffdf6] p-6 shadow-[0_20px_40px_-30px_rgb(43_33_24/0.5)] md:p-12">
-          <LegalArticle
-            sections={sections}
-            c={{
-              toc: "rounded-[8px] bg-[#f4efe4] p-5",
-              tocTitle: `${small} text-[#3f6a2d]`,
-              tocLink: "text-sm text-[#2b2118]/75 hover:text-[#c8341f]",
-              section: "border-t border-dashed border-[#2b2118]/20 py-8 first:border-0 first:pt-0",
-              h2: "font-lora text-3xl font-semibold",
-              num: "mr-3 font-caveat text-4xl text-[#c8341f]",
-              p: "mt-4 leading-relaxed text-[#2b2118]/80",
-              ul: "mt-4 space-y-2",
-              li: "flex gap-3 leading-relaxed text-[#2b2118]/80 before:mt-2 before:size-2 before:shrink-0 before:rounded-full before:bg-[#3f6a2d] before:content-['']",
-            }}
-          />
+      <section className="border-b border-[#2a211b]/10 bg-white">
+        <div className={`${wrap} py-12`}>
+          <nav aria-label="Breadcrumb" className="text-sm text-[#2a211b]/60"><Link href={to.home} className="hover:text-[#2a211b]">Home</Link> / {title}</nav>
+          <h1 className={`${serif} mt-2 text-4xl`}>{title}</h1>
+          <p className="mt-2 text-[#2a211b]/60">Last updated {info.updated}</p>
         </div>
+      </section>
+      <section className={`${wrap} py-12 md:py-16`}>
+        <LegalArticle
+          sections={sections}
+          c={{
+            toc: "rounded-[6px] bg-white p-5 shadow-[0_1px_3px_rgb(0_0_0/0.08)]",
+            tocTitle: "font-semibold",
+            tocLink: "text-sm text-[#2a211b]/75 hover:text-[#b5452b]",
+            section: "border-t border-[#2a211b]/10 py-8 first:border-0 first:pt-0",
+            h2: "font-lora text-2xl",
+            num: "mr-2 text-[#2a211b]/50",
+            p: "mt-3 leading-relaxed text-[#2a211b]/80",
+            ul: "mt-3 list-disc space-y-1.5 pl-5",
+            li: "leading-relaxed text-[#2a211b]/80",
+          }}
+        />
       </section>
     </Page>
   );
@@ -529,8 +525,8 @@ const site: SiteModule = {
     service: ServiceDetail,
     contact: Contact,
     faq: FaqPage,
-    privacy: () => <Legal current="privacy" title={<>Privacy <span className="italic text-[#c8341f]">policy.</span></>} sections={privacyPolicy(info)} />,
-    terms: () => <Legal current="terms" title={<>Terms &amp; <span className="italic text-[#c8341f]">conditions.</span></>} sections={termsAndConditions(info)} />,
+    privacy: () => <Legal current="privacy" title="Privacy policy" sections={privacyPolicy(info)} />,
+    terms: () => <Legal current="terms" title="Terms & conditions" sections={termsAndConditions(info)} />,
   },
   services: services.map(({ slug, name }) => ({ slug, name })),
 };
